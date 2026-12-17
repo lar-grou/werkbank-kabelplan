@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Werkbank- &amp; Kabelverlegeplan – Portalroboter (80 × 60 cm)</title>
+  <style>
+    :root {
+      --ude-dark: #004C93;
+      --ude-active: #1D6FB8;
+      --ude-light: #EBF3FA;
+      --bg: #F5F7FA;
+      --card: #FFFFFF;
+      --border: #CBD5E1;
+      --text: #1E293B;
+      --muted: #64748B;
+
+      /* Kabel-Farben */
+      --c-ac: #334155;
+      --c-24pre: #F97316;
+      --c-24sw: #DC2626;
+      --c-gnd: #2563EB;
+      --c-igus: #7C3AED;
+      --c-aux: #92400E;
+      --c-end: #0891B2;
+      --c-lan: #16A34A;
+      --c-5v: #D97706;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--card);
+      border-bottom: 3px solid var(--ude-dark);
+      padding: 14px 20px 10px;
+    }
+    .header-top {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header-title h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--ude-dark);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .header-title p {
+      margin: 3px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn:hover { background: var(--ude-light); border-color: var(--ude-active); color: var(--ude-dark); }
+    .btn-primary {
+      background: var(--ude-dark);
+      border-color: var(--ude-dark);
+      color: #FFF;
+    }
+    .btn-primary:hover { background: var(--ude-active); border-color: var(--ude-active); color: #FFF; }
+
+    /* Offene Prüfpunkte */
+    .notice-strip {
+      max-width: 1480px;
+      margin: 10px auto 0;
+      padding-top: 8px;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .notice-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #92400E;
+      margin-right: 4px;
+    }
+    .badge {
+      font-size: 0.73rem;
+      background: #FEF3C7;
+      color: #78350F;
+      border: 1px solid #FCD34D;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-weight: 600;
+    }
+
+    /* Tabs */
+    .nav-wrap {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+    }
+    .nav-tabs {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .tab-btn {
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--ude-dark); background: var(--ude-light); }
+    .tab-btn.active {
+      color: var(--ude-dark);
+      border-bottom-color: var(--ude-dark);
+      background: #F8FAFC;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 14px 20px 30px;
+    }
+
+    /* Filter Toolbar */
+    .toolbar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .toolbar-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.12s;
+    }
+    .chip:hover { border-color: var(--ude-active); }
+    .chip.active {
+      background: #F8FAFC;
+      border-color: #64748B;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+    }
+    .chip:not(.active) {
+      opacity: 0.42;
+      background: #F1F5F9;
+    }
+    .chip-line {
+      display: inline-block;
+      width: 16px;
+      height: 0;
+      border-top: 3px solid currentColor;
+      border-radius: 2px;
+    }
+    .chip-line.dashed { border-top-style: dashed; }
+    .chip-line.thick { border-top-width: 4.5px; }
+
+    .mini-btn {
+      padding: 3px 8px;
+      font-size: 0.73rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .mini-btn:hover { background: var(--ude-light); border-color: var(--ude-active); }
+
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-top: 6px;
+      border-top: 1px solid #F1F5F9;
+      font-size: 0.78rem;
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .opacity-ctrl {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      background: var(--ude-light);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #BFDBFE;
+    }
+    .opacity-ctrl.show { display: inline-flex; }
+    .opacity-ctrl input[type="range"] { width: 120px; accent-color: var(--ude-dark); }
+
+    /* Zweispaltiges CAD-Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 1080px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+    .canvas-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .canvas-header h2 {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--ude-dark);
+    }
+    .canvas-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .plan-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+    }
+
+    /* SVG Interaktionen */
+    .interactive-item { cursor: pointer; transition: filter 0.12s, opacity 0.15s; }
+    .interactive-item:hover { filter: drop-shadow(0 0 4px rgba(29, 111, 184, 0.55)); }
+    .interactive-item.selected { filter: drop-shadow(0 0 6px rgba(0, 76, 147, 0.95)); }
+    .cable-path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      cursor: pointer;
+      transition: opacity 0.15s, stroke-width 0.15s;
+    }
+    .cable-path:hover { filter: drop-shadow(0 0 3px rgba(0,0,0,0.45)); }
+    .cable-path.dimmed { opacity: 0.1 !important; pointer-events: none; }
+    .cable-path.highlighted { stroke-width: 6.5 !important; filter: drop-shadow(0 0 4px rgba(0,76,147,0.85)); opacity: 1 !important; }
+    .cable-group-hidden { display: none; }
+
+    /* Inspektor Panel */
+    .inspector-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      position: sticky;
+      top: 12px;
+    }
+    .inspector-card h3 {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      color: var(--ude-dark);
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 6px;
+    }
+    .ins-type {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--ude-light);
+      color: var(--ude-dark);
+      margin-bottom: 6px;
+    }
+    .ins-name { font-size: 1rem; font-weight: 700; color: var(--text); margin: 0 0 8px; }
+    .ins-row { margin-bottom: 8px; font-size: 0.8rem; }
+    .ins-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--muted); display: block; }
+    .ins-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 0.78rem;
+      margin-top: 3px;
+    }
+    .ins-list {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      font-size: 0.76rem;
+    }
+    .ins-list li { margin-bottom: 3px; }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      margin-bottom: 5px;
+    }
+    .legend-swatch {
+      width: 22px;
+      height: 0;
+      border-top: 3.5px solid #000;
+      flex-shrink: 0;
+    }
+    .legend-swatch.dashed { border-top-style: dashed; }
+
+    /* Ansicht 5: Hutschiene & Tabellen */
+    .full-section { display: none; }
+    .full-section.active { display: block; }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: var(--ude-dark);
+    }
+    .card p.sub {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .table-controls input, .table-controls select {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: var(--text);
+      background: #FFF;
+    }
+    .table-controls input { min-width: 220px; flex: 1; max-width: 340px; }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: top;
+    }
+    th {
+      background: var(--ude-light);
+      color: var(--ude-dark);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    tr:hover td { background: #F8FAFC; }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .st-ok { background: #DCFCE7; color: #166534; }
+    .st-warn { background: #FEF3C7; color: #92400E; }
+    .st-lab { background: #E0F2FE; color: #075985; }
+    .st-open { background: #FEE2E2; color: #991B1B; }
+
+    /* Print */
+    @media print {
+      body { background: #FFF; }
+      .nav-wrap, .toolbar-card, .header-actions, .table-controls, .btn-no-print { display: none !important; }
+      .workspace-grid { grid-template-columns: 1fr !important; }
+      .inspector-card { position: static; margin-top: 10px; break-inside: avoid; }
+      .canvas-card, .card { border: 1px solid #94A3B8; box-shadow: none; break-inside: avoid; }
+      .plan-svg { max-height: 220mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- KOPFZEILE -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="header-title">
+        <h1>Werkbank- &amp; Kabelverlegeplan – Portalroboter (80 × 60 cm)</h1>
+        <p>Zwei-Ebenen-Aufbau mit Zwischenboden (doppelter Boden), 35-mm-Hutschiene (dryve D1 + Phoenix ST 2,5) &amp; farbcodierter Kabelführung</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="btnResetSelection" title="Hervorhebung zurücksetzen">Auswahl lösen</button>
+        <button class="btn btn-primary" onclick="window.print()">Drucken / PDF</button>
+      </div>
+    </div>
+    <div class="notice-strip">
+      <span class="notice-label">Offene Prüf-Punkte:</span>
+      <span class="badge">Maßcheck: CAD ca. 61 cm → auf ≤ 60 cm Tiefe prüfen</span>
+      <span class="badge">24-V-Netzteil: geschlossen (C14) vs. RBS13642 (Labor-Abnahme)</span>
+      <span class="badge">7 igus-Kabel (M12/M8): mit Umang klären</span>
+      <span class="badge">TB6600 / DM542T: Platzhalter 102 × 82 mm</span>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="nav-wrap" aria-label="Ansichten">
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="oberdeck">1. Oberdeck (80 × 60 cm)</button>
+      <button class="tab-btn" data-tab="zwischenboden">2. Doppelter Boden (74 × 54 cm)</button>
+      <button class="tab-btn" data-tab="durchsicht">3. Durchsicht (Beide Ebenen)</button>
+      <button class="tab-btn" data-tab="schnitt">4. Seitenansicht / Schnitt</button>
+      <button class="tab-btn" data-tab="hutschiene">5. Hutschiene &amp; Listen</button>
+    </div>
+  </nav>
+
+  <main class="main-container">
+
+    <!-- FILTER-TOOLBAR (für Ansichten 1–4) -->
+    <section class="toolbar-card" id="filterToolbar">
+      <div class="toolbar-row" id="cableChips">
+        <span class="toolbar-title">Kabel-Filter:</span>
+        <button class="chip active" data-group="ac" style="color:#334155"><span class="chip-line thick"></span>230 V AC (Netz)</button>
+        <button class="chip active" data-group="p24pre" style="color:#F97316"><span class="chip-line dashed"></span>+24 V vor Not-Aus</button>
+        <button class="chip active" data-group="p24sw" style="color:#DC2626"><span class="chip-line"></span>+24 V geschaltet</button>
+        <button class="chip active" data-group="gnd" style="color:#2563EB"><span class="chip-line"></span>0 V / GND</button>
+        <button class="chip active" data-group="igus" style="color:#7C3AED"><span class="chip-line"></span>igus Motor/Enc./Bremse</button>
+        <button class="chip active" data-group="aux" style="color:#92400E"><span class="chip-line"></span>Zusatzachsen (Motor/End.)</button>
+        <button class="chip active" data-group="end" style="color:#0891B2"><span class="chip-line"></span>Portal-Endschalter (X/Y/Z)</button>
+        <button class="chip active" data-group="lan" style="color:#16A34A"><span class="chip-line"></span>LAN / Ethernet (CAT 6)</button>
+        <button class="chip active" data-group="v5" style="color:#D97706"><span class="chip-line"></span>5 V / USB / PWM / CSI</button>
+        <button class="mini-btn" id="btnAllCables">Alle</button>
+        <button class="mini-btn" id="btnNoCables">Keine</button>
+      </div>
+      <div class="toggle-group">
+        <label class="toggle-label"><input type="checkbox" id="chkGrid" checked /> Raster &amp; Bemaßung</label>
+        <label class="toggle-label"><input type="checkbox" id="chkDucts" checked /> Verdrahtungskanäle</label>
+        <label class="toggle-label"><input type="checkbox" id="chkZones" checked /> Zonen-Füllung</label>
+        <div class="opacity-ctrl" id="opacityCtrl">
+          <span><strong>Deckkraft Oberdeck:</strong> <span id="opacityVal">45</span>%</span>
+          <input type="range" id="opacitySlider" min="0" max="100" value="45" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ZWEISPALTIGES LAYOUT (ANSICHTEN 1–4) -->
+    <div class="workspace-grid" id="cadWorkspace">
+      <div class="canvas-card">
+
+        <!-- ANSICHT 1: OBERDECK -->
+        <div class="view-panel active" id="panel-oberdeck">
+          <div class="canvas-header">
+            <h2>Oberdeck – Arbeitsfläche &amp; Portalroboter (800 × 600 mm)</h2>
+            <span class="canvas-meta">Maßstab 1 Einheit = 1 mm · Klick auf Bauteil, Durchführung oder Kabel für Details</span>
+          </div>
+          <svg id="svg-oberdeck" class="plan-svg" viewBox="-70 -65 940 735" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <!-- ANSICHT 2: ZWISCHENBODEN -->
+        <div class="view-panel" id="panel-zwischenboden">
+          <div class="canvas-header">
+            <h2>Doppelter Boden / Zwischenboden (740 × 540 mm lichte Innenfläche)</h2>
+            <span class="canvas-meta">Exakt unter dem Oberdeck (+30 mm Profil-Offset) · Offene Belüftung</span>
+          </div>
+          <svg id="svg-zwischenboden" class="plan-svg" viewBox="-70 -65 940 735" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <!-- ANSICHT 3: DURCHSICHT -->
+        <div class="view-panel" id="panel-durchsicht">
+          <div class="canvas-header">
+            <h2>Durchsicht – Oberdeck deckungsgleich über Zwischenboden</h2>
+            <span class="canvas-meta">Prüfung der fluchtenden Kabeldurchführungen K1–K5</span>
+          </div>
+          <svg id="svg-durchsicht" class="plan-svg" viewBox="-70 -65 940 735" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <!-- ANSICHT 4: SEITENANSICHT / SCHNITT -->
+        <div class="view-panel" id="panel-schnitt">
+          <div class="canvas-header">
+            <h2>Seitenansicht / Schnitt – Etagenaufbau &amp; Höhenbudget (max. 150 cm)</h2>
+            <span class="canvas-meta">Fachhöhe Zwischenboden: 200 mm licht · Gesamthöhe ca. 850 mm</span>
+          </div>
+          <svg id="svg-schnitt" class="plan-svg" viewBox="-60 -40 1120 820" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+      </div>
+
+      <!-- INSPEKTOR PANEL -->
+      <aside class="inspector-card" id="inspector">
+        <h3>Inspektor &amp; Details</h3>
+        <div id="inspectorContent"></div>
+      </aside>
+    </div>
+
+    <!-- ANSICHT 5: HUTSCHIENE & LISTEN -->
+    <section class="full-section" id="panel-hutschiene">
+      <div class="card">
+        <h2>1:1 Frontansicht – 35-mm-Hutschiene (400 mm, NS 35/7,5)</h2>
+        <p class="sub">Maßstabsgerechte Bestückung mit 3× igus dryve D1, optionalem NDR-240-24-Platzhalter, Phoenix Contact ST 2,5 Zugfeder-Reihenklemmen (inkl. Steckbrücken) und Endhaltern. Belegung: <strong>ca. 361 mm belegt / ca. 39 mm Reserve</strong>.</p>
+        <div style="overflow-x:auto">
+          <svg id="svg-hutschiene" class="plan-svg" viewBox="-30 -35 900 320" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Phoenix Contact ST 2,5 Zugfederklemmen &amp; Hutschienen-Stückliste</h2>
+        <p class="sub">Vorlage für den schnellen Aufbau in <em>clipx ENGINEER</em> sowie die Labor-/Bestellkontrolle. Alle Stückzahlen inkl. kleiner Reserve.</p>
+        <div class="table-wrap">
+          <table id="bomTable">
+            <thead>
+              <tr>
+                <th>Bezeichnung / Typ</th>
+                <th>Farbe / Ausführung</th>
+                <th>Menge</th>
+                <th>Verwendung auf der Hutschiene</th>
+                <th>Hinweis / Status</th>
+              </tr>
+            </thead>
+            <tbody id="bomBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Komplette Kabel- &amp; Verdrahtungsliste</h2>
+        <p class="sub">Alle Leitungen zwischen Oberdeck, Durchführungen K1–K5 und dem Zwischenboden – filterbar nach Gruppe oder Suchbegriff.</p>
+        <div class="table-controls">
+          <input type="search" id="wireSearch" placeholder="Suche (z. B. dryve, X1, K4, TB6600, Umang)..." />
+          <select id="wireGroupFilter">
+            <option value="all">Alle Kabelgruppen</option>
+            <option value="ac">230 V AC (Netz)</option>
+            <option value="p24pre">+24 V vor Not-Aus</option>
+            <option value="p24sw">+24 V geschaltet (nach Not-Aus)</option>
+            <option value="gnd">0 V / GND</option>
+            <option value="igus">igus Motor / Encoder / Bremse</option>
+            <option value="aux">Zusatzachsen (Motor &amp; Endsch.)</option>
+            <option value="end">Portal-Endschalter (X/Y/Z)</option>
+            <option value="lan">LAN / Ethernet (CAT 6)</option>
+            <option value="v5">5 V / USB / PWM / CSI</option>
+          </select>
+          <span style="font-size:0.76rem;color:var(--muted)" id="wireCount"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Gruppe</th>
+                <th>Quelle + Klemme → Ziel + Klemme</th>
+                <th>Leitungstyp / Querschnitt</th>
+                <th>ca. Länge</th>
+                <th>Status / Herkunft</th>
+              </tr>
+            </thead>
+            <tbody id="wireBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+
+      const GROUPS = {
+        ac:     { name: "230 V AC (Netz)", color: "#334155", width: 4.5, dash: "" },
+        p24pre: { name: "+24 V vor Not-Aus", color: "#F97316", width: 3.2, dash: "9,5" },
+        p24sw:  { name: "+24 V geschaltet", color: "#DC2626", width: 3.2, dash: "" },
+        gnd:    { name: "0 V / GND", color: "#2563EB", width: 3.0, dash: "" },
+        igus:   { name: "igus Motor / Encoder / Bremse", color: "#7C3AED", width: 3.2, dash: "" },
+        aux:    { name: "Zusatzachsen (Motor & Endsch.)", color: "#92400E", width: 2.8, dash: "" },
+        end:    { name: "Portal-Endschalter (X/Y/Z)", color: "#0891B2", width: 2.4, dash: "5,4" },
+        lan:    { name: "LAN / Ethernet (CAT 6)", color: "#16A34A", width: 2.8, dash: "" },
+        v5:     { name: "5 V / USB / PWM / CSI", color: "#D97706", width: 2.5, dash: "" }
+      };
+
+      const DETAILS = {
+        // Durchführungen
+        K1: {
+          type: "Kabeldurchführung",
+          name: "K1 – Hinten Mitte (Portal & Motor)",
+          zone: "Oberdeck x=300..400, y=34..56 ↔ Zwischenboden x=270..370, y=4..26",
+          size: "ca. 100 × 22 mm (Langloch mit Bürstendichtung / Kantenschutz)",
+          pins: "3× igus Motor (M12), 3× Encoder (M12), 1× Bremse Z (M8), 3× Portal-Endschalter, Spannbacken-Motor & Endschalter, Greifer-Servo",
+          note: "Fluchtet exakt zwischen beiden Ebenen. Scharfe Kanten unbedingt mit Gummiprofil oder 3D-Rahmen abdecken.",
+          cables: ["W-IG1", "W-IG2", "W-IG3", "W-END1", "W-AUX1", "W-AUX2", "W-5V5"]
+        },
+        K2: {
+          type: "Kabeldurchführung",
+          name: "K2 – Hinten Rechts (Kamera CSI)",
+          zone: "Oberdeck x=655..715, y=34..56 ↔ Zwischenboden x=625..685, y=4..26",
+          size: "ca. 60 × 22 mm",
+          pins: "15-Pin-CSI-Flexkabel (1,0–1,5 m) für Pi Camera Module 3 Wide",
+          note: "Flaches Flexkabel nicht scharf knicken (Biegeradius ≥ 15 mm einhalten!).",
+          cables: ["W-5V6"]
+        },
+        K3: {
+          type: "Kabeldurchführung",
+          name: "K3 – Mitte Rechts (Tisch-Achse)",
+          zone: "Oberdeck x=640..695, y=230..258 ↔ Zwischenboden x=610..665, y=200..228",
+          size: "ca. 55 × 28 mm",
+          pins: "Tisch-Motor (4-adrig), Tisch-Endschalter (3-Pin)",
+          note: "Kurzer Weg direkt von der Höhenverstellung runter zu TB6600 #2 und Arduino.",
+          cables: ["W-AUX3", "W-AUX4"]
+        },
+        K4: {
+          type: "Kabeldurchführung",
+          name: "K4 – Vorne Rechts (Not-Aus)",
+          zone: "Oberdeck x=640..670, y=528..558 ↔ Zwischenboden x=610..640, y=498..528",
+          size: "ca. 30 × 30 mm",
+          pins: "+24 V hin (vor Not-Aus, orange) und +24 V zurück (nach Not-Aus, rot)",
+          note: "Beide Adern 0,75–1,0 mm² mit Zugentlastung direkt unter dem gelben Not-Aus-Gehäuse.",
+          cables: ["W-24P1", "W-24S1"]
+        },
+        K5: {
+          type: "Kabeldurchführung",
+          name: "K5 – Hinten Links (230-V-Eingang)",
+          zone: "Seitenwand links hinten (x=0..30, y=62..94)",
+          size: "ca. 30 × 32 mm (mit Zugentlastung)",
+          pins: "230-V-Schuko-Zuleitung zur Mehrfachsteckdose",
+          note: "Nur mit sauberer Zugentlastung nach außen zur Laborsteckdose führen.",
+          cables: ["W-AC1"]
+        },
+
+        // Oberdeck Komponenten
+        portal: {
+          type: "Mechanik / Portalroboter",
+          name: "igus Raumportal DLE-RG-0002",
+          zone: "Oberdeck (über 450 × 450 mm Arbeitsraum)",
+          size: "ca. 770 × 610 mm CAD (Tiefe auf ≤ 600 mm prüfen!)",
+          pins: "3× NEMA-17-Motoren mit Encodern, Z-Bremse (24 V), 3× Endschalter (X/Y/Z)",
+          note: "Wichtiger Prüfpunkt: 61 cm CAD vs. 60 cm Wettbewerbslimit. Im Labor Endkappen/Motorhalter prüfen.",
+          cables: ["W-IG1", "W-IG2", "W-IG3", "W-END1", "W-5V5"]
+        },
+        motor_sb: {
+          type: "Aktor (Oberdeck)",
+          name: "Spannbacken-Schrittmotor",
+          zone: "Oberdeck links neben Baubereich (x=122..167, y=145..190)",
+          size: "ca. 45 × 45 mm (NEMA 17/23)",
+          pins: "4-adrig (A+, A-, B+, B-) → TB6600 #1",
+          note: "Kabel läuft hinten im 3D-Clip-Kanal (y=48) sauber rüber zu Durchführung K1.",
+          cables: ["W-AUX1"]
+        },
+        end_sb: {
+          type: "Sensor (Oberdeck)",
+          name: "Endschalter Spannbacken (offene Endlage)",
+          zone: "Oberdeck x=182..205, y=155..175",
+          size: "ca. 23 × 20 mm (Schnappschalter/Modul)",
+          pins: "3-Pin (VCC/GND/SIG) → Arduino Uno Pin D6 + GND",
+          note: "Fest am Rahmen/Gehäuse montieren, niemals an der drehenden Spindel.",
+          cables: ["W-AUX2"]
+        },
+        motor_ti: {
+          type: "Aktor (Oberdeck)",
+          name: "Tisch-Höhenverstellung Motor",
+          zone: "Oberdeck rechts neben Baubereich (x=633..678, y=145..190)",
+          size: "ca. 45 × 45 mm",
+          pins: "4-adrig (A+, A-, B+, B-) → TB6600 #2",
+          note: "Kurze Leitungsführung nach unten durch Durchführung K3.",
+          cables: ["W-AUX3"]
+        },
+        end_ti: {
+          type: "Sensor (Oberdeck)",
+          name: "Endschalter Tisch (Nullhöhe unten)",
+          zone: "Oberdeck x=638..662, y=205..225",
+          size: "ca. 24 × 20 mm",
+          pins: "3-Pin (VCC/GND/SIG) → Arduino Uno Pin D7 + GND",
+          note: "Referenzpunkt für Homing der Tischhöhe (0 mm).",
+          cables: ["W-AUX4"]
+        },
+        cam: {
+          type: "Sensor / Vision (Oberdeck)",
+          name: "Kamera-Ausleger (Pi Camera Module 3 Wide)",
+          zone: "Standfuß hinten rechts (x=715..755, y=55..95), Höhe ca. 55–65 cm",
+          size: "Ausleger ca. 40 × 40 mm Profil, 12MP Weitwinkel",
+          pins: "15-Pin-CSI-Flexkabel (1,0–1,5 m) durch K2 → Raspberry Pi",
+          note: "Montagehöhe auf ca. 55–65 cm über Arbeitsfläche halten (bleibt sicher unter 1,0 m / 1,5 m).",
+          cables: ["W-5V6"]
+        },
+        estop: {
+          type: "Sicherheit (Oberdeck)",
+          name: "Not-Aus-Pilztaster (IP65, NC)",
+          zone: "Oberdeck vorne rechts (x=685..750, y=510..575)",
+          size: "ca. 65 × 65 mm gelbes Gehäuse",
+          pins: "Öffnerkontakt (NC) zwischen +24 V vor Not-Aus (orange) und +24 V geschaltet (rot)",
+          note: "Deaktiviert beim Drücken alle 3 dryve D1, beide TB6600 und den Step-Down (Servo). Pi läuft weiter!",
+          cables: ["W-24P1", "W-24S1"]
+        },
+
+        // Zwischenboden Komponenten
+        steckdose: {
+          type: "Energie (Zone A)",
+          name: "Mehrfachsteckdose (3–4-fach, 230 V AC)",
+          zone: "Zwischenboden Zone A (x=20..225, y=30..85)",
+          size: "ca. 205 × 55 mm",
+          pins: "Eingang von K5 (230 V) → 24-V-Netzteil, 5-V-Pi-NT, 5-V-Switch-NT",
+          note: "Achtung: 230-V-Bereich klar räumlich von der 5-V-/LAN-Logik trennen.",
+          cables: ["W-AC1", "W-AC2", "W-AC3", "W-AC4"]
+        },
+        nt24: {
+          type: "Energie (Zone A)",
+          name: "24-V-Netzteil (Platzhalter)",
+          zone: "Zwischenboden Zone A (x=20..225, y=102..220)",
+          size: "ca. 205 × 118 mm (geschlossen ca. 50 mm hoch)",
+          pins: "230 V AC (C13) → +24 V (orange über K4 zu Not-Aus), 0 V / COM (blau → Phoenix X2)",
+          note: "Offene Entscheidung: geschlossenes Tischnetzteil 200 W / 8,33 A (C14) ODER RBS13642 (mit Labor-Abnahme!).",
+          cables: ["W-AC2", "W-24P1", "W-GND1"]
+        },
+        nt5: {
+          type: "Energie (Zone A)",
+          name: "5-V-USB-C-Netzteil (Pi) + 5-V-Switch-NT",
+          zone: "Zwischenboden Zone A (x=20..170, y=236..308)",
+          size: "ca. 150 × 72 mm (kombiniert)",
+          pins: "230 V AC → USB-C (5 V) an Raspberry Pi + 5 V an 5-Port-Switch",
+          note: "Bewusst VOR dem Not-Aus direkt an 230 V, damit der Pi bei Not-Aus nicht abstürzt.",
+          cables: ["W-AC3", "W-AC4", "W-5V1", "W-5V2"]
+        },
+        dryveX: {
+          type: "Motortreiber (Zone B – Hutschiene)",
+          name: "igus dryve D1 (X-Achse)",
+          zone: "35-mm-Hutschiene (x=280, Breite 31 mm)",
+          size: "ca. 31 × 124 × 139 mm (B × H × T)",
+          pins: "X1.1/X1.3 (+24 V), X1.2 (0 V), X2.11 (+24 V I/O), X2.7 (Enable-Brücke), X2.12 (0 V), X2.9 (Endsch.), X5 (Motor), X6 (Enc.), X8 (LAN)",
+          note: "Vertikal auf Hutschiene für gute Konvektionskühlung. 6 mm Abstand zur nächsten Box.",
+          cables: ["W-24S2", "W-GND2", "W-IG1", "W-END1", "W-LAN1"]
+        },
+        dryveY: {
+          type: "Motortreiber (Zone B – Hutschiene)",
+          name: "igus dryve D1 (Y-Achse)",
+          zone: "35-mm-Hutschiene (x=317, Breite 31 mm)",
+          size: "ca. 31 × 124 × 139 mm (B × H × T)",
+          pins: "X1.1/X1.3 (+24 V), X1.2 (0 V), X2.11 (+24 V I/O), X2.7 (Enable-Brücke), X2.12 (0 V), X2.9 (Endsch.), X5 (Motor), X6 (Enc.), X8 (LAN)",
+          note: "IP-Adresse beim Einschalten über Display X9 ablesen, im Browser konfigurieren.",
+          cables: ["W-24S2", "W-GND2", "W-IG2", "W-END1", "W-LAN2"]
+        },
+        dryveZ: {
+          type: "Motortreiber (Zone B – Hutschiene)",
+          name: "igus dryve D1 (Z-Achse + Bremse)",
+          zone: "35-mm-Hutschiene (x=354, Breite 31 mm)",
+          size: "ca. 31 × 124 × 139 mm (B × H × T)",
+          pins: "Wie X/Y, zusätzlich X5.6 (+24 V) & X5.7 (0 V) für die M8-Z-Haltebremse",
+          note: "Z-Bremse verhindert Absacken des Greifers im stromlosen Zustand.",
+          cables: ["W-24S2", "W-GND2", "W-IG3", "W-END1", "W-LAN3"]
+        },
+        ndr240: {
+          type: "Platzhalter (Zone B – Hutschiene)",
+          name: "Mean Well NDR-240-24 (optional, 63 mm)",
+          zone: "35-mm-Hutschiene (gestrichelt)",
+          size: "ca. 63 × 125 × 113 mm",
+          pins: "Optionaler Hutschienen-Ersatz für das Tischnetzteil (230 V → 24 V / 10 A)",
+          note: "Nur falls später komplett auf Hutschienen-Netzteil umgebaut wird (Labor-Abnahme für 230 V!).",
+          cables: []
+        },
+        phoenixX1: {
+          type: "Reihenklemmen (Zone B – Hutschiene)",
+          name: "Phoenix X1 – 9× ST 2,5 Rot (+24 V geschaltet)",
+          zone: "35-mm-Hutschiene (inkl. rotem Brücken-Balken)",
+          size: "9 × 5,2 mm = ca. 47 mm",
+          pins: "Einspeisung von X3:2 (+24 V nach Not-Aus) → Abgänge: 3× dryve D1, 2× TB6600, Waveshare VIN+, Reserve",
+          note: "Zugfederklemme ST 2,5 (Art.-Nr. 3031212), 0,08–2,5 mm² flexibel, 8–10 mm abisolieren.",
+          cables: ["W-24S1", "W-24S2", "W-24S3", "W-24S4"]
+        },
+        phoenixX2: {
+          type: "Reihenklemmen (Zone B – Hutschiene)",
+          name: "Phoenix X2 – 9× ST 2,5 Blau (0 V / GND)",
+          zone: "35-mm-Hutschiene (inkl. blauem Brücken-Balken)",
+          size: "9 × 5,2 mm = ca. 47 mm",
+          pins: "Einspeisung vom 24-V-Netzteil COM → Abgänge: 3× dryve D1, 2× TB6600, Waveshare VIN-, Arduino GND",
+          note: "Gemeinsame Bezugsmasse für alle 24-V- und Logik-Verbraucher sauber an einem Punkt.",
+          cables: ["W-GND1", "W-GND2", "W-GND3", "W-GND4"]
+        },
+        phoenixX3: {
+          type: "Reihenklemmen (Zone B – Hutschiene)",
+          name: "Phoenix X3 – 6× ST 2,5 Grau + 1× PE (opt.)",
+          zone: "35-mm-Hutschiene",
+          size: "ca. 36 mm (+ 5,2 mm PE)",
+          pins: "X3:1–2 Not-Aus-Schleife, X3:3–4 5 V / GND Verteilung (Servo/Endschalter), X3:5–6 Reserve, PE optional",
+          note: "Saubere Trennung zwischen Not-Aus-Schleife, 5-V-Verteilung und Schutzleiter.",
+          cables: ["W-24S1", "W-5V4", "W-5V5"]
+        },
+        tb1: {
+          type: "Motortreiber (Zone C)",
+          name: "TB6600 #1 (Spannbacken) [alt. DM542T]",
+          zone: "Zwischenboden Zone C (x=505..603, y=240..320)",
+          size: "ca. 98 × 80 mm (Platzhalter 102 × 82 mm)",
+          pins: "VCC/+V (rot), GND (blau), PUL+/DIR+ (Arduino D2/D3), Motor 4-adrig → K1",
+          note: "Kein eigener Endschalter-Eingang! Endschalter geht direkt zum Arduino (D6).",
+          cables: ["W-24S3", "W-GND3", "W-5V3", "W-AUX1"]
+        },
+        tb2: {
+          type: "Motortreiber (Zone C)",
+          name: "TB6600 #2 (Tisch-Höhe) [alt. DM542T]",
+          zone: "Zwischenboden Zone C (x=622..720, y=240..320)",
+          size: "ca. 98 × 80 mm (19 mm Kühl-Abstand zu TB6600 #1)",
+          pins: "VCC/+V (rot), GND (blau), PUL+/DIR+ (Arduino D4/D5), Motor 4-adrig → K3",
+          note: "Offene Luftzirkulation über Kühlrippen gewährleisten.",
+          cables: ["W-24S3", "W-GND3", "W-5V3", "W-AUX3"]
+        },
+        sw: {
+          type: "Netzwerk (Zone D)",
+          name: "5-Port LAN-Switch (08-01110)",
+          zone: "Zwischenboden Zone D (x=268..366, y=245..309)",
+          size: "ca. 98 × 64 mm",
+          pins: "Port 1–3 → dryve D1 (X/Y/Z), Port 4 → Raspberry Pi, Port 5 frei für Laptop, 5 V Power",
+          note: "Wie eine Mehrfachsteckdose für LAN – jede dryve D1 braucht ein eigenes CAT-6-Kabel.",
+          cables: ["W-LAN1", "W-LAN2", "W-LAN3", "W-LAN4", "W-5V2"]
+        },
+        stepdown: {
+          type: "Spannungswandler (Zone D)",
+          name: "Waveshare Step-Down (24 V → 5 V, 4 A)",
+          zone: "Zwischenboden Zone D (x=390..458, y=252..300)",
+          size: "ca. 68 × 48 mm",
+          pins: "VIN+ (X1 rot), VIN- (X2 blau) → 5 V / GND Ausgang an Phoenix X3:3–4",
+          note: "Versorgt Greifer-Servo und Endschalter-Logik; max. Eingangsspannung 36 V beachten!",
+          cables: ["W-24S4", "W-GND4", "W-5V4"]
+        },
+        rpi: {
+          type: "Steuerung (Zone D)",
+          name: "Raspberry Pi (4 / 5)",
+          zone: "Zwischenboden Zone D vorne (x=195..311, y=388..464)",
+          size: "ca. 116 × 76 mm (Ports USB/SD/HDMI nach VORNE)",
+          pins: "USB-C (5 V separat), LAN (Switch Port 4), USB-A → Arduino, CSI-Port → Kamera (K2)",
+          note: "Läuft bei Not-Aus weiter! Freie Zugänglichkeit von microSD & USB an der Vorderkante.",
+          cables: ["W-5V1", "W-LAN4", "W-5V7", "W-5V6"]
+        },
+        arduino: {
+          type: "Steuerung (Zone D)",
+          name: "Arduino Uno R3",
+          zone: "Zwischenboden Zone D vorne (x=380..472, y=392..458)",
+          size: "ca. 92 × 66 mm (USB-B links Richtung Pi)",
+          pins: "USB-B (von Pi), D2–D5 (+GND) → TB6600 #1/#2, D6/D7 (+GND) ← Endschalter Spindel/Tisch",
+          note: "Wird über USB vom Pi mit 5 V versorgt; teilt sich gemeinsame Masse mit X2.",
+          cables: ["W-5V7", "W-5V3", "W-AUX2", "W-AUX4"]
+        }
+      };
+
+      const BOM_DATA = [
+        { type: "Phoenix ST 2,5 (Art.-Nr. 3031212)", color: "Rot", qty: "9 Stk. (+1 Res.)", use: "Klemmenleiste X1: +24 V geschaltet (nach Not-Aus)", note: "0,08–2,5 mm² flexibel", status: "ok", stLabel: "Standard / clipx" },
+        { type: "Phoenix ST 2,5 (Art.-Nr. 3031212)", color: "Blau", qty: "9 Stk. (+1 Res.)", use: "Klemmenleiste X2: 0 V / GND Verteilung", note: "0,08–2,5 mm² flexibel", status: "ok", stLabel: "Standard / clipx" },
+        { type: "Phoenix ST 2,5 (Art.-Nr. 3031212)", color: "Grau", qty: "6 Stk. (+2 Res.)", use: "Klemmenleiste X3: Not-Aus-Schleife, 5 V, Reserve", note: "Durchgangsklemme", status: "ok", stLabel: "Standard / clipx" },
+        { type: "Phoenix ST 2,5-PE (Art.-Nr. 3031238)", color: "Grün-Gelb", qty: "1 Stk. (opt.)", use: "Schutzleiter auf Hutschiene", note: "Optional bei 24-V-Aufbau", status: "lab", stLabel: "Optional" },
+        { type: "Steckbrücken FBS (für ST 2,5)", color: "Rot / Blau", qty: "je 1× 10-pol. (teilbar)", use: "Querverbindung über X1 (rot) & X2 (blau)", note: "Spart Drahtbrücken", status: "ok", stLabel: "clipx / Labor" },
+        { type: "Abschlussdeckel D-ST 2,5", color: "Grau", qty: "3 Stk.", use: "Offene Klemmenenden zwischen X1, X2, X3 schließen", note: "Berührschutz", status: "ok", stLabel: "Standard" },
+        { type: "Endhalter CLIPFIX / E/UK", color: "Grau", qty: "2 Stk.", use: "Fixierung links & rechts auf Hutschiene", note: "Kein Verrutschen", status: "ok", stLabel: "Standard" },
+        { type: "35-mm-Hutschiene (NS 35/7,5)", color: "Stahl verz.", qty: "1× 400–500 mm", use: "Träger für 3× dryve D1 + Phoenix X1–X3", note: "ca. 361 mm belegt", status: "lab", stLabel: "Labor / Best." },
+        { type: "Verdrahtungskanal (geschlitzter Kanal)", color: "Grau", qty: "ca. 1,5–2 m (25×40)", use: "Kanäle V1, H1, H2, Front im Zwischenboden", note: "Saubere Führung", status: "lab", stLabel: "Labor / Best." },
+        { type: "Flexible Litze 0,75–1,0 mm² + Aderendhülsen", color: "Rot / Blau / Orange", qty: "je 3–5 m", use: "24-V-Laststrom, Not-Aus-Schleife & GND", note: "Keine Dupont-Kabel!", status: "lab", stLabel: "Labor" }
+      ];
+
+      const WIRES_DATA = [
+        { id: "W-AC1", group: "ac", path: "Labor-Steckdose → K5 → Mehrfachsteckdose", type: "Schuko-Netzkabel 3× 0,75–1,5 mm²", len: "~2,0 m", status: "lab", stLabel: "Labor" },
+        { id: "W-AC2", group: "ac", path: "Mehrfachsteckdose → 24-V-Netzteil (C13)", type: "Kaltgerätekabel C13 (geschlossenes NT)", len: "~0,5 m", status: "warn", stLabel: "NT prüfen!" },
+        { id: "W-AC3", group: "ac", path: "Mehrfachsteckdose → 5-V-USB-C-Netzteil (Pi)", type: "Steckernetzteil", len: "direkt", status: "ok", stLabel: "Vorhanden" },
+        { id: "W-AC4", group: "ac", path: "Mehrfachsteckdose → 5-V-Switch-Netzteil", type: "Steckernetzteil (BerryBase 08-01110)", len: "direkt", status: "ok", stLabel: "BerryBase" },
+        { id: "W-24P1", group: "p24pre", path: "24-V-NT (+V) → V1 → Front → K4 → Not-Aus (NC in)", type: "Litze 0,75–1,0 mm² orange/rot", len: "~1,3 m", status: "lab", stLabel: "Labor" },
+        { id: "W-24S1", group: "p24sw", path: "Not-Aus (NC out) → K4 → Front → X3:1–2 → X1:1", type: "Litze 0,75–1,0 mm² rot", len: "~1,3 m", status: "lab", stLabel: "Labor" },
+        { id: "W-24S2", group: "p24sw", path: "Phoenix X1:2–4 → dryve D1 (X/Y/Z) X1.1/X1.3/X2.11 (+Brücke X2.7)", type: "Litze 0,75–1,0 mm² rot", len: "3× ~0,35 m", status: "lab", stLabel: "Labor" },
+        { id: "W-24S3", group: "p24sw", path: "Phoenix X1:5–6 → H1 → TB6600 #1 & #2 (VCC/+V)", type: "Litze 0,75–1,0 mm² rot", len: "2× ~0,45 m", status: "lab", stLabel: "Labor" },
+        { id: "W-24S4", group: "p24sw", path: "Phoenix X1:7 → H1 → Waveshare Step-Down (VIN+)", type: "Litze 0,75 mm² rot", len: "~0,40 m", status: "lab", stLabel: "Labor" },
+        { id: "W-GND1", group: "gnd", path: "24-V-NT (COM) → V1 → H1 → Phoenix X2:1", type: "Litze 0,75–1,0 mm² blau", len: "~0,65 m", status: "lab", stLabel: "Labor" },
+        { id: "W-GND2", group: "gnd", path: "Phoenix X2:2–4 → dryve D1 (X/Y/Z) X1.2 & X2.12", type: "Litze 0,75–1,0 mm² blau", len: "3× ~0,35 m", status: "lab", stLabel: "Labor" },
+        { id: "W-GND3", group: "gnd", path: "Phoenix X2:5–6 → H1 → TB6600 #1 & #2 (GND)", type: "Litze 0,75–1,0 mm² blau", len: "2× ~0,45 m", status: "lab", stLabel: "Labor" },
+        { id: "W-GND4", group: "gnd", path: "Phoenix X2:7 → H1 → Waveshare VIN- (+ Arduino GND)", type: "Litze 0,75 mm² blau", len: "~0,45 m", status: "lab", stLabel: "Labor" },
+        { id: "W-IG1", group: "igus", path: "dryve D1 (X) X5/X6 → K1 → Portal Motor/Encoder X", type: "igus M12 5-pol. + 8-pol. (DLE904121451/55)", len: "3,0 m", status: "open", stLabel: "Mit Umang klären" },
+        { id: "W-IG2", group: "igus", path: "dryve D1 (Y) X5/X6 → K1 → Portal Motor/Encoder Y", type: "igus M12 5-pol. + 8-pol. (DLE904121451/55)", len: "3,0 m", status: "open", stLabel: "Mit Umang klären" },
+        { id: "W-IG3", group: "igus", path: "dryve D1 (Z) X5/X6 → K1 → Portal Motor/Enc./Bremse Z", type: "igus M12 + M8 3-pol. Bremse (DLE904121453)", len: "3,0 m", status: "open", stLabel: "Mit Umang klären" },
+        { id: "W-END1", group: "end", path: "3× Portal-Endschalter (X/Y/Z) → K1 → dryve D1 X2.9", type: "3-Pin Kabel / Litze", len: "3× ~0,8 m", status: "ok", stLabel: "Best./BerryBase" },
+        { id: "W-AUX1", group: "aux", path: "TB6600 #1 → H1 → K1 → Clip-Kanal → Spannbacken-Motor", type: "4-adrige Motorleitung (A+/A-/B+/B-)", len: "~1,2 m", status: "ok", stLabel: "Am Motor / Lab." },
+        { id: "W-AUX2", group: "aux", path: "Endschalter Spannbacken → K1 → H2 → Arduino D6/GND", type: "3-Pin Dupont 70 cm (RBS10572)", len: "~0,9 m", status: "ok", stLabel: "Bestellt" },
+        { id: "W-AUX3", group: "aux", path: "TB6600 #2 → K3 → Tisch-Motor", type: "4-adrige Motorleitung (A+/A-/B+/B-)", len: "~0,8 m", status: "ok", stLabel: "Am Motor / Lab." },
+        { id: "W-AUX4", group: "aux", path: "Endschalter Tisch → K3 → H2 → Arduino D7/GND", type: "3-Pin Dupont 70 cm (RBS10572)", len: "~0,7 m", status: "ok", stLabel: "Bestellt" },
+        { id: "W-LAN1", group: "lan", path: "5-Port-Switch Port 1 → H1 → dryve D1 (X) X8", type: "CAT 6 S/FTP Patchkabel (Goobay)", len: "0,5 m", status: "ok", stLabel: "BerryBase" },
+        { id: "W-LAN2", group: "lan", path: "5-Port-Switch Port 2 → H1 → dryve D1 (Y) X8", type: "CAT 6 S/FTP Patchkabel (Goobay)", len: "0,5 m", status: "ok", stLabel: "BerryBase" },
+        { id: "W-LAN3", group: "lan", path: "5-Port-Switch Port 3 → H1 → dryve D1 (Z) X8", type: "CAT 6 S/FTP Patchkabel (Goobay)", len: "0,5 m", status: "ok", stLabel: "BerryBase" },
+        { id: "W-LAN4", group: "lan", path: "5-Port-Switch Port 4 → H2 → Raspberry Pi LAN", type: "CAT 6 S/FTP Patchkabel (Goobay)", len: "0,5–1,0 m", status: "ok", stLabel: "BerryBase" },
+        { id: "W-5V1", group: "v5", path: "5-V-USB-C-Netzteil → H2 → Raspberry Pi (USB-C)", type: "USB-C Stromkabel", len: "~0,6 m", status: "ok", stLabel: "Vorhanden" },
+        { id: "W-5V2", group: "v5", path: "5-V-Switch-Netzteil → H2 → 5-Port-Switch", type: "DC-Kabel 5 V", len: "~0,5 m", status: "ok", stLabel: "BerryBase" },
+        { id: "W-5V3", group: "v5", path: "Arduino Uno (D2–D5 + GND) → H2 → TB6600 #1 & #2 (PUL/DIR)", type: "Dupont 20 cm (RBS16308)", len: "~0,3 m", status: "ok", stLabel: "Bestellt" },
+        { id: "W-5V4", group: "v5", path: "Waveshare Step-Down (5 V / GND) → H2 → Phoenix X3:3–4", type: "Litze 0,5 mm² / Jumper", len: "~0,4 m", status: "lab", stLabel: "Labor / Best." },
+        { id: "W-5V5", group: "v5", path: "Phoenix X3:3–4 → K1 → Greifer-Servo (+5 V / GND / PWM)", type: "3-adrig (Z-Energiekette)", len: "~1,2 m", status: "ok", stLabel: "Am Servo / Best." },
+        { id: "W-5V6", group: "v5", path: "Raspberry Pi (CSI) → H2 → K2 → Pi Camera Module 3 Wide", type: "15-Pin-CSI-Flexkabel", len: "1,0–1,5 m", status: "warn", stLabel: "BerryBase prüfen" },
+        { id: "W-5V7", group: "v5", path: "Raspberry Pi (USB-A) → Arduino Uno R3 (USB-B)", type: "USB-A auf USB-B Kabel", len: "~0,3 m", status: "warn", stLabel: "Labor / BerryBase" }
+      ];
+
+      // Helpers
+      function el(tag, attrs, parent) {
+        const node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            node.setAttribute(k, v);
+          }
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+      function txt(parent, x, y, text, attrs) {
+        const t = el("text", Object.assign({ x, y, "font-family": "Arial, sans-serif", "font-size": 11, fill: "#1E293B" }, attrs), parent);
+        t.textContent = text;
+        return t;
+      }
+
+      // Reusable Dimension Arrow
+      function drawDim(parent, x1, y1, x2, y2, label, offsetText = -6) {
+        const g = el("g", { class: "layer-grid" }, parent);
+        el("line", { x1, y1, x2, y2, stroke: "#64748B", "stroke-width": 1.1 }, g);
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const ah = 6;
+        const p1 = `${x1 + ah * Math.cos(angle + 0.4)},${y1 + ah * Math.sin(angle + 0.4)} ${x1},${y1} ${x1 + ah * Math.cos(angle - 0.4)},${y1 + ah * Math.sin(angle - 0.4)}`;
+        const p2 = `${x2 - ah * Math.cos(angle + 0.4)},${y2 - ah * Math.sin(angle + 0.4)} ${x2},${y2} ${x2 - ah * Math.cos(angle - 0.4)},${y2 - ah * Math.sin(angle - 0.4)}`;
+        el("polyline", { points: p1, fill: "none", stroke: "#64748B", "stroke-width": 1.1 }, g);
+        el("polyline", { points: p2, fill: "none", stroke: "#64748B", "stroke-width": 1.1 }, g);
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        if (Math.abs(x2 - x1) >= Math.abs(y2 - y1)) {
+          txt(g, mx, my + offsetText, label, { "text-anchor": "middle", "font-size": 11, "font-weight": "bold", fill: "#334155" });
+        } else {
+          const tt = txt(g, mx + offsetText, my, label, { "text-anchor": "middle", "font-size": 11, "font-weight": "bold", fill: "#334155", transform: `rotate(-90 ${mx + offsetText} ${my})` });
+        }
+      }
+
+      // Draw Cable helper
+      function drawCable(parent, group, points, wireId, title) {
+        const g = GROUPS[group];
+        const attrs = {
+          d: points,
+          class: `cable-path cable-g-${group}`,
+          stroke: g.color,
+          "stroke-width": g.width,
+          "data-group": group,
+          "data-wire": wireId || "",
+          "data-title": title || g.name
+        };
+        if (g.dash) attrs["stroke-dasharray"] = g.dash;
+        const p = el("path", attrs, parent);
+        const t = el("title", {}, p);
+        t.textContent = title || g.name;
+        return p;
+      }
+
+      // Build Oberdeck content inside a container <g> (0..800 x 0..600)
+      function buildOberdeckContent(root, showDimensions = true) {
+        // Arbeitsplatte
+        el("rect", { x: 0, y: 0, width: 800, height: 600, fill: "#FFFFFF", stroke: "#004C93", "stroke-width": 2.5 }, root);
+
+        // Raster (cm-Einteilung: 50 mm = 5 cm)
+        const gridG = el("g", { class: "layer-grid", opacity: "0.45" }, root);
+        for (let x = 50; x < 800; x += 50) {
+          el("line", { x1: x, y1: 0, x2: x, y2: 600, stroke: "#CBD5E1", "stroke-width": x % 100 === 0 ? 1 : 0.6 }, gridG);
+        }
+        for (let y = 50; y < 600; y += 50) {
+          el("line", { x1: 0, y1: y, x2: 800, y2: y, stroke: "#CBD5E1", "stroke-width": y % 100 === 0 ? 1 : 0.6 }, gridG);
+        }
+
+        // 3030 Alu-Rahmen umlaufend
+        el("rect", { x: 0, y: 0, width: 800, height: 30, fill: "#E2E8F0", stroke: "#94A3B8", "stroke-width": 1 }, root);
+        el("rect", { x: 0, y: 570, width: 800, height: 30, fill: "#E2E8F0", stroke: "#94A3B8", "stroke-width": 1 }, root);
+        el("rect", { x: 0, y: 30, width: 30, height: 540, fill: "#E2E8F0", stroke: "#94A3B8", "stroke-width": 1 }, root);
+        el("rect", { x: 770, y: 30, width: 30, height: 540, fill: "#E2E8F0", stroke: "#94A3B8", "stroke-width": 1 }, root);
+
+        // Beschriftungen Ränder
+        txt(root, 400, 19, "HINTEN (Kabelseite / Portalrückseite) – 3030 Alu-Profil", { "text-anchor": "middle", "font-size": 11, "font-weight": "bold", fill: "#475569" });
+        txt(root, 400, 589, "VORNE (Bedien- & Übergabeseite) – 3030 Alu-Profil", { "text-anchor": "middle", "font-size": 11, "font-weight": "bold", fill: "#475569" });
+        txt(root, 15, 300, "LINKS", { "text-anchor": "middle", "font-size": 10, "font-weight": "bold", fill: "#475569", transform: "rotate(-90 15 300)" });
+        txt(root, 785, 300, "RECHTS", { "text-anchor": "middle", "font-size": 10, "font-weight": "bold", fill: "#475569", transform: "rotate(90 785 300)" });
+
+        // Zonen im Arbeitsraum (450 x 450: x=175..625, y=75..525)
+        const zonesG = el("g", { class: "layer-zones" }, root);
+        el("rect", { x: 175, y: 75, width: 450, height: 450, fill: "#F8FAFC", stroke: "#004C93", "stroke-width": 2, "stroke-dasharray": "6,4" }, zonesG);
+        // Baubereich & Spannbacken (370 x 200)
+        el("rect", { x: 215, y: 75, width: 370, height: 200, fill: "#EBF3FA", stroke: "#1D6FB8", "stroke-width": 1.6 }, zonesG);
+        // Anlieferung R1-R4 (145 x 250)
+        el("rect", { x: 175, y: 275, width: 145, height: 250, fill: "#FEF9C3", opacity: "0.65", stroke: "#CA8A04", "stroke-width": 1.4 }, zonesG);
+        // Einzelstein-Puffer B1-B7 (160 x 250)
+        el("rect", { x: 320, y: 275, width: 160, height: 250, fill: "#DCFCE7", opacity: "0.65", stroke: "#16A34A", "stroke-width": 1.4 }, zonesG);
+        // Abholbereich OB1-OB4 (145 x 250)
+        el("rect", { x: 480, y: 275, width: 145, height: 250, fill: "#E0F2FE", opacity: "0.7", stroke: "#0284C7", "stroke-width": 1.4 }, zonesG);
+
+        // Zone Labels & Slots
+        txt(root, 400, 97, "BAUBEREICH & SPANNBACKEN (370 × 200 mm)", { "text-anchor": "middle", "font-size": 11, "font-weight": "bold", fill: "#004C93" });
+        // Spannbacken stilisiert
+        el("rect", { x: 230, y: 152, width: 340, height: 32, rx: 4, fill: "#CBD5E1", stroke: "#475569", "stroke-width": 1.2 }, root);
+        txt(root, 400, 172, "Aktive Spannbacken-Führung (Spindel)", { "text-anchor": "middle", "font-size": 9.5, fill: "#1E293B" });
+
+        // R1-R4
+        txt(root, 247, 294, "ANLIEFERUNG R1–R4", { "text-anchor": "middle", "font-size": 9.5, "font-weight": "bold", fill: "#854D0E" });
+        const rSlots = [[192,310,48,68,"R1"],[252,310,48,44,"R2"],[192,400,48,68,"R3"],[252,400,48,68,"R4"]];
+        rSlots.forEach(s => {
+          el("rect", { x: s[0], y: s[1], width: s[2], height: s[3], rx: 3, fill: "#FFFFFF", stroke: "#CA8A04", "stroke-width": 1.2 }, root);
+          txt(root, s[0] + s[2]/2, s[1] + s[3]/2 + 4, s[4], { "text-anchor": "middle", "font-size": 10, "font-weight": "bold", fill: "#854D0E" });
+        });
+
+        // B1-B7
+        txt(root, 400, 294, "PUFFER B1–B7", { "text-anchor": "middle", "font-size": 9.5, "font-weight": "bold", fill: "#166534" });
+        for (let i = 0; i < 4; i++) {
+          el("rect", { x: 340, y: 306 + i * 52, width: 42, height: 42, rx: 3, fill: "#FFFFFF", stroke: "#16A34A", "stroke-width": 1.2 }, root);
+          txt(root, 361, 331 + i * 52, `B${i+1}`, { "text-anchor": "middle", "font-size": 9.5, "font-weight": "bold", fill: "#166534" });
+        }
+        for (let i = 0; i < 3; i++) {
+          el("rect", { x: 410, y: 306 + i * 72, width: 48, height: 64, rx: 3, fill: "#FFFFFF", stroke: "#16A34A", "stroke-width": 1.2 }, root);
+          txt(root, 434, 342 + i * 72, `B${i+5}`, { "text-anchor": "middle", "font-size": 9.5, "font-weight": "bold", fill: "#166534" });
+        }
+
+        // OB1-OB4
+        txt(root, 552, 294, "ABHOLUNG OB1–OB4", { "text-anchor": "middle", "font-size": 9.5, "font-weight": "bold", fill: "#075985" });
+        const obSlots = [[497,310,48,68,"OB1"],[557,310,48,44,"OB2"],[497,400,48,68,"OB3"],[557,400,48,68,"OB4"]];
+        obSlots.forEach(s => {
+          el("rect", { x: s[0], y: s[1], width: s[2], height: s[3], rx: 3, fill: "#FFFFFF", stroke: "#0284C7", "stroke-width": 1.2 }, root);
+          txt(root, s[0] + s[2]/2, s[1] + s[3]/2 + 4, s[4], { "text-anchor": "middle", "font-size": 9.5, "font-weight": "bold", fill: "#075985" });
+        });
+
+        // igus Portal stilisiert (halbtransparent)
+        const pg = el("g", { class: "interactive-item", "data-id": "portal" }, root);
+        el("rect", { x: 40, y: 35, width: 720, height: 530, fill: "none", stroke: "#475569", "stroke-width": 3, "stroke-dasharray": "10,6", opacity: "0.75" }, pg);
+        // Y-Schienen
+        el("rect", { x: 40, y: 35, width: 22, height: 530, fill: "#CBD5E1", opacity: "0.45", stroke: "#64748B" }, pg);
+        el("rect", { x: 738, y: 35, width: 22, height: 530, fill: "#CBD5E1", opacity: "0.45", stroke: "#64748B" }, pg);
+        // X-Brücke
+        el("rect", { x: 40, y: 120, width: 720, height: 26, fill: "#94A3B8", opacity: "0.38", stroke: "#334155", "stroke-width": 1.2 }, pg);
+        txt(pg, 400, 137, "igus X-Achse Brücke (mit Energiekette)  ·  ca. 77 × 61 cm CAD → 1 cm Tiefe prüfen!", { "text-anchor": "middle", "font-size": 10, "font-weight": "bold", fill: "#0F172A" });
+        // Z-Schlitten
+        el("rect", { x: 378, y: 112, width: 44, height: 42, rx: 4, fill: "#64748B", opacity: "0.6", stroke: "#0F172A" }, pg);
+        txt(pg, 400, 128, "Z+Greifer", { "text-anchor": "middle", "font-size": 8, "font-weight": "bold", fill: "#FFF" });
+
+        // Durchführungen K1-K5
+        const ports = [
+          { id: "K1", x: 300, y: 34, w: 100, h: 22, lbl: "K1 (Portal/Spind.)" },
+          { id: "K2", x: 655, y: 34, w: 60, h: 22, lbl: "K2 (CSI)" },
+          { id: "K3", x: 640, y: 230, w: 55, h: 28, lbl: "K3 (Tisch)" },
+          { id: "K4", x: 640, y: 528, w: 30, h: 30, lbl: "K4" },
+          { id: "K5", x: 0, y: 62, w: 30, h: 32, lbl: "K5" }
+        ];
+        ports.forEach(p => {
+          const g = el("g", { class: "interactive-item", "data-id": p.id }, root);
+          el("rect", { x: p.x, y: p.y, width: p.w, height: p.h, rx: 4, fill: "#0F172A", stroke: "#F59E0B", "stroke-width": 2 }, g);
+          txt(g, p.x + p.w / 2, p.y + p.h / 2 + 3.5, p.lbl, { "text-anchor": "middle", "font-size": 8.5, "font-weight": "bold", fill: "#FEF3C7" });
+        });
+
+        // Kabelverläufe Oberdeck
+        drawCable(root, "igus", "M 390,126 L 390,56 L 350,56", "W-IG1", "igus Motor/Encoder/Bremse (in Energiekette) → K1");
+        drawCable(root, "end", "M 410,126 L 410,64 L 370,64", "W-END1", "Portal-Endschalter X/Y/Z → K1");
+        drawCable(root, "v5", "M 398,112 L 398,48 L 330,48", "W-5V5", "Greifer-Servo (5 V + PWM) → K1");
+        // Spannbacken-Kabel hinten im 3D-Clip-Kanal zu K1
+        drawCable(root, "aux", "M 144,145 L 144,48 L 312,48", "W-AUX1", "Spannbacken-Motor & Endschalter (3D-Clip-Kanal) → K1");
+        // Tisch-Kabel zu K3
+        drawCable(root, "aux", "M 655,190 L 655,230", "W-AUX3", "Tisch-Motor & Endschalter → K3");
+        // Kamera CSI zu K2
+        drawCable(root, "v5", "M 735,75 L 710,75 L 710,45 L 700,45", "W-5V6", "Kamera CSI-Flexkabel (1,0–1,5 m) → K2");
+        // Not-Aus zu K4
+        drawCable(root, "p24pre", "M 685,538 L 670,538", "W-24P1", "+24 V vor Not-Aus → K4");
+        drawCable(root, "p24sw", "M 685,548 L 670,548", "W-24S1", "+24 V geschaltet (nach Not-Aus) → K4");
+        // 230 V raus bei K5
+        drawCable(root, "ac", "M 0,78 L -32,78", "W-AC1", "230-V-Zuleitung zur Laborsteckdose");
+
+        // Spannbacken Motor & Endschalter
+        const msb = el("g", { class: "interactive-item", "data-id": "motor_sb" }, root);
+        el("rect", { x: 122, y: 145, width: 45, height: 45, rx: 4, fill: "#FEF3C7", stroke: "#92400E", "stroke-width": 1.6 }, msb);
+        txt(msb, 144.5, 165, "Motor", { "text-anchor": "middle", "font-size": 8.5, "font-weight": "bold", fill: "#78350F" });
+        txt(msb, 144.5, 177, "Spannb.", { "text-anchor": "middle", "font-size": 8, fill: "#78350F" });
+
+        const esb = el("g", { class: "interactive-item", "data-id": "end_sb" }, root);
+        el("rect", { x: 182, y: 155, width: 23, height: 20, rx: 3, fill: "#CFFAFE", stroke: "#0891B2", "stroke-width": 1.4 }, esb);
+        txt(esb, 193.5, 168, "ES", { "text-anchor": "middle", "font-size": 8, "font-weight": "bold", fill: "#155E75" });
+
+        // Tisch Motor & Endschalter
+        const mti = el("g", { class: "interactive-item", "data-id": "motor_ti" }, root);
+        el("rect", { x: 633, y: 145, width: 45, height: 45, rx: 4, fill: "#FEF3C7", stroke: "#92400E", "stroke-width": 1.6 }, mti);
+        txt(mti, 655.5, 165, "Motor", { "text-anchor": "middle", "font-size": 8.5, "font-weight": "bold", fill: "#78350F" });
+        txt(mti, 655.5, 177, "Tisch", { "text-anchor": "middle", "font-size": 8, fill: "#78350F" });
+
+        const eti = el("g", { class: "interactive-item", "data-id": "end_ti" }, root);
+        el("rect", { x: 638, y: 205, width: 24, height: 20, rx: 3, fill: "#CFFAFE", stroke: "#0891B2", "stroke-width": 1.4 }, eti);
+        txt(eti, 650, 218, "ES", { "text-anchor": "middle", "font-size": 8, "font-weight": "bold", fill: "#155E75" });
+
+        // Kamera Ausleger
+        const cam = el("g", { class: "interactive-item", "data-id": "cam" }, root);
+        el("line", { x1: 735, y1: 75, x2: 520, y2: 195, stroke: "#D97706", "stroke-width": 2.5, "stroke-dasharray": "6,4" }, cam);
+        el("rect", { x: 715, y: 55, width: 40, height: 40, rx: 4, fill: "#FEF3C7", stroke: "#D97706", "stroke-width": 1.8 }, cam);
+        txt(cam, 735, 73, "Kamera", { "text-anchor": "middle", "font-size": 8, "font-weight": "bold", fill: "#92400E" });
+        txt(cam, 735, 84, "Mast", { "text-anchor": "middle", "font-size": 7.5, fill: "#92400E" });
+        el("circle", { cx: 520, cy: 195, r: 10, fill: "#FDE68A", stroke: "#D97706", "stroke-width": 1.8 }, cam);
+        txt(cam, 520, 198, "Cam", { "text-anchor": "middle", "font-size": 7, "font-weight": "bold", fill: "#92400E" });
+
+        // Not-Aus Pilztaster
+        const es = el("g", { class: "interactive-item", "data-id": "estop" }, root);
+        el("rect", { x: 685, y: 510, width: 65, height: 65, rx: 8, fill: "#FDE047", stroke: "#CA8A04", "stroke-width": 2 }, es);
+        el("circle", { cx: 717.5, cy: 542.5, r: 21, fill: "#DC2626", stroke: "#7F1D1D", "stroke-width": 2 }, es);
+        txt(es, 717.5, 540, "NOT", { "text-anchor": "middle", "font-size": 9, "font-weight": "bold", fill: "#FFF" });
+        txt(es, 717.5, 551, "AUS", { "text-anchor": "middle", "font-size": 9, "font-weight": "bold", fill: "#FFF" });
+
+        if (showDimensions) {
+          drawDim(root, 0, -24, 800, -24, "800 mm (80 cm Gesamtbreite)", -8);
+          drawDim(root, -28, 0, -28, 600, "600 mm (60 cm Gesamttiefe)", -10);
+          drawDim(root, 175, 628, 625, 628, "450 mm (Arbeitsraum X)", 15);
+          drawDim(root, 828, 75, 828, 525, "450 mm (Arbeitsraum Y)", 14);
+        }
+      }
+
+      // Build Zwischenboden content inside container <g> (outer 0..800, inner 30..770 x 30..570)
+      function buildZwischenbodenContent(root, showDimensions = true) {
+        // Außenkontur 800x600 mit 4 dunklen 30x30 Alu-Pfosten
+        el("rect", { x: 0, y: 0, width: 800, height: 600, fill: "#F8FAFC", stroke: "#64748B", "stroke-width": 1.8 }, root);
+        // 4 Pfosten
+        [[0,0],[770,0],[0,570],[770,570]].forEach(pt => {
+          el("rect", { x: pt[0], y: pt[1], width: 30, height: 30, fill: "#334155", stroke: "#0F172A" }, root);
+        });
+        // Lichte Innenfläche 740x540 bei offset (+30, +30)
+        const inner = el("g", { transform: "translate(30, 30)" }, root);
+        el("rect", { x: 0, y: 0, width: 740, height: 540, fill: "#FFFFFF", stroke: "#004C93", "stroke-width": 2 }, inner);
+
+        // Raster
+        const gridG = el("g", { class: "layer-grid", opacity: "0.4" }, inner);
+        for (let x = 50; x < 740; x += 50) el("line", { x1: x, y1: 0, x2: x, y2: 540, stroke: "#CBD5E1", "stroke-width": 0.7 }, gridG);
+        for (let y = 50; y < 540; y += 50) el("line", { x1: 0, y1: y, x2: 740, y2: y, stroke: "#CBD5E1", "stroke-width": 0.7 }, gridG);
+
+        // Belüftungshinweis oben/unten
+        txt(root, 400, 19, "↕ Offene Lüftungsschlitze / Gitter (hinten & vorne) – keine geschlossene Plastikbox!", { "text-anchor": "middle", "font-size": 10.5, "font-weight": "bold", fill: "#1D6FB8" });
+
+        // 4 Zonen
+        const zonesG = el("g", { class: "layer-zones" }, inner);
+        el("rect", { x: 12, y: 15, width: 220, height: 310, rx: 6, fill: "#FFF7ED", stroke: "#F97316", "stroke-width": 1.2, "stroke-dasharray": "5,4" }, zonesG);
+        txt(zonesG, 18, 28, "ZONE A: 230 V & Netzteile", { "font-size": 9, "font-weight": "bold", fill: "#C2410C" });
+
+        el("rect", { x: 260, y: 32, width: 465, height: 150, rx: 6, fill: "#EBF3FA", stroke: "#1D6FB8", "stroke-width": 1.2, "stroke-dasharray": "5,4" }, zonesG);
+        txt(zonesG, 268, 26, "ZONE B: 35-mm-Hutschiene (Leistung & Klemmen)", { "font-size": 9, "font-weight": "bold", fill: "#004C93" });
+
+        el("rect", { x: 495, y: 232, width: 230, height: 96, rx: 6, fill: "#FEF3C7", opacity: "0.75", stroke: "#92400E", "stroke-width": 1.2, "stroke-dasharray": "5,4" }, zonesG);
+        txt(zonesG, 502, 227, "ZONE C: Zusatzachsen-Treiber", { "font-size": 9, "font-weight": "bold", fill: "#78350F" });
+
+        el("rect", { x: 180, y: 235, width: 298, height: 240, rx: 6, fill: "#ECFDF5", stroke: "#16A34A", "stroke-width": 1.2, "stroke-dasharray": "5,4" }, zonesG);
+        txt(zonesG, 188, 229, "ZONE D: Logik, 5 V & Netzwerk", { "font-size": 9, "font-weight": "bold", fill: "#166534" });
+
+        // Verdrahtungskanäle
+        const ductsG = el("g", { class: "layer-ducts" }, inner);
+        const ducts = [
+          { x: 238, y: 25, w: 20, h: 465, lbl: "V1" },
+          { x: 258, y: 188, w: 462, h: 30, lbl: "Kanal H1 (Leistung 24 V & Motoren)" },
+          { x: 178, y: 336, w: 542, h: 30, lbl: "Kanal H2 (5 V / LAN / Signale)" },
+          { x: 25, y: 488, w: 685, h: 28, lbl: "Kanal Front (Not-Aus & Service)" }
+        ];
+        ducts.forEach(d => {
+          el("rect", { x: d.x, y: d.y, width: d.w, height: d.h, fill: "#E2E8F0", stroke: "#94A3B8", "stroke-width": 1, "stroke-dasharray": "4,3", opacity: "0.7" }, ductsG);
+          if (d.w > d.h) txt(ductsG, d.x + d.w / 2, d.y + d.h / 2 + 3.5, d.lbl, { "text-anchor": "middle", "font-size": 8.5, fill: "#475569", "font-weight": "bold" });
+          else txt(ductsG, d.x + 10, d.y + d.h / 2, d.lbl, { "text-anchor": "middle", "font-size": 8, fill: "#475569", "font-weight": "bold", transform: `rotate(-90 ${d.x+10} ${d.y+d.h/2})` });
+        });
+
+        // Fluchtende Durchführungen K1-K5 (inner Koordinaten!)
+        const ports = [
+          { id: "K1", x: 270, y: 4, w: 100, h: 22, lbl: "K1" },
+          { id: "K2", x: 625, y: 4, w: 60, h: 22, lbl: "K2" },
+          { id: "K3", x: 610, y: 200, w: 55, h: 28, lbl: "K3" },
+          { id: "K4", x: 610, y: 498, w: 30, h: 30, lbl: "K4" },
+          { id: "K5", x: 0, y: 32, w: 18, h: 32, lbl: "K5" }
+        ];
+        ports.forEach(p => {
+          const g = el("g", { class: "interactive-item", "data-id": p.id }, inner);
+          el("rect", { x: p.x, y: p.y, width: p.w, height: p.h, rx: 3, fill: "#0F172A", stroke: "#F59E0B", "stroke-width": 1.8 }, g);
+          txt(g, p.x + p.w/2, p.y + p.h/2 + 3.5, p.lbl, { "text-anchor": "middle", "font-size": 8.5, "font-weight": "bold", fill: "#FEF3C7" });
+        });
+
+        // KABEL (orthogonal in Kanälen geroutet)
+        // 230 V AC
+        drawCable(inner, "ac", "M 0,48 L 20,48", "W-AC1", "230 V AC: K5 → Mehrfachsteckdose");
+        drawCable(inner, "ac", "M 65,85 L 65,102", "W-AC2", "230 V AC: Mehrfachsteckdose → 24-V-Netzteil");
+        drawCable(inner, "ac", "M 42,85 L 42,236", "W-AC3", "230 V AC: Mehrfachsteckdose → 5-V-Netzteile");
+        // +24 V vor Not-Aus (orange gestrichelt)
+        drawCable(inner, "p24pre", "M 225,180 L 245,180 L 245,506 L 610,506", "W-24P1", "+24 V vor Not-Aus: NT → V1 → Front → K4");
+        // +24 V geschaltet nach Not-Aus (rot)
+        drawCable(inner, "p24sw", "M 610,516 L 251,516 L 251,200 L 580,200 L 580,175", "W-24S1", "+24 V geschaltet: K4 → Front → V1 → H1 → Phoenix X1");
+        drawCable(inner, "p24sw", "M 575,196 L 310,196 L 310,165", "W-24S2", "+24 V geschaltet: Phoenix X1 → 3× dryve D1");
+        drawCable(inner, "p24sw", "M 555,196 L 555,240", "W-24S3", "+24 V geschaltet: X1 → TB6600 #1");
+        drawCable(inner, "p24sw", "M 670,196 L 670,240", "W-24S3", "+24 V geschaltet: X1 → TB6600 #2");
+        drawCable(inner, "p24sw", "M 424,196 L 424,252", "W-24S4", "+24 V geschaltet: X1 → Waveshare VIN+");
+        // 0 V / GND (blau)
+        drawCable(inner, "gnd", "M 225,204 L 628,204 L 628,175", "W-GND1", "0 V / GND: 24-V-NT COM → H1 → Phoenix X2");
+        drawCable(inner, "gnd", "M 628,204 L 340,204 L 340,165", "W-GND2", "0 V / GND: X2 → 3× dryve D1");
+        drawCable(inner, "gnd", "M 565,204 L 565,240", "W-GND3", "0 V / GND: X2 → TB6600 #1");
+        drawCable(inner, "gnd", "M 680,204 L 680,240", "W-GND3", "0 V / GND: X2 → TB6600 #2");
+        drawCable(inner, "gnd", "M 412,204 L 412,252", "W-GND4", "0 V / GND: X2 → Waveshare VIN-");
+        // igus Motor/Encoder/Bremse
+        drawCable(inner, "igus", "M 320,40 L 320,26", "W-IG1", "igus Motor/Enc./Bremse → K1");
+        drawCable(inner, "end", "M 350,40 L 350,26", "W-END1", "Portal-Endschalter → K1");
+        // Zusatzachsen
+        drawCable(inner, "aux", "M 520,240 L 520,210 L 300,210 L 300,26", "W-AUX1", "TB6600 #1 Motor → H1 → K1");
+        drawCable(inner, "aux", "M 640,240 L 640,228", "W-AUX3", "TB6600 #2 Motor → K3");
+        drawCable(inner, "aux", "M 656,228 L 656,356 L 440,356 L 440,392", "W-AUX4", "Tisch-Endschalter → Arduino D7");
+        // LAN CAT 6
+        drawCable(inner, "lan", "M 295,245 L 295,212 L 360,212 L 360,165", "W-LAN1", "LAN CAT 6: Switch Ports 1–3 → dryve D1 (X/Y/Z)");
+        drawCable(inner, "lan", "M 285,309 L 285,350 L 245,350 L 245,388", "W-LAN4", "LAN CAT 6: Switch Port 4 → Raspberry Pi");
+        // 5 V / USB / PWM / CSI
+        drawCable(inner, "v5", "M 170,272 L 185,272 L 185,418 L 195,418", "W-5V1", "5 V USB-C → Raspberry Pi");
+        drawCable(inner, "v5", "M 170,260 L 268,260", "W-5V2", "5 V → 5-Port-Switch");
+        drawCable(inner, "v5", "M 311,425 L 380,425", "W-5V7", "USB-A → USB-B (Raspberry Pi ↔ Arduino)");
+        drawCable(inner, "v5", "M 426,392 L 426,346 L 540,346 L 540,320", "W-5V3", "Arduino PUL/DIR → TB6600 #1");
+        drawCable(inner, "v5", "M 426,346 L 665,346 L 665,320", "W-5V3", "Arduino PUL/DIR → TB6600 #2");
+        drawCable(inner, "v5", "M 305,400 L 482,400 L 482,350 L 730,350 L 730,15 L 685,15", "W-5V6", "Kamera CSI-Flexkabel → K2");
+
+        // BAUTEILE
+        // 1. Mehrfachsteckdose
+        const sd = el("g", { class: "interactive-item", "data-id": "steckdose" }, inner);
+        el("rect", { x: 20, y: 30, width: 205, height: 55, rx: 5, fill: "#E2E8F0", stroke: "#334155", "stroke-width": 1.6 }, sd);
+        for (let i = 0; i < 3; i++) el("circle", { cx: 65 + i * 50, cy: 57, r: 13, fill: "#FFF", stroke: "#475569", "stroke-width": 1.5 }, sd);
+        txt(sd, 122.5, 41, "Mehrfachsteckdose 230 V", { "text-anchor": "middle", "font-size": 8.5, "font-weight": "bold", fill: "#0F172A" });
+
+        // 2. 24-V-Netzteil
+        const nt = el("g", { class: "interactive-item", "data-id": "nt24" }, inner);
+        el("rect", { x: 20, y: 102, width: 205, height: 118, rx: 6, fill: "#FFF7ED", stroke: "#EA580C", "stroke-width": 1.8 }, nt);
+        txt(nt, 122.5, 134, "24-V-Netzteil (Platzhalter)", { "text-anchor": "middle", "font-size": 10.5, "font-weight": "bold", fill: "#9A3412" });
+        txt(nt, 122.5, 152, "Geschl. Tischnetzteil 200 W / 8,33 A (C14)", { "text-anchor": "middle", "font-size": 8.2, fill: "#7C2D12" });
+        txt(nt, 122.5, 166, "oder RBS13642 (mit Labor-Abnahme!)", { "text-anchor": "middle", "font-size": 8.2, "font-weight": "bold", fill: "#9A3412" });
+        el("rect", { x: 180, y: 192, width: 34, height: 16, rx: 2, fill: "#FED7AA", stroke: "#C2410C" }, nt);
+        txt(nt, 197, 203, "C14/DC", { "text-anchor": "middle", "font-size": 7, fill: "#7C2D12" });
+
+        // 3. 5-V-Netzteile
+        const n5 = el("g", { class: "interactive-item", "data-id": "nt5" }, inner);
+        el("rect", { x: 20, y: 236, width: 150, height: 72, rx: 5, fill: "#FEF3C7", stroke: "#D97706", "stroke-width": 1.6 }, n5);
+        txt(n5, 95, 265, "5-V-USB-C-NT (Pi)", { "text-anchor": "middle", "font-size": 9, "font-weight": "bold", fill: "#92400E" });
+        txt(n5, 95, 281, "+ 5-V-Switch-NT", { "text-anchor": "middle", "font-size": 8.5, fill: "#92400E" });
+        txt(n5, 95, 295, "(läuft bei Not-Aus weiter)", { "text-anchor": "middle", "font-size": 7.5, fill: "#78350F" });
+
+        // 4. Hutschiene Rahmen (400 mm NS 35/7,5)
+        el("rect", { x: 265, y: 36, width: 455, height: 142, rx: 5, fill: "#F1F5F9", stroke: "#004C93", "stroke-width": 1.5 }, inner);
+        el("rect", { x: 272, y: 92, width: 441, height: 30, fill: "#CBD5E1", stroke: "#64748B", "stroke-width": 1 }, inner);
+        // Endhalter L/R
+        el("rect", { x: 273, y: 60, width: 8, height: 95, fill: "#64748B" }, inner);
+        el("rect", { x: 704, y: 60, width: 8, height: 95, fill: "#64748B" }, inner);
+
+        // dryve D1 X/Y/Z
+        [["dryveX", 283, "D1 X"], ["dryveY", 320, "D1 Y"], ["dryveZ", 357, "D1 Z"]].forEach(d => {
+          const g = el("g", { class: "interactive-item", "data-id": d[0] }, inner);
+          el("rect", { x: d[1], y: 45, width: 31, height: 124, rx: 3, fill: "#1E293B", stroke: "#0F172A", "stroke-width": 1.2 }, g);
+          el("rect", { x: d[1]+4, y: 52, width: 23, height: 16, fill: "#F97316" }, g);
+          txt(g, d[1]+15.5, 108, d[2], { "text-anchor": "middle", "font-size": 9, "font-weight": "bold", fill: "#FFF" });
+          el("rect", { x: d[1]+4, y: 142, width: 23, height: 18, fill: "#16A34A" }, g);
+        });
+
+        // NDR-240 Platzhalter
+        const ndr = el("g", { class: "interactive-item", "data-id": "ndr240" }, inner);
+        el("rect", { x: 406, y: 45, width: 63, height: 124, rx: 3, fill: "#FFFFFF", stroke: "#64748B", "stroke-width": 1.2, "stroke-dasharray": "4,3" }, ndr);
+        txt(ndr, 437.5, 102, "NDR-240", { "text-anchor": "middle", "font-size": 8.5, "font-weight": "bold", fill: "#64748B" });
+        txt(ndr, 437.5, 114, "(opt. 63mm)", { "text-anchor": "middle", "font-size": 7.5, fill: "#64748B" });
+
+        // Phoenix X1 (rot)
+        const px1 = el("g", { class: "interactive-item", "data-id": "phoenixX1" }, inner);
+        el("rect", { x: 487, y: 62, width: 47, height: 92, rx: 2, fill: "#DC2626", stroke: "#7F1D1D", "stroke-width": 1 }, px1);
+        el("rect", { x: 489, y: 98, width: 43, height: 7, fill: "#FEF08A" }, px1);
+        txt(px1, 510.5, 56, "X1 (9×)", { "text-anchor": "middle", "font-size": 8, "font-weight": "bold", fill: "#991B1B" });
+
+        // Phoenix X2 (blau)
+        const px2 = el("g", { class: "interactive-item", "data-id": "phoenixX2" }, inner);
+        el("rect", { x: 540, y: 62, width: 47, height: 92, rx: 2, fill: "#2563EB", stroke: "#1E3A8A", "stroke-width": 1 }, px2);
+        el("rect", { x: 542, y: 98, width: 43, height: 7, fill: "#FEF08A" }, px2);
+        txt(px2, 563.5, 56, "X2 (9×)", { "text-anchor": "middle", "font-size": 8, "font-weight": "bold", fill: "#1E40AF" });
+
+        // Phoenix X3 (grau + PE)
+        const px3 = el("g", { class: "interactive-item", "data-id": "phoenixX3" }, inner);
+        el("rect", { x: 593, y: 62, width: 32, height: 92, rx: 2, fill: "#94A3B8", stroke: "#475569", "stroke-width": 1 }, px3);
+        el("rect", { x: 626, y: 62, width: 8, height: 92, fill: "#22C55E", stroke: "#15803D", "stroke-width": 0.8 }, px3);
+        txt(px3, 613, 56, "X3+PE", { "text-anchor": "middle", "font-size": 8, "font-weight": "bold", fill: "#334155" });
+
+        // 5. TB6600 #1 & #2
+        [["tb1", 505, "TB6600 #1", "Spannbacken"], ["tb2", 622, "TB6600 #2", "Tisch-Höhe"]].forEach(t => {
+          const g = el("g", { class: "interactive-item", "data-id": t[0] }, inner);
+          el("rect", { x: t[1], y: 240, width: 98, height: 80, rx: 4, fill: "#334155", stroke: "#0F172A", "stroke-width": 1.6 }, g);
+          txt(g, t[1]+49, 274, t[2], { "text-anchor": "middle", "font-size": 9.5, "font-weight": "bold", fill: "#FFF" });
+          txt(g, t[1]+49, 289, t[3], { "text-anchor": "middle", "font-size": 8.2, fill: "#CBD5E1" });
+          txt(g, t[1]+49, 304, "(alt. DM542T)", { "text-anchor": "middle", "font-size": 7, fill: "#94A3B8" });
+        });
+
+        // 6. 5-Port Switch
+        const sw = el("g", { class: "interactive-item", "data-id": "sw" }, inner);
+        el("rect", { x: 268, y: 245, width: 98, height: 64, rx: 5, fill: "#16A34A", stroke: "#14532D", "stroke-width": 1.6 }, sw);
+        txt(sw, 317, 267, "5-Port LAN-Switch", { "text-anchor": "middle", "font-size": 8.5, "font-weight": "bold", fill: "#FFF" });
+        for (let i = 0; i < 5; i++) {
+          el("rect", { x: 277 + i * 16.5, y: 280, width: 12, height: 14, rx: 1, fill: i === 4 ? "#FEF08A" : "#DCFCE7", stroke: "#14532D" }, sw);
+          txt(sw, 283 + i * 16.5, 290, `${i+1}`, { "text-anchor": "middle", "font-size": 7.5, "font-weight": "bold", fill: "#14532D" });
+        }
+        txt(sw, 317, 303, "Port 5: frei f. Laptop", { "text-anchor": "middle", "font-size": 6.8, fill: "#DCFCE7" });
+
+        // 7. Waveshare Step-Down
+        const st = el("g", { class: "interactive-item", "data-id": "stepdown" }, inner);
+        el("rect", { x: 390, y: 252, width: 68, height: 48, rx: 4, fill: "#0284C7", stroke: "#0C4A6E", "stroke-width": 1.5 }, st);
+        txt(st, 424, 273, "Waveshare", { "text-anchor": "middle", "font-size": 8.5, "font-weight": "bold", fill: "#FFF" });
+        txt(st, 424, 286, "24→5 V · 4 A", { "text-anchor": "middle", "font-size": 7.5, fill: "#E0F2FE" });
+
+        // 8. Raspberry Pi
+        const rp = el("g", { class: "interactive-item", "data-id": "rpi" }, inner);
+        el("rect", { x: 195, y: 388, width: 116, height: 76, rx: 5, fill: "#15803D", stroke: "#14532D", "stroke-width": 1.8 }, rp);
+        txt(rp, 253, 420, "Raspberry Pi 4 / 5", { "text-anchor": "middle", "font-size": 9.5, "font-weight": "bold", fill: "#FFF" });
+        txt(rp, 253, 434, "(ROS 2 Jazzy)", { "text-anchor": "middle", "font-size": 8, fill: "#DCFCE7" });
+        txt(rp, 253, 456, "Ports/SD nach VORNE ↓", { "text-anchor": "middle", "font-size": 7.2, fill: "#FEF08A", "font-weight": "bold" });
+
+        // 9. Arduino Uno R3
+        const ar = el("g", { class: "interactive-item", "data-id": "arduino" }, inner);
+        el("rect", { x: 380, y: 392, width: 92, height: 66, rx: 5, fill: "#0E7490", stroke: "#155E75", "stroke-width": 1.8 }, ar);
+        el("rect", { x: 380, y: 416, width: 14, height: 18, fill: "#CBD5E1", stroke: "#334155" }, ar);
+        txt(ar, 426, 422, "Arduino Uno", { "text-anchor": "middle", "font-size": 9, "font-weight": "bold", fill: "#FFF" });
+        txt(ar, 426, 435, "R3 (USB-B)", { "text-anchor": "middle", "font-size": 7.5, fill: "#CFFAFE" });
+
+        if (showDimensions) {
+          drawDim(root, 30, -24, 770, -24, "740 mm (lichte Innenbreite Zwischenboden)", -8);
+          drawDim(root, -28, 30, -28, 570, "540 mm (lichte Innentiefe)", -10);
+          drawDim(root, 0, 628, 800, 628, "800 mm (Außenmaß inkl. 30×30-Alu-Pfosten)", 15);
+        }
+      }
+
+      // Render Oberdeck SVG
+      buildOberdeckContent(document.getElementById("svg-oberdeck"), true);
+
+      // Render Zwischenboden SVG
+      buildZwischenbodenContent(document.getElementById("svg-zwischenboden"), true);
+
+      // Render Durchsicht SVG
+      const ds = document.getElementById("svg-durchsicht");
+      const dsBottom = el("g", { id: "durchsicht-bottom" }, ds);
+      buildZwischenbodenContent(dsBottom, true);
+      const dsTop = el("g", { id: "durchsicht-top", opacity: "0.45" }, ds);
+      buildOberdeckContent(dsTop, false);
+
+      // Render Seitenansicht / Schnitt
+      (function buildSchnitt() {
+        const s = document.getElementById("svg-schnitt");
+        // Koordinaten: y=720 ist Boden (0 mm), Skala = 0.48 px pro mm (1500 mm = 720 px -> y=0)
+        const scale = 0.44;
+        const y0 = 710;
+        const Y = mm => y0 - mm * scale;
+
+        // Bodenlinie
+        el("line", { x1: 20, y1: y0, x2: 860, y2: y0, stroke: "#334155", "stroke-width": 2.5 }, s);
+        txt(s, 440, y0 + 22, "Standfläche / Laborboden (0 mm)", { "text-anchor": "middle", "font-size": 11, "font-weight": "bold", fill: "#475569" });
+
+        // Wettbewerbslimit 1500 mm
+        el("line", { x1: 20, y1: Y(1500), x2: 860, y2: Y(1500), stroke: "#DC2626", "stroke-width": 2, "stroke-dasharray": "8,5" }, s);
+        txt(s, 440, Y(1500) - 8, "WETTBEWERBSLIMIT: max. 150 cm (1500 mm) Gesamthöhe", { "text-anchor": "middle", "font-size": 11, "font-weight": "bold", fill: "#DC2626" });
+
+        // Etage 0: Bodenprofil / Füße (0..30 mm)
+        el("rect", { x: 80, y: Y(30), width: 720, height: 30 * scale, fill: "#64748B", stroke: "#334155" }, s);
+        // Etage 1: Zwischenboden (30..230 mm -> 200 mm licht)
+        el("rect", { x: 80, y: Y(230), width: 720, height: 200 * scale, fill: "#EBF3FA", stroke: "#004C93", "stroke-width": 1.6 }, s);
+        el("rect", { x: 80, y: Y(230), width: 22, height: 200 * scale, fill: "#94A3B8" }, s);
+        el("rect", { x: 778, y: Y(230), width: 22, height: 200 * scale, fill: "#94A3B8" }, s);
+
+        // Komponenten im Schnitt
+        // 24V NT links
+        el("rect", { x: 120, y: Y(80), width: 150, height: 50 * scale, rx: 3, fill: "#FED7AA", stroke: "#EA580C", "stroke-width": 1.4 }, s);
+        txt(s, 195, Y(52), "24-V-NT (~50 mm)", { "text-anchor": "middle", "font-size": 9, "font-weight": "bold", fill: "#9A3412" });
+        // Hutschiene stehend mit dryve D1 (124 mm hoch)
+        el("rect", { x: 350, y: Y(190), width: 120, height: 124 * scale, rx: 3, fill: "#1E293B", stroke: "#0F172A" }, s);
+        txt(s, 410, Y(130), "dryve D1", { "text-anchor": "middle", "font-size": 9.5, "font-weight": "bold", fill: "#FFF" });
+        txt(s, 410, Y(108), "124 mm hoch", { "text-anchor": "middle", "font-size": 8, fill: "#CBD5E1" });
+        // Phoenix davor
+        el("rect", { x: 485, y: Y(170), width: 55, height: 90 * scale, rx: 2, fill: "#DC2626", stroke: "#7F1D1D" }, s);
+        txt(s, 512.5, Y(125), "ST 2,5", { "text-anchor": "middle", "font-size": 8, "font-weight": "bold", fill: "#FFF" });
+        // TB6600 & Pi rechts
+        el("rect", { x: 580, y: Y(140), width: 85, height: 80 * scale, rx: 3, fill: "#334155" }, s);
+        txt(s, 622.5, Y(100), "TB6600", { "text-anchor": "middle", "font-size": 8.5, "font-weight": "bold", fill: "#FFF" });
+        el("rect", { x: 685, y: Y(95), width: 70, height: 35 * scale, rx: 2, fill: "#15803D" }, s);
+        txt(s, 720, Y(76), "Pi 4/5", { "text-anchor": "middle", "font-size": 8, "font-weight": "bold", fill: "#FFF" });
+
+        // Etage 2: Arbeitsplatte (230..250 mm)
+        el("rect", { x: 80, y: Y(250), width: 720, height: 20 * scale, fill: "#CBD5E1", stroke: "#334155", "stroke-width": 1.4 }, s);
+        // Not-Aus vorne rechts
+        el("rect", { x: 735, y: Y(290), width: 32, height: 40 * scale, fill: "#FDE047", stroke: "#CA8A04" }, s);
+        el("rect", { x: 738, y: Y(308), width: 26, height: 18 * scale, rx: 3, fill: "#DC2626" }, s);
+        txt(s, 751, Y(318), "Not-Aus", { "text-anchor": "middle", "font-size": 7.5, "font-weight": "bold", fill: "#991B1B" });
+
+        // Kabel senkrecht durch K1 & K4
+        el("line", { x1: 375, y1: Y(190), x2: 375, y2: Y(340), stroke: "#7C3AED", "stroke-width": 3 }, s);
+        el("line", { x1: 751, y1: Y(250), x2: 751, y2: Y(120), stroke: "#DC2626", "stroke-width": 2.8 }, s);
+
+        // Etage 3: Aufbau oben (Portal + Kamera)
+        el("rect", { x: 220, y: Y(320), width: 340, height: 70 * scale, fill: "#E0F2FE", stroke: "#0284C7", "stroke-dasharray": "4,3" }, s);
+        txt(s, 390, Y(285), "Arbeitsraum / Duplo / Spannbacken (~60–100 mm)", { "text-anchor": "middle", "font-size": 9, fill: "#075985" });
+        // igus Portal
+        el("rect", { x: 110, y: Y(680), width: 610, height: 430 * scale, fill: "none", stroke: "#475569", "stroke-width": 3, "stroke-dasharray": "8,4" }, s);
+        txt(s, 415, Y(650), "igus Raumportal DLE-RG-0002 (~350–450 mm über Platte)", { "text-anchor": "middle", "font-size": 10, "font-weight": "bold", fill: "#334155" });
+        // Kamera-Ausleger (~600 mm über Arbeitsplatte -> 850 mm gesamt)
+        el("line", { x1: 120, y1: Y(250), x2: 120, y2: Y(850), stroke: "#D97706", "stroke-width": 3.5 }, s);
+        el("line", { x1: 120, y1: Y(850), x2: 420, y2: Y(850), stroke: "#D97706", "stroke-width": 3.5 }, s);
+        el("circle", { cx: 420, cy: Y(850), r: 8, fill: "#FDE68A", stroke: "#D97706", "stroke-width": 2 }, s);
+        txt(s, 435, Y(850) + 4, "Pi Cam 3 Wide (~85 cm gesamt · > 65 cm Reserve zum Limit!)", { "font-size": 10, "font-weight": "bold", fill: "#92400E" });
+
+        // Maßpfeile rechts
+        drawDim(s, 835, Y(30), 835, Y(230), "200 mm licht", 14);
+        drawDim(s, 885, Y(0), 885, Y(850), "ca. 850 mm (85 cm)", 14);
+        drawDim(s, 935, Y(0), 935, Y(1500), "1500 mm Limit", 14);
+
+        // Info-Box
+        el("rect", { x: 600, y: Y(1360), width: 410, height: 145, rx: 8, fill: "#EBF3FA", stroke: "#1D6FB8", "stroke-width": 1.5 }, s);
+        txt(s, 616, Y(1315), "Warum 20 cm (200 mm) Fachhöhe?", { "font-size": 11.5, "font-weight": "bold", fill: "#004C93" });
+        txt(s, 616, Y(1265), "• dryve D1 baut stehend ca. 124 mm hoch (139 mm tief).", { "font-size": 9.5, fill: "#1E293B" });
+        txt(s, 616, Y(1220), "• Mit Steckern & Biegeradius der M12-/Litzenkabel", { "font-size": 9.5, fill: "#1E293B" });
+        txt(s, 616, Y(1175), "  sind 18–22 cm lichte Höhe optimal.", { "font-size": 9.5, fill: "#1E293B" });
+        txt(s, 616, Y(1130), "• Offene Lüftungsschlitze vorne/hinten vorsehen!", { "font-size": 9.5, "font-weight": "bold", fill: "#1D6FB8" });
+      })();
+
+      // Render 1:1 Hutschiene (Ansicht 5)
+      (function buildHutschiene() {
+        const s = document.getElementById("svg-hutschiene");
+        const sc = 2.0; // 1 mm = 2 px -> 400 mm = 800 px
+        const ox = 20, oy = 110;
+        // Tragschiene NS 35/7,5 (400 mm)
+        el("rect", { x: ox, y: oy, width: 400 * sc, height: 35 * 1.8, fill: "#CBD5E1", stroke: "#475569", "stroke-width": 1.5 }, s);
+        el("rect", { x: ox, y: oy + 14, width: 400 * sc, height: 35, fill: "#E2E8F0", stroke: "#94A3B8" }, s);
+
+        let cur = 0;
+        const addMod = (wMm, hPx, fill, stroke, label, sub, dashed = false) => {
+          const x = ox + cur * sc;
+          const w = wMm * sc;
+          const y = oy + 31 - hPx / 2;
+          const attrs = { x, y, width: w, height: hPx, rx: 3, fill, stroke, "stroke-width": 1.2 };
+          if (dashed) attrs["stroke-dasharray"] = "5,3";
+          el("rect", attrs, s);
+          if (label) txt(s, x + w/2, y + hPx/2 - 2, label, { "text-anchor": "middle", "font-size": wMm < 15 ? 7 : 9.5, "font-weight": "bold", fill: fill === "#FFFFFF" ? "#475569" : "#FFF" });
+          if (sub) txt(s, x + w/2, y + hPx/2 + 10, sub, { "text-anchor": "middle", "font-size": 7.5, fill: fill === "#FFFFFF" ? "#64748B" : "#E2E8F0" });
+          cur += wMm;
+        };
+
+        addMod(10, 110, "#64748B", "#334155", "E/UK", "");
+        addMod(31, 175, "#1E293B", "#0F172A", "dryve D1", "X · 31mm");
+        cur += 6;
+        addMod(31, 175, "#1E293B", "#0F172A", "dryve D1", "Y · 31mm");
+        cur += 6;
+        addMod(31, 175, "#1E293B", "#0F172A", "dryve D1", "Z · 31mm");
+        cur += 18;
+        addMod(63, 175, "#FFFFFF", "#64748B", "NDR-240-24", "opt. 63mm", true);
+        cur += 18;
+
+        // X1: 9x ST 2,5 Rot
+        const x1Start = ox + cur * sc;
+        for (let i = 1; i <= 9; i++) {
+          el("rect", { x: ox + cur * sc, y: oy - 35, width: 5.2 * sc, height: 132, fill: "#DC2626", stroke: "#7F1D1D", "stroke-width": 0.7 }, s);
+          txt(s, ox + (cur + 2.6) * sc, oy - 42, `${i}`, { "text-anchor": "middle", "font-size": 7.5, "font-weight": "bold", fill: "#991B1B" });
+          cur += 5.2;
+        }
+        // Steckbrücke über X1
+        el("rect", { x: x1Start + 2, y: oy + 24, width: 9 * 5.2 * sc - 4, height: 10, fill: "#FEF08A", stroke: "#CA8A04" }, s);
+        txt(s, x1Start + 23.4 * sc, oy - 56, "Phoenix X1 (+24 V, 9× ST 2,5 Rot)", { "text-anchor": "middle", "font-size": 8.5, "font-weight": "bold", fill: "#991B1B" });
+        // Deckel D-ST
+        addMod(2.2, 132, "#94A3B8", "#475569", "", "");
+
+        // X2: 9x ST 2,5 Blau
+        const x2Start = ox + cur * sc;
+        for (let i = 1; i <= 9; i++) {
+          el("rect", { x: ox + cur * sc, y: oy - 35, width: 5.2 * sc, height: 132, fill: "#2563EB", stroke: "#1E3A8A", "stroke-width": 0.7 }, s);
+          txt(s, ox + (cur + 2.6) * sc, oy - 42, `${i}`, { "text-anchor": "middle", "font-size": 7.5, "font-weight": "bold", fill: "#1E40AF" });
+          cur += 5.2;
+        }
+        el("rect", { x: x2Start + 2, y: oy + 24, width: 9 * 5.2 * sc - 4, height: 10, fill: "#FEF08A", stroke: "#CA8A04" }, s);
+        txt(s, x2Start + 23.4 * sc, oy - 56, "Phoenix X2 (0 V/GND, 9× Blau)", { "text-anchor": "middle", "font-size": 8.5, "font-weight": "bold", fill: "#1E40AF" });
+        addMod(2.2, 132, "#94A3B8", "#475569", "", "");
+
+        // X3: 6x Grau + 1x PE
+        const x3Start = ox + cur * sc;
+        for (let i = 1; i <= 6; i++) {
+          el("rect", { x: ox + cur * sc, y: oy - 35, width: 5.2 * sc, height: 132, fill: "#94A3B8", stroke: "#475569", "stroke-width": 0.7 }, s);
+          txt(s, ox + (cur + 2.6) * sc, oy - 42, `${i}`, { "text-anchor": "middle", "font-size": 7.5, "font-weight": "bold", fill: "#334155" });
+          cur += 5.2;
+        }
+        el("rect", { x: ox + cur * sc, y: oy - 35, width: 5.2 * sc, height: 132, fill: "#22C55E", stroke: "#15803D", "stroke-width": 0.7 }, s);
+        txt(s, ox + (cur + 2.6) * sc, oy - 42, "PE", { "text-anchor": "middle", "font-size": 6.5, "font-weight": "bold", fill: "#166534" });
+        cur += 5.2;
+        txt(s, x3Start + 18 * sc, oy - 56, "X3 (6× Grau) + PE", { "text-anchor": "middle", "font-size": 8.5, "font-weight": "bold", fill: "#334155" });
+        addMod(2.2, 132, "#94A3B8", "#475569", "", "");
+        addMod(10, 110, "#64748B", "#334155", "E/UK", "");
+
+        // Bemaßung
+        drawDim(s, ox, oy + 148, ox + 400 * sc, oy + 148, "400 mm Hutschiene (NS 35/7,5) – ca. 361 mm belegt / ca. 39 mm Reserve", 16);
+      })();
+
+      // Render Tabellen
+      const bomBody = document.getElementById("bomBody");
+      BOM_DATA.forEach(r => {
+        const tr = document.createElement("tr");
+        const stCls = r.status === "ok" ? "st-ok" : r.status === "lab" ? "st-lab" : "st-warn";
+        tr.innerHTML = `<td><strong>${r.type}</strong></td><td>${r.color}</td><td>${r.qty}</td><td>${r.use}</td><td><span class="status-pill ${stCls}">${r.stLabel}</span> <span style="color:#64748B;font-size:0.74rem">${r.note}</span></td>`;
+        bomBody.appendChild(tr);
+      });
+
+      function renderWireTable() {
+        const q = (document.getElementById("wireSearch").value || "").toLowerCase();
+        const gf = document.getElementById("wireGroupFilter").value;
+        const tbody = document.getElementById("wireBody");
+        tbody.innerHTML = "";
+        let count = 0;
+        WIRES_DATA.forEach(w => {
+          if (gf !== "all" && w.group !== gf) return;
+          const hay = `${w.id} ${GROUPS[w.group].name} ${w.path} ${w.type} ${w.stLabel}`.toLowerCase();
+          if (q && !hay.includes(q)) return;
+          count++;
+          const stCls = w.status === "ok" ? "st-ok" : w.status === "lab" ? "st-lab" : w.status === "open" ? "st-open" : "st-warn";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td><strong>${w.id}</strong></td><td><span class="dot" style="background:${GROUPS[w.group].color}"></span>${GROUPS[w.group].name}</td><td>${w.path}</td><td>${w.type}</td><td style="white-space:nowrap">${w.len}</td><td><span class="status-pill ${stCls}">${w.stLabel}</span></td>`;
+          tbody.appendChild(tr);
+        });
+        document.getElementById("wireCount").textContent = `${count} von ${WIRES_DATA.length} Leitungen`;
+      }
+      renderWireTable();
+      document.getElementById("wireSearch").addEventListener("input", renderWireTable);
+      document.getElementById("wireGroupFilter").addEventListener("change", renderWireTable);
+
+      // Inspektor Default-Legende
+      function renderDefaultInspector() {
+        const box = document.getElementById("inspectorContent");
+        let html = `<p style="font-size:0.8rem;color:#475569;margin-top:0">Klicke links auf ein <strong>Bauteil</strong>, eine <strong>Durchführung (K1–K5)</strong> oder ein <strong>Kabel</strong>, um Abmessungen, Klemmen und verbundene Leitungen anzuzeigen.</p>`;
+        html += `<div class="ins-label" style="margin:10px 0 6px">Kabel-Farblegende</div>`;
+        for (const [k, g] of Object.entries(GROUPS)) {
+          html += `<div class="legend-item"><span class="legend-swatch ${g.dash ? 'dashed' : ''}" style="border-top-color:${g.color};border-top-width:${g.width}px"></span><span>${g.name}</span></div>`;
+        }
+        box.innerHTML = html;
+      }
+      renderDefaultInspector();
+
+      // Auswahl & Hervorhebung
+      let highlightedWires = new Set();
+      function clearHighlights() {
+        document.querySelectorAll(".interactive-item.selected").forEach(n => n.classList.remove("selected"));
+        document.querySelectorAll(".cable-path.highlighted, .cable-path.dimmed").forEach(n => n.classList.remove("highlighted", "dimmed"));
+        highlightedWires.clear();
+        renderDefaultInspector();
+      }
+      function highlightWires(wireIds) {
+        highlightedWires = new Set(wireIds);
+        document.querySelectorAll(".cable-path").forEach(p => {
+          const id = p.getAttribute("data-wire");
+          if (highlightedWires.has(id)) {
+            p.classList.add("highlighted");
+            p.classList.remove("dimmed");
+          } else {
+            p.classList.remove("highlighted");
+            p.classList.add("dimmed");
+          }
+        });
+      }
+
+      document.addEventListener("click", e => {
+        const item = e.target.closest(".interactive-item");
+        if (item && item.dataset.id && DETAILS[item.dataset.id]) {
+          const d = DETAILS[item.dataset.id];
+          document.querySelectorAll(".interactive-item.selected").forEach(n => n.classList.remove("selected"));
+          item.classList.add("selected");
+          const cableItems = d.cables.map(id => {
+            const w = WIRES_DATA.find(x => x.id === id);
+            return w ? `<li><strong>${w.id}:</strong> ${w.path}</li>` : "";
+          }).join("");
+          document.getElementById("inspectorContent").innerHTML = `
+            <span class="ins-type">${d.type}</span>
+            <h4 class="ins-name">${d.name}</h4>
+            <div class="ins-row"><span class="ins-label">Ebene / Zone</span><div class="ins-box">${d.zone}</div></div>
+            <div class="ins-row"><span class="ins-label">ca. Abmessungen</span><div class="ins-box">${d.size}</div></div>
+            <div class="ins-row"><span class="ins-label">Anschlüsse / Klemmen</span><div class="ins-box">${d.pins}</div></div>
+            <div class="ins-row"><span class="ins-label">Lüftung / Montagehinweis</span><div class="ins-box">${d.note}</div></div>
+            ${d.cables.length ? `<div class="ins-row"><span class="ins-label">Verbundene Kabel</span><ul class="ins-list">${cableItems}</ul></div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px" id="btnHighlightConnected">Passende Kabel hervorheben</button>` : ""}
+          `;
+          const btnH = document.getElementById("btnHighlightConnected");
+          if (btnH) btnH.addEventListener("click", () => highlightWires(d.cables));
+          return;
+        }
+        const cable = e.target.closest(".cable-path");
+        if (cable) {
+          const wid = cable.getAttribute("data-wire");
+          const w = WIRES_DATA.find(x => x.id === wid);
+          if (w) {
+            highlightWires([w.id]);
+            document.getElementById("inspectorContent").innerHTML = `
+              <span class="ins-type">Kabel · ${GROUPS[w.group].name}</span>
+              <h4 class="ins-name">${w.id}</h4>
+              <div class="ins-row"><span class="ins-label">Verbindung</span><div class="ins-box">${w.path}</div></div>
+              <div class="ins-row"><span class="ins-label">Leitungstyp / Querschnitt</span><div class="ins-box">${w.type}</div></div>
+              <div class="ins-row"><span class="ins-label">ca. Länge</span><div class="ins-box">${w.len}</div></div>
+              <div class="ins-row"><span class="ins-label">Status / Herkunft</span><div class="ins-box">${w.stLabel}</div></div>
+            `;
+          }
+        }
+      });
+
+      document.getElementById("btnResetSelection").addEventListener("click", clearHighlights);
+
+      // Kabel-Filter-Chips
+      const activeGroups = new Set(Object.keys(GROUPS));
+      function applyFilters() {
+        document.querySelectorAll(".cable-path").forEach(p => {
+          const g = p.getAttribute("data-group");
+          if (activeGroups.has(g)) p.classList.remove("cable-group-hidden");
+          else p.classList.add("cable-group-hidden");
+        });
+      }
+      document.querySelectorAll("#cableChips .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          const g = ch.dataset.group;
+          if (activeGroups.has(g)) { activeGroups.delete(g); ch.classList.remove("active"); }
+          else { activeGroups.add(g); ch.classList.add("active"); }
+          applyFilters();
+        });
+      });
+      document.getElementById("btnAllCables").addEventListener("click", () => {
+        Object.keys(GROUPS).forEach(g => activeGroups.add(g));
+        document.querySelectorAll("#cableChips .chip").forEach(ch => ch.classList.add("active"));
+        applyFilters();
+      });
+      document.getElementById("btnNoCables").addEventListener("click", () => {
+        activeGroups.clear();
+        document.querySelectorAll("#cableChips .chip").forEach(ch => ch.classList.remove("active"));
+        applyFilters();
+      });
+
+      // Layer Toggles
+      const toggleLayer = (chkId, cls) => {
+        document.getElementById(chkId).addEventListener("change", e => {
+          document.querySelectorAll(cls).forEach(n => { n.style.display = e.target.checked ? "" : "none"; });
+        });
+      };
+      toggleLayer("chkGrid", ".layer-grid");
+      toggleLayer("chkDucts", ".layer-ducts");
+      toggleLayer("chkZones", ".layer-zones");
+
+      // Deckkraft-Slider Durchsicht
+      const opSlider = document.getElementById("opacitySlider");
+      opSlider.addEventListener("input", () => {
+        document.getElementById("opacityVal").textContent = opSlider.value;
+        document.getElementById("durchsicht-top").setAttribute("opacity", (opSlider.value / 100).toFixed(2));
+      });
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const tab = btn.dataset.tab;
+          const isHutschiene = tab === "hutschiene";
+          document.getElementById("filterToolbar").style.display = isHutschiene ? "none" : "flex";
+          document.getElementById("cadWorkspace").style.display = isHutschiene ? "none" : "grid";
+          document.getElementById("panel-hutschiene").classList.toggle("active", isHutschiene);
+          document.getElementById("opacityCtrl").classList.toggle("show", tab === "durchsicht");
+          document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+          if (!isHutschiene) {
+            document.getElementById("panel-" + tab).classList.add("active");
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
