@@ -9,194 +9,218 @@
       --ude: #004C93;
       --ude-2: #0066C2;
       --ude-soft: #EBF3FA;
-      --bg: #F4F6F9;
+      --bg: #F4F7FA;
       --card: #FFFFFF;
-      --line: #CBD5E1;
-      --line-soft: #E2E8F0;
+      --line: #D6E0EB;
+      --line-strong: #B8C7D9;
       --text: #0F172A;
-      --muted: #64748B;
+      --muted: #52637A;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --radius: 10px;
+      --shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
 
-      /* 9 Kabelgruppen */
-      --c-ac: #475569;
-      --c-p24u: #991B1B;
-      --c-p24: #DC2626;
-      --c-gnd: #1D4ED8;
-      --c-v5: #EA580C;
-      --c-mot: #1E293B;
-      --c-sig: #7C3AED;
-      --c-lan: #0D9488;
-      --c-usb: #6B21A8;
+      /* Kabelgruppen */
+      --g-ac: #475569;
+      --g-p24u: #991B1B;
+      --g-p24: #DC2626;
+      --g-gnd: #1D4ED8;
+      --g-v5: #EA580C;
+      --g-sig: #7C3AED;
+      --g-es: #059669;
+      --g-mot: #1E293B;
+      --g-lan: #0D9488;
     }
 
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.42;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.44;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header */
+    /* Kompakter Header (ohne Warnbanner) */
     .hdr {
       background: var(--card);
       border-bottom: 3px solid var(--ude);
-      padding: 13px 20px;
+      padding: 12px 20px;
     }
     .hdr-in {
-      max-width: 1620px; margin: 0 auto;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      max-width: 1680px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .hdr h1 { margin: 0; font-size: 1.2rem; color: var(--ude); font-weight: 700; letter-spacing: -0.01em; }
-    .hdr-sub { margin: 3px 0 0; font-size: 0.8rem; color: var(--muted); font-weight: 500; }
-    .hdr-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hdr h1 { margin: 0; font-size: 1.18rem; color: var(--ude); font-weight: 700; letter-spacing: -0.01em; }
+    .hdr p { margin: 2px 0 0; font-size: 0.79rem; color: var(--muted); font-weight: 500; }
+    .hdr-actions { display: flex; flex-wrap: wrap; gap: 7px; }
 
     .btn {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 6px 12px; border-radius: 7px; border: 1px solid var(--line);
+      padding: 6px 12px; border-radius: 7px; border: 1px solid var(--line-strong);
       background: var(--card); color: var(--text); font-size: 0.78rem; font-weight: 600;
       cursor: pointer; transition: all 0.14s;
     }
     .btn:hover { background: var(--ude-soft); border-color: var(--ude-2); color: var(--ude); }
-    .btn.active { background: var(--ude-2); border-color: var(--ude-2); color: #FFF; }
-    .btn-primary { background: var(--ude); border-color: var(--ude); color: #FFF; }
-    .btn-primary:hover { background: var(--ude-2); border-color: var(--ude-2); color: #FFF; }
+    .btn.primary { background: var(--ude); border-color: var(--ude); color: #FFF; }
+    .btn.primary:hover { background: var(--ude-2); border-color: var(--ude-2); color: #FFF; }
+    .btn.sm { padding: 4px 9px; font-size: 0.73rem; }
 
-    /* Ansicht-Tabs */
-    .nav-bar {
-      background: var(--card); border-bottom: 1px solid var(--line-soft); padding: 0 20px;
-    }
-    .nav-in {
-      max-width: 1620px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2px;
-    }
-    .view-tab {
+    /* Haupt-Tabs */
+    .nav-bar { background: var(--card); border-bottom: 1px solid var(--line); padding: 0 20px; }
+    .nav-in { max-width: 1680px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2px; }
+    .tab-btn {
       padding: 10px 14px; border: none; background: transparent; color: var(--muted);
       font-size: 0.82rem; font-weight: 600; cursor: pointer;
       border-bottom: 3px solid transparent; transition: all 0.14s;
     }
-    .view-tab:hover { color: var(--ude); background: var(--ude-soft); }
-    .view-tab.active { color: var(--ude); border-bottom-color: var(--ude); }
+    .tab-btn:hover { color: var(--ude); background: var(--ude-soft); }
+    .tab-btn.active { color: var(--ude); border-bottom-color: var(--ude); }
 
-    /* Main */
-    .wrap { max-width: 1620px; margin: 0 auto; padding: 12px 20px 36px; }
+    /* Container */
+    .wrap { max-width: 1680px; margin: 0 auto; padding: 12px 20px 36px; }
 
-    /* Kompakte Steuerleiste */
+    /* Toolbar */
     .toolbar {
-      background: var(--card); border: 1px solid var(--line-soft); border-radius: 10px;
-      padding: 9px 13px; margin-bottom: 12px;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 9px 13px; margin-bottom: 12px; box-shadow: var(--shadow);
       display: flex; flex-direction: column; gap: 8px;
-      box-shadow: 0 1px 2px rgba(15,23,42,0.03);
     }
     .tb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .tb-label { font-size: 0.69rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-    .seg {
-      display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--bg);
-    }
-    .seg button {
-      border: none; background: transparent; padding: 4px 10px; font-size: 0.75rem; font-weight: 600;
-      color: var(--text); cursor: pointer;
-    }
-    .seg button + button { border-left: 1px solid var(--line); }
+    .tb-lbl { font-size: 0.69rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; background: var(--bg); }
+    .seg button { border: none; background: transparent; padding: 4px 10px; font-size: 0.75rem; font-weight: 600; color: var(--text); cursor: pointer; }
+    .seg button + button { border-left: 1px solid var(--line-strong); }
     .seg button.active { background: var(--ude); color: #FFF; }
     .slider-pill {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 600;
-      background: var(--ude-soft); border: 1px solid #BFDBFE; border-radius: 6px; padding: 3px 9px; color: var(--ude);
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px;
+      border-radius: 6px; background: var(--ude-soft); border: 1px solid #BFDBFE;
+      font-size: 0.74rem; font-weight: 600; color: var(--ude);
     }
-    .slider-pill input[type="range"] { width: 82px; accent-color: var(--ude); }
+    .slider-pill input[type="range"] { width: 84px; accent-color: var(--ude); }
     .chk { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 500; cursor: pointer; }
     .chk input { accent-color: var(--ude); }
 
-    .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding-top: 7px; border-top: 1px solid var(--line-soft); }
+    .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding-top: 7px; border-top: 1px solid #EDF2F7; }
     .chip {
       display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px;
-      border: 1px solid var(--line); background: #FFF; font-size: 0.71rem; font-weight: 600;
+      border: 1px solid var(--line-strong); background: #FFF; font-size: 0.71rem; font-weight: 600;
       cursor: pointer; user-select: none; transition: opacity 0.12s, background 0.12s;
     }
     .chip .sw { width: 12px; height: 0; border-top: 3px solid currentColor; border-radius: 2px; }
     .chip .sw.dash { border-top-style: dashed; }
+    .chip .cnt { font-size: 0.66rem; background: #F1F5F9; color: var(--muted); padding: 0 5px; border-radius: 999px; }
     .chip:not(.active) { opacity: 0.34; background: #F1F5F9; }
-    .mini {
-      padding: 2px 8px; font-size: 0.7rem; font-weight: 600; border-radius: 5px;
-      border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer;
-    }
-    .mini:hover { background: var(--ude-soft); color: var(--ude); }
 
-    /* Workspace Grid */
-    .ws {
-      display: grid; grid-template-columns: minmax(0, 1fr) 335px; gap: 12px; align-items: start;
-    }
-    .ws.split { grid-template-columns: minmax(0, 1.32fr) minmax(350px, 0.92fr); }
-    @media (max-width: 1100px) { .ws, .ws.split { grid-template-columns: 1fr; } }
+    /* Workspace: 2 Spalten (SVG links + permanenter Inspektor rechts) */
+    .ws { display: grid; grid-template-columns: minmax(0, 1fr) 348px; gap: 12px; align-items: start; }
+    @media (max-width: 1120px) { .ws { grid-template-columns: 1fr; } }
 
-    .canvas-card {
-      background: var(--card); border: 1px solid var(--line-soft); border-radius: 10px;
-      padding: 12px 14px; overflow-x: auto; box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+    .stage-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 12px 14px; box-shadow: var(--shadow); overflow-x: auto;
     }
-    .cv-head {
-      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 8px;
+    .stage-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
     }
-    .cv-head h2 { margin: 0; font-size: 0.95rem; color: var(--ude); }
-    .cv-head span { font-size: 0.73rem; color: var(--muted); }
+    .stage-head h2 { margin: 0; font-size: 0.96rem; color: var(--ude); }
+    .stage-head span { font-size: 0.74rem; color: var(--muted); }
+    .sub-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .pill {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: var(--bg); color: var(--text); font-size: 0.74rem; font-weight: 600; cursor: pointer;
+    }
+    .pill:hover { background: var(--ude-soft); color: var(--ude); }
+    .pill.active { background: var(--ude); border-color: var(--ude); color: #FFF; }
+
+    .plan-box { margin-bottom: 14px; }
+    .plan-box:last-child { margin-bottom: 0; }
+    .plan-title {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px;
+      margin: 0 0 6px; padding-bottom: 4px; border-bottom: 1px solid #EDF2F7;
+    }
+    .plan-title h3 { margin: 0; font-size: 0.88rem; color: var(--ude); }
+    .plan-title span { font-size: 0.72rem; color: var(--muted); }
+    .plan-note {
+      margin: 6px 0 0; padding: 6px 9px; border-radius: 6px;
+      background: var(--ude-soft); border-left: 3px solid var(--ude);
+      font-size: 0.72rem; color: var(--text);
+    }
+
     svg.plan {
       width: 100%; height: auto; display: block; background: #FFF;
-      border: 1px solid var(--line-soft); border-radius: 7px;
+      border: 1px solid var(--line); border-radius: 7px;
     }
     .view-pane { display: none; }
     .view-pane.active { display: block; }
-    .fn {
-      margin: 7px 0 0; font-size: 0.72rem; color: var(--muted); line-height: 1.35;
-    }
 
-    /* SVG interaktiv */
-    .hit { cursor: pointer; transition: filter 0.12s; }
-    .hit:hover { filter: drop-shadow(0 0 4px rgba(0,102,194,0.55)); }
-    .wire-wrap.dim { opacity: 0.14; }
-    .wire-wrap.hi .wire-halo { opacity: 0.78; }
-    .wire-wrap.hi .wire-line { stroke-width: 4.2 !important; opacity: 1 !important; }
-    .wire-halo { fill: none; stroke: #0F172A; stroke-linecap: round; stroke-linejoin: round; opacity: 0; pointer-events: none; }
-    .wire-line { fill: none; stroke-linecap: round; stroke-linejoin: round; cursor: pointer; }
-    .wire-lbl { pointer-events: none; }
+    /* Interaktive SVG-Zustände */
+    .dev-hit { cursor: pointer; transition: opacity 0.14s, filter 0.12s; }
+    .dev-hit:hover { filter: drop-shadow(0 0 5px rgba(0, 102, 194, 0.55)); }
+    .pin-hit { cursor: pointer; }
+    .pin-hit:hover circle { r: 6.2; stroke-width: 2.2; }
+    .wire-g { transition: opacity 0.14s; }
+    .wire-g.dim { opacity: 0.12; }
+    .wire-g.hi { opacity: 1; }
+    .wire-g.hi .w-line { stroke-width: 3.9 !important; }
+    .wire-g.hi .w-halo { opacity: 0.78; }
+    .w-halo { fill: none; stroke: #0F172A; stroke-linecap: round; stroke-linejoin: round; opacity: 0; pointer-events: none; }
+    .w-line { fill: none; stroke-linecap: round; stroke-linejoin: round; cursor: pointer; }
+    .dev-dim { opacity: 0.28; }
 
-    /* Inspektor / Seitenpanel */
-    .side {
-      background: var(--card); border: 1px solid var(--line-soft); border-radius: 10px;
-      padding: 13px; position: sticky; top: 10px; max-height: calc(100vh - 24px); overflow-y: auto;
-      box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+    /* Kompakte KD-Legende unter dem Plan */
+    .kd-bar {
+      margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 8px 12px; box-shadow: var(--shadow); font-size: 0.74rem; color: var(--text);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
     }
-    .side-tabs { display: flex; gap: 6px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
-    .side-tab {
-      flex: 1; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
-      background: var(--bg); color: var(--text); font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    .kd-badge {
+      display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--ude);
+      cursor: pointer; padding: 2px 7px; border-radius: 5px; background: var(--ude-soft); border: 1px solid #BFDBFE;
     }
-    .side-tab.active { background: var(--ude); border-color: var(--ude); color: #FFF; }
+    .kd-badge:hover { background: var(--ude); color: #FFF; }
+    .kd-item { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .kd-item:hover { color: var(--ude); text-decoration: underline; }
+
+    /* Rechtes Inspektor-Panel */
+    .ins {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 13px; box-shadow: var(--shadow);
+      position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow-y: auto;
+    }
+    .ins-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px solid #EDF2F7; }
+    .ins-head h3 { margin: 0; font-size: 0.88rem; color: var(--ude); }
     .ins-tag {
       display: inline-block; font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
       padding: 2px 7px; border-radius: 4px; background: var(--ude-soft); color: var(--ude); margin-bottom: 5px;
     }
     .ins-title { margin: 0 0 8px; font-size: 0.96rem; color: var(--text); }
-    .ins-block { margin-bottom: 8px; font-size: 0.77rem; }
-    .ins-k { display: block; font-size: 0.67rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
-    .ins-v { background: var(--bg); border: 1px solid var(--line-soft); border-radius: 6px; padding: 6px 8px; }
-    .ins-wires { list-style: none; margin: 0; padding: 0; }
-    .ins-wires li {
-      padding: 4px 6px; border: 1px solid var(--line-soft); border-radius: 5px; margin-bottom: 4px;
-      font-size: 0.73rem; cursor: pointer; background: #FFF;
+    .ins-box {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 7px;
+      padding: 7px 9px; font-size: 0.76rem; margin-bottom: 8px;
     }
-    .ins-wires li:hover { background: var(--ude-soft); border-color: var(--ude-2); }
-    .note-box {
-      border-radius: 7px; padding: 8px 10px; font-size: 0.75rem; margin-bottom: 8px;
-      border-left: 4px solid var(--ude); background: var(--ude-soft); color: #0F172A;
+    .ins-k { display: block; font-size: 0.66rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .ins-note {
+      border-radius: 7px; padding: 8px 10px; font-size: 0.74rem; margin-bottom: 8px;
+      border-left: 4px solid var(--ude); background: var(--ude-soft); color: var(--text);
     }
-    .note-box.amber { border-left-color: #D97706; background: #FFFBEB; color: #78350F; }
-    .note-box strong { display: block; margin-bottom: 2px; }
+    .ins-note.amber { border-left-color: #D97706; background: var(--warn-bg); color: #78350F; }
+    .ins-tbl { width: 100%; border-collapse: collapse; font-size: 0.72rem; margin-top: 4px; }
+    .ins-tbl th, .ins-tbl td { padding: 4px 5px; border-bottom: 1px solid #E2E8F0; text-align: left; vertical-align: top; }
+    .ins-tbl th { font-size: 0.65rem; text-transform: uppercase; color: var(--ude); background: var(--ude-soft); }
+    .ins-tbl tr.wrow { cursor: pointer; }
+    .ins-tbl tr.wrow:hover td { background: #EBF3FA; }
+    .ins-tbl tr.wrow.sel td { background: #DBEAFE; }
 
-    /* Untere Detail-Tabs */
-    .details-card {
-      margin-top: 14px; background: var(--card); border: 1px solid var(--line-soft); border-radius: 10px;
-      overflow: hidden; box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+    /* Untere 4 Detail-Tabs */
+    .details {
+      margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden;
     }
-    .dt-nav {
-      display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line-soft); background: #F1F5F9; padding: 0 8px;
-    }
+    .dt-nav { display: flex; flex-wrap: wrap; background: #F1F5F9; border-bottom: 1px solid var(--line); padding: 0 8px; }
     .dt-btn {
       padding: 10px 14px; border: none; background: transparent; color: var(--muted);
       font-size: 0.82rem; font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent;
@@ -205,346 +229,390 @@
     .dt-btn.active { color: var(--ude); border-bottom-color: var(--ude); background: #FFF; }
     .dt-pane { display: none; padding: 16px 18px; }
     .dt-pane.active { display: block; }
-    .dt-pane h3 { margin: 0 0 5px; font-size: 0.99rem; color: var(--ude); }
+    .dt-pane h3 { margin: 0 0 4px; font-size: 1rem; color: var(--ude); }
     .dt-pane p.sub { margin: 0 0 12px; font-size: 0.79rem; color: var(--muted); }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
-    .sub-card { border: 1px solid var(--line-soft); border-radius: 8px; padding: 12px 13px; background: #FFF; }
-    .sub-card h4 { margin: 0 0 8px; font-size: 0.87rem; color: var(--ude); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .shop-badge { font-size: 0.67rem; padding: 2px 7px; border-radius: 999px; background: var(--ude-soft); color: var(--ude); white-space: nowrap; }
-    .prog-bar { height: 6px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
-    .prog-fill { height: 100%; background: var(--ude-2); transition: width 0.2s; }
+    .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px 13px; background: #FFF; }
+    .card h4 { margin: 0 0 7px; font-size: 0.87rem; color: var(--ude); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .badge { font-size: 0.67rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--ude-soft); color: var(--ude); white-space: nowrap; }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
 
-    .chk-list { list-style: none; margin: 0; padding: 0; }
-    .chk-list li {
-      display: flex; align-items: flex-start; gap: 8px; padding: 5px 0;
-      border-bottom: 1px solid #F1F5F9; font-size: 0.78rem;
-    }
-    .chk-list li:last-child { border-bottom: none; }
-    .chk-list input[type="checkbox"] { margin-top: 2px; accent-color: var(--ude); flex-shrink: 0; cursor: pointer; }
-    .chk-list li.done span.txt { text-decoration: line-through; color: var(--muted); }
-    .warn-tag {
-      display: inline-block; font-size: 0.66rem; font-weight: 700; padding: 1px 5px; border-radius: 4px;
-      background: #FEF3C7; color: #92400E; margin-left: 4px;
-    }
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg); }
+    .kpi .k-lbl { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi .k-val { font-size: 1.28rem; font-weight: 800; color: var(--ude); margin: 2px 0; }
+    .kpi .k-sub { font-size: 0.73rem; color: var(--muted); }
 
-    /* PTFIX Kreise */
-    .ptfix-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 4px; }
-    .pt-dot {
-      width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.65rem; font-weight: 700; border: 1.5px solid #94A3B8; background: #F8FAFC; color: #64748B;
+    /* Checklisten */
+    .prog { height: 6px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+    .prog > div { height: 100%; background: var(--ude-2); transition: width 0.2s; }
+    .chk-ul { list-style: none; margin: 0; padding: 0; }
+    .chk-ul li { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; border-bottom: 1px solid #F1F5F9; font-size: 0.78rem; }
+    .chk-ul li:last-child { border-bottom: none; }
+    .chk-ul input { margin-top: 2px; accent-color: var(--ude); cursor: pointer; flex-shrink: 0; }
+    .chk-ul li.done span.txt { text-decoration: line-through; color: var(--muted); }
+
+    /* PTFIX Slots */
+    .pt-slots { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+    .pt-slot {
+      min-width: 28px; height: 28px; padding: 0 4px; border-radius: 6px;
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 0.63rem; font-weight: 700; border: 1.5px solid #16A34A; background: #DCFCE7; color: #166534;
     }
-    .pt-dot.used-red { background: #DC2626; border-color: #7F1D1D; color: #FFF; }
-    .pt-dot.used-blue { background: #1D4ED8; border-color: #1E3A8A; color: #FFF; }
-    .pt-dot.used-white { background: #EA580C; border-color: #9A3412; color: #FFF; }
+    .pt-slot.red { background: #DC2626; border-color: #7F1D1D; color: #FFF; }
+    .pt-slot.blue { background: #1D4ED8; border-color: #1E3A8A; color: #FFF; }
+    .pt-slot.white { background: #EA580C; border-color: #9A3412; color: #FFF; }
 
     /* Tabellen */
     .tbl-ctrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
     .tbl-ctrl input, .tbl-ctrl select {
-      padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 0.78rem; background: #FFF; color: var(--text);
+      padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 6px; font-size: 0.78rem; background: #FFF; color: var(--text);
     }
-    .tbl-ctrl input { flex: 1; min-width: 190px; }
+    .tbl-ctrl input { flex: 1; min-width: 200px; }
     .tbl-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.77rem; }
-    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
-    th {
-      background: var(--ude-soft); color: var(--ude); font-weight: 700; font-size: 0.7rem;
+    table.std { width: 100%; border-collapse: collapse; font-size: 0.77rem; }
+    table.std th, table.std td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table.std th {
+      background: var(--ude-soft); color: var(--ude); font-weight: 700; font-size: 0.69rem;
       text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap;
     }
-    tr.w-row { cursor: pointer; }
-    tr.w-row:hover td { background: #F1F5F9; }
-    tr.w-row.sel td { background: #DBEAFE; }
-    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    table.std tr.wrow { cursor: pointer; }
+    table.std tr.wrow:hover td { background: #F1F5F9; }
+    table.std tr.wrow.sel td { background: #DBEAFE; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; border: 1px solid rgba(15,23,42,0.2); }
 
-    .meter-wrap { background: #E2E8F0; border-radius: 999px; height: 22px; overflow: hidden; margin: 8px 0 6px; }
-    .meter-fill {
-      height: 100%; background: linear-gradient(90deg, var(--ude), #0284C7); display: flex; align-items: center;
-      padding-left: 10px; color: #FFF; font-size: 0.72rem; font-weight: 700;
+    /* Leistungsbalken & DIP */
+    .meter { background: #E2E8F0; border-radius: 999px; height: 22px; overflow: hidden; margin: 7px 0; }
+    .meter > div {
+      height: 100%; background: linear-gradient(90deg, var(--ude), #0284C7);
+      color: #FFF; font-size: 0.73rem; font-weight: 700; display: flex; align-items: center; padding-left: 10px;
     }
+    .dip-bank { display: inline-flex; gap: 6px; background: #B91C1C; padding: 10px 12px; border-radius: 8px; border: 2px solid #7F1D1D; }
+    .dip-sw { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #FFF; font-size: 0.65rem; font-weight: 700; }
+    .dip-track { width: 16px; height: 34px; background: #450A0A; border-radius: 3px; position: relative; border: 1px solid #FCA5A5; }
+    .dip-knob { width: 14px; height: 14px; background: #FFF; border-radius: 2px; position: absolute; left: 0; }
+    .dip-knob.on { top: 1px; }
+    .dip-knob.off { bottom: 1px; }
 
     @media print {
       body { background: #FFF; }
-      .hdr-btns, .nav-bar, .toolbar, .side-tabs, .tbl-ctrl, .dt-nav { display: none !important; }
-      .ws, .ws.split { grid-template-columns: 1fr !important; }
-      .side { position: static; max-height: none; margin-top: 10px; }
+      .hdr-actions, .nav-bar, .toolbar, .sub-pills, .dt-nav, .tbl-ctrl { display: none !important; }
+      .ws { grid-template-columns: 1fr !important; }
+      .ins { position: static; max-height: none; margin-top: 10px; }
       .dt-pane { display: block !important; page-break-inside: avoid; }
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER (ohne offene-Punkte-Box oder Warnbanner) -->
+  <!-- KOMPAKTER HEADER -->
   <header class="hdr">
     <div class="hdr-in">
       <div>
         <h1>Werkbank- &amp; Kabelverlegeplan – Portalroboter (80 × 60 cm)</h1>
-        <p class="hdr-sub">Geschlossenes 24-V-System · PTFIX Rot/Blau/Weiß · 4-Spindel-Zahnriemen-Hub unter Spannbacken</p>
+        <p>MW GST360A24-C6P · 3× igus dryve D1 · 2× DM542T + Wantai · DES 707 BB MG · Schaltlitze 0,75 / 1,5 mm²</p>
       </div>
-      <div class="hdr-btns">
-        <button class="btn" id="btnReset">Auswahl lösen</button>
-        <button class="btn" id="btnSplit">Split: Plan + Kabelliste</button>
-        <button class="btn btn-primary" onclick="window.print()">Drucken / PDF</button>
+      <div class="hdr-actions">
+        <button class="btn" id="btnShowAll">Alle zeigen</button>
+        <button class="btn primary" onclick="window.print()">Drucken / PDF</button>
       </div>
     </div>
   </header>
 
-  <!-- 5 ANSICHTEN -->
+  <!-- 6 HAUPT-ANSICHTEN -->
   <nav class="nav-bar" aria-label="Ansichten">
     <div class="nav-in">
-      <button class="view-tab active" data-view="boden">Doppelter Boden (74 × 54 cm)</button>
-      <button class="view-tab" data-view="oberdeck">Oberdeck (80 × 60 cm)</button>
-      <button class="view-tab" data-view="durchsicht">Durchsicht (Overlay)</button>
-      <button class="view-tab" data-view="schnitt">Seitenansicht / Schnitt</button>
-      <button class="view-tab" data-view="hutschiene">Hutschiene 1:1 (400 mm)</button>
+      <button class="tab-btn active" data-view="pins">Einzelanschlüsse &amp; Pins</button>
+      <button class="tab-btn" data-view="boden">Zwischenboden (74×54 cm)</button>
+      <button class="tab-btn" data-view="oberdeck">Oberdeck (80×60 cm)</button>
+      <button class="tab-btn" data-view="durchsicht">Durchsicht (2 Ebenen)</button>
+      <button class="tab-btn" data-view="hutschiene">Hutschiene (1:1)</button>
+      <button class="tab-btn" data-view="schnitt">Seitenansicht (bis 150 cm)</button>
     </div>
   </nav>
 
   <main class="wrap">
 
-    <!-- KOMPAKTE STEUERLEISTE -->
+    <!-- TOOLBAR -->
     <section class="toolbar" id="toolbar">
       <div class="tb-row" style="justify-content:space-between">
         <div class="tb-row">
-          <span class="tb-label">Kabelführung</span>
+          <span class="tb-lbl">Kabelführung</span>
           <div class="seg" id="segMode">
             <button class="active" data-mode="parallel">Nebeneinander</button>
             <button data-mode="bundled">Gebündelt</button>
           </div>
           <label class="slider-pill" id="spWrap">
-            Abstand: <strong id="spVal">3.2</strong> mm
-            <input type="range" id="spSlider" min="1" max="5" step="0.2" value="3.2" />
+            Spurabstand: <strong id="spVal">3.0</strong> mm
+            <input type="range" id="spSlider" min="1.2" max="5" step="0.2" value="3.0" />
           </label>
           <label class="slider-pill" id="opWrap" style="display:none">
             Deckkraft Oberdeck: <strong id="opVal">45</strong>%
             <input type="range" id="opSlider" min="0" max="100" value="45" />
           </label>
         </div>
-        <div class="tb-row" style="gap:11px">
-          <label class="chk"><input type="checkbox" id="chkGrid" checked /> Raster &amp; Bemaßung</label>
-          <label class="chk"><input type="checkbox" id="chkDucts" checked /> Verdrahtungskanäle</label>
-          <label class="chk"><input type="checkbox" id="chkZones" checked /> Zonen-Füllung</label>
-          <label class="chk"><input type="checkbox" id="chkLabels" checked /> Kabel-Labels</label>
+        <div class="tb-row" style="gap:10px">
+          <label class="chk"><input type="checkbox" id="chkGrid" checked /> Raster &amp; mm-Skala</label>
+          <label class="chk"><input type="checkbox" id="chkLabels" checked /> Kabel-IDs</label>
         </div>
       </div>
-
-      <div class="chips" id="chipBar">
-        <span class="tb-label" style="margin-right:3px">Gruppen</span>
-        <button class="chip active" data-g="ac" style="color:#475569"><span class="sw dash"></span>230 V AC</button>
-        <button class="chip active" data-g="p24u" style="color:#991B1B"><span class="sw dash"></span>+24 V ungeschaltet</button>
-        <button class="chip active" data-g="p24" style="color:#DC2626"><span class="sw"></span>+24 V geschaltet</button>
-        <button class="chip active" data-g="gnd" style="color:#1D4ED8"><span class="sw"></span>0 V / GND 24 V</button>
-        <button class="chip active" data-g="v5" style="color:#EA580C"><span class="sw"></span>+5 V Servo / Logik</button>
-        <button class="chip active" data-g="mot" style="color:#1E293B"><span class="sw"></span>Motor / Enc / Bremse</button>
-        <button class="chip active" data-g="sig" style="color:#7C3AED"><span class="sw dash"></span>Endschalter &amp; Signale</button>
-        <button class="chip active" data-g="lan" style="color:#0D9488"><span class="sw"></span>LAN / Ethernet</button>
-        <button class="chip active" data-g="usb" style="color:#6B21A8"><span class="sw"></span>USB &amp; CSI-Kamera</button>
-        <button class="mini" id="btnAll">Alle</button>
-        <button class="mini" id="btnNone">Keine</button>
-      </div>
+      <div class="chips" id="chipBar"></div>
     </section>
 
-    <!-- HAUPTBEREICH -->
-    <div class="ws" id="wsGrid">
-      <div class="canvas-card">
-        <div class="view-pane active" id="pane-boden">
-          <div class="cv-head">
-            <h2>Doppelter Boden / Zwischenboden · 740 × 540 mm (lichte Innenfläche)</h2>
-            <span>Exakte 4-Spindel-Zahnriemen-Projektion unter den Spannbacken · KD1–KD5 außerhalb aller Boxen</span>
+    <!-- 2-SPALTEN-WORKSPACE -->
+    <div class="ws">
+      <div>
+        <div class="stage-card">
+
+          <!-- 1. EINZELANSCHLÜSSE & PINS (DEFAULT) -->
+          <div class="view-pane active" id="pane-pins">
+            <div class="stage-head">
+              <h2>Einzelanschlüsse &amp; Pin-Belegung (Plan A, B &amp; C)</h2>
+              <span>Jedes Bauteil, jeder einzelne Pin-Kreis und jede Leitung ist anklickbar</span>
+            </div>
+            <div class="sub-pills" id="subPills">
+              <button class="pill active" data-sub="all">Alle 3 Schaltpläne</button>
+              <button class="pill" data-sub="A">Plan A: Strom &amp; PTFIX</button>
+              <button class="pill" data-sub="B">Plan B: Pi, Arduino, DM542T &amp; Servo</button>
+              <button class="pill" data-sub="C">Plan C: Switch &amp; 3× dryve D1</button>
+            </div>
+
+            <div class="plan-box" data-plan="A">
+              <div class="plan-title">
+                <h3>Plan A · Stromversorgung, Not-Aus, Sicherungen &amp; PTFIX-Verteilung</h3>
+                <span>230 V AC → MW GST360A24-C6P (24 V / 15 A) → 15 A ATO → Not-Aus → PTFIX 12×2,5 Rot/Blau &amp; 6×2,5 Weiß</span>
+              </div>
+              <svg id="svg-planA" class="plan" viewBox="0 0 1120 450" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+
+            <div class="plan-box" data-plan="B">
+              <div class="plan-title">
+                <h3>Plan B · Raspberry Pi, Arduino Uno R3, 2× DM542T, Wantai #1/#2 &amp; Servo DES 707</h3>
+                <span>USB-A→USB-B · D5–D7 / D10–D12 STEP/DIR/ENA · D2/D3 Endschalter · D9 PWM Servo (+5 V via Waveshare)</span>
+              </div>
+              <svg id="svg-planB" class="plan" viewBox="0 0 1120 500" xmlns="http://www.w3.org/2000/svg"></svg>
+              <p class="plan-note"><strong>Korrekturen ggü. Johannas früherer Skizze:</strong> <code>20 V → 24 V</code> · + Not-Aus &amp; Sicherungen (<code>F4/F5 2,5 A T</code>) · Arduino via Pi-USB · <code>D14 (= A0)</code> &amp; <code>D13 (Boot-LED)</code> ersetzt durch <code>D5–D7</code> &amp; <code>D10–D12</code> · <code>D9</code> PWM für DES 707 (<code>+5 V</code> über Waveshare) · <code>D2/D3</code> für Endschalter (<code>INPUT_PULLUP</code> gegen <code>GND</code>) · <code>A0–A2</code> frei / alt. Pi-GPIO.</p>
+            </div>
+
+            <div class="plan-box" data-plan="C">
+              <div class="plan-title">
+                <h3>Plan C · 8-Port LAN-Switch &amp; 3× igus dryve D1 (X, Y, Z)</h3>
+                <span>RJ45 Cat 6 (X8) · X1 24 V/0 V · X2 Enable-Brücke (X2.11→X2.7) &amp; Endschalter (X2.9) · X5 Motor + Z-Bremse · X6 Encoder</span>
+              </div>
+              <svg id="svg-planC" class="plan" viewBox="0 0 1120 460" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
           </div>
-          <svg id="svg-boden" class="plan" viewBox="-46 -40 832 612" xmlns="http://www.w3.org/2000/svg"></svg>
-          <p class="fn"><strong>KD</strong> = Kabeldurchführung (Bohrung mit Gummitülle durch die Arbeitsplatte zwischen Oberdeck und Doppeltem Boden).</p>
+
+          <!-- 2. ZWISCHENBODEN -->
+          <div class="view-pane" id="pane-boden">
+            <div class="stage-head">
+              <h2>Zwischenboden / Doppelter Boden · 740 × 540 mm (lichte Innenfläche)</h2>
+              <span>4-Spindel-Zahnriemen-Hub mit mittigem Hubmotor Wantai #2 · Parallele Kanäle · KD1–KD5</span>
+            </div>
+            <svg id="svg-boden" class="plan" viewBox="-46 -40 832 612" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <!-- 3. OBERDECK -->
+          <div class="view-pane" id="pane-oberdeck">
+            <div class="stage-head">
+              <h2>Oberdeck · Arbeitsfläche &amp; Portalroboter (800 × 600 mm)</h2>
+              <span>3030 Alu-Rahmen · 450×450 mm Arbeitsraum · R1–R4 / B1–B7 / OB1–OB4 · KD1–KD5 (+30,+30 mm Offset)</span>
+            </div>
+            <svg id="svg-oberdeck" class="plan" viewBox="-50 -44 900 680" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <!-- 4. DURCHSICHT -->
+          <div class="view-pane" id="pane-durchsicht">
+            <div class="stage-head">
+              <h2>Durchsicht (2 Ebenen) · Oberdeck über Zwischenboden</h2>
+              <span>1:1-Prüfung der Deckungsgleichheit von KD1–KD5 und dem mittigen Hubmotor</span>
+            </div>
+            <svg id="svg-durchsicht" class="plan" viewBox="-50 -44 900 680" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <!-- 5. HUTSCHIENE 1:1 -->
+          <div class="view-pane" id="pane-hutschiene">
+            <div class="stage-head">
+              <h2>35-mm-Hutschiene NS 35/7,5 · 400 mm Abschnitt (Maßstab 1:1)</h2>
+              <div class="seg" id="segPtfix">
+                <button class="active" data-pt="12">Standard: 12×2,5 / 12×2,5 / 6×2,5 (255 mm)</button>
+                <button data-pt="6">Alternative: 5× 6×2,5 (259 mm)</button>
+              </div>
+            </div>
+            <svg id="svg-hutschiene" class="plan" viewBox="-16 -40 840 395" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <!-- 6. SEITENANSICHT -->
+          <div class="view-pane" id="pane-schnitt">
+            <div class="stage-head">
+              <h2>Seitenansicht / Schnitt · Etagenaufbau bis 1500 mm Höhenlimit</h2>
+              <span>200 mm lichter Zwischenboden · Hubmotor + Zahnriemen unter Spannbacken · Kamera-Mast ~85 cm</span>
+            </div>
+            <svg id="svg-schnitt" class="plan" viewBox="-30 -25 980 730" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
         </div>
 
-        <div class="view-pane" id="pane-oberdeck">
-          <div class="cv-head">
-            <h2>Oberdeck · Arbeitsfläche &amp; Portalroboter (800 × 600 mm)</h2>
-            <span>3030 Alu-Rahmen · 450 × 450 mm Arbeitsraum · 3-Spalten-Layout R / B / OB · KD1–KD5</span>
-          </div>
-          <svg id="svg-oberdeck" class="plan" viewBox="-50 -44 900 680" xmlns="http://www.w3.org/2000/svg"></svg>
-          <p class="fn"><strong>KD</strong> = Kabeldurchführung (Bohrung mit Gummitülle durch die Arbeitsplatte). · Hinweis vordere Ablage: Aktuell dargestelltes 3-Spalten-Layout (R/B/OB, Variante 3). Falls die neueste CAD-Skizze der Ablagefelder abweicht, Bild kurz nachreichen.</p>
-        </div>
-
-        <div class="view-pane" id="pane-durchsicht">
-          <div class="cv-head">
-            <h2>Durchsicht (Overlay) · Oberdeck über Doppeltem Boden</h2>
-            <span>1:1-Alignment der 4 Führungsstangen, des mittigen Hubmotors und von KD1–KD5 (+30 mm Rahmen-Offset)</span>
-          </div>
-          <svg id="svg-durchsicht" class="plan" viewBox="-50 -44 900 680" xmlns="http://www.w3.org/2000/svg"></svg>
-          <p class="fn"><strong>KD</strong> = Kabeldurchführung (Bohrung mit Gummitülle durch die Arbeitsplatte zwischen Oberdeck und Doppeltem Boden).</p>
-        </div>
-
-        <div class="view-pane" id="pane-schnitt">
-          <div class="cv-head">
-            <h2>Seitenansicht / Schnitt · Etagenaufbau bis 1500 mm Höhenlimit</h2>
-            <span>30 mm Füße · 200 mm Doppelter Boden · 20 mm Platte · Hubmotor &amp; GT2-Riemen unter Spannbacken</span>
-          </div>
-          <svg id="svg-schnitt" class="plan" viewBox="-30 -25 990 735" xmlns="http://www.w3.org/2000/svg"></svg>
-        </div>
-
-        <div class="view-pane" id="pane-hutschiene">
-          <div class="cv-head">
-            <h2>35-mm-Hutschiene (400 mm Abschnitt aus 40000543, Maßstab 1:1)</h2>
-            <span>3× dryve D1 + 2× PTFIX Rot (9/12) + 2× PTFIX Blau (9/12) + 1× PTFIX Weiß (2/6) auf 5× NS35-Adaptern</span>
-          </div>
-          <svg id="svg-hutschiene" class="plan" viewBox="-16 -38 840 385" xmlns="http://www.w3.org/2000/svg"></svg>
+        <!-- KOMPAKTE KD1–KD5 LEGENDE IMMER SICHTBAR -->
+        <div class="kd-bar">
+          <strong>KD = Kabeldurchführung (Bohrung Ø 25–30 mm mit Gummitülle):</strong>
+          <span class="kd-item" data-dev="KD1"><span class="kd-badge">KD1</span> Portal X/Y/Z (hi. li.)</span>
+          <span class="kd-item" data-dev="KD2"><span class="kd-badge">KD2</span> Wantai #1 / ES / DES 707 (hi. re.)</span>
+          <span class="kd-item" data-dev="KD3"><span class="kd-badge">KD3</span> CSI Kamera 1,5 m (re. Mi.)</span>
+          <span class="kd-item" data-dev="KD4"><span class="kd-badge">KD4</span> Not-Aus +24 V (vo. re.)</span>
+          <span class="kd-item" data-dev="KD5"><span class="kd-badge">KD5</span> 230-V-Netz (vo. li.)</span>
         </div>
       </div>
 
-      <!-- INSPEKTOR / SPLIT-LISTE -->
-      <aside class="side">
-        <div class="side-tabs">
-          <button class="side-tab active" data-side="ins">Inspektor</button>
-          <button class="side-tab" data-side="lst">Kabelliste</button>
-        </div>
-        <div id="insBox"></div>
-        <div id="lstBox" style="display:none">
-          <div class="tbl-ctrl" style="margin-bottom:6px">
-            <input type="search" id="splitQ" placeholder="Suchen (ID, Klemme, KD1–KD5)..." />
-          </div>
-          <div class="tbl-wrap" style="max-height:calc(100vh - 175px);overflow-y:auto">
-            <table>
-              <thead><tr><th>ID</th><th>Verbindung</th></tr></thead>
-              <tbody id="splitBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </aside>
+      <!-- PERMANENTER RECHTER INSPEKTOR -->
+      <aside class="ins" id="inspector"></aside>
     </div>
 
-    <!-- 4 ÜBERSICHTLICHE DETAIL-TABS -->
-    <section class="details-card">
+    <!-- 4 DETAIL-TABS UNTER DEM PLAN -->
+    <section class="details">
       <div class="dt-nav">
-        <button class="dt-btn active" data-dt="einkauf">1. Einkaufslisten</button>
-        <button class="dt-btn" data-dt="farben">2. Farben, PTFIX &amp; Sicherungen</button>
-        <button class="dt-btn" data-dt="liste">3. Verdrahtungsliste</button>
-        <button class="dt-btn" data-dt="bilanz">4. Leistungsbilanz (24 V)</button>
+        <button class="dt-btn active" data-dt="mengen">1. Kabelmengen &amp; Einkauf</button>
+        <button class="dt-btn" data-dt="ptfix">2. Phoenix PTFIX &amp; Farben</button>
+        <button class="dt-btn" data-dt="liste">3. Komplette Verdrahtungsliste</button>
+        <button class="dt-btn" data-dt="leistung">4. Leistung, DIP-Schalter &amp; Glossar</button>
       </div>
 
-      <!-- TAB 1: EINKAUF -->
-      <div class="dt-pane active" id="dt-einkauf">
+      <!-- TAB 1: KABELMENGEN & EINKAUF -->
+      <div class="dt-pane active" id="dt-mengen">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
           <div>
-            <h3>Abhakbare Einkaufslisten (lokal gespeichert)</h3>
-            <p class="sub" style="margin:0">Status wird im Browser (localStorage) gesichert. Die markierten Hinweise vor dem Bestellen kurz prüfen.</p>
+            <h3>Schaltlitze-Rechner (0,75 &amp; 1,5 mm²)</h3>
+            <p class="sub" style="margin:0">Automatisch berechnet aus allen Leitungen im Plan (X/Y-Weg + Etagensprung + 25 % Reserve + 15 cm Abisolieren je Ader).</p>
           </div>
-          <button class="btn" id="btnResetChecks">Alle Haken zurücksetzen</button>
+          <div class="seg" id="segColors">
+            <button class="active" data-col="7">7-Farben-Plan (übersichtlich)</button>
+            <button data-col="4">Sparsames 4-Farben-Set</button>
+          </div>
+        </div>
+        <div class="kpi-row" id="litzeKpis"></div>
+        <div class="tbl-wrap" style="margin-bottom:12px">
+          <table class="std">
+            <thead><tr><th>Farbe</th><th>Querschnitt</th><th>Verwendung</th><th>Exakt errechnet</th><th>Empf. Kauf-/Labormenge</th></tr></thead>
+            <tbody id="litzeBody"></tbody>
+          </table>
+        </div>
+        <div class="ins-note amber" style="margin-bottom:16px">
+          <strong>Wo 0,75 mm² passt – und 2 kleine Ausnahmen:</strong>
+          <strong>Direkt passend:</strong> <code>PTFIX 2,5 mm²</code> (flexibel mit AEH 0,14–2,5 mm²), <code>dryve D1 X1 &amp; X5</code> (bis 2,5 mm²), <code>DM542T</code> Schraubklemmen und <code>BUL FX0380</code> Halter (bis 1 mm²).<br>
+          <strong>2 Ausnahmen:</strong> (1) <code>dryve D1 X2</code> (I/O-Klemme) ist laut igus-Handbuch bis max. <strong>0,5 mm²</strong> zugelassen. (2) Die <strong>Arduino-Uno-Buchsenleiste</strong> nimmt keine 0,75-mm²-Aderendhülsen direkt auf → dort entweder Pin-Adapter / Schraub-Shield oder ein kurzes Dupont-Übergangsstück nutzen. Feste Konfektionskabel (CAT 6, USB, CSI, M12/M8) bleiben fertig!
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <h3 style="margin:0">Abhakbare Einkaufsliste (gespeichert im Browser)</h3>
+          <button class="btn sm" id="btnResetChecks">Alle Haken zurücksetzen</button>
         </div>
         <div class="grid-2" id="shopGrid"></div>
       </div>
 
-      <!-- TAB 2: FARBEN, PTFIX & SICHERUNGEN -->
-      <div class="dt-pane" id="dt-farben">
-        <h3>Farben, PTFIX-Belegung &amp; Sicherungen</h3>
-        <p class="sub">Übersichtliche Zuordnung für Hutschiene, 3-adrige Mantelleitungen und Absicherung.</p>
+      <!-- TAB 2: PHOENIX PTFIX & FARBEN -->
+      <div class="dt-pane" id="dt-ptfix">
+        <h3>Phoenix PTFIX 2,5 mm² · Größenvergleich &amp; Slot-Belegung</h3>
+        <p class="sub">Verifizierte Datenblattwerte: Nennquerschnitt 2,5 mm² · flexibel mit AEH 0,14–2,5 mm² · 24 A · 450 V · Abisolierlänge 8–10 mm.</p>
+        <div class="grid-2" style="margin-bottom:14px">
+          <div class="card">
+            <h4>Standard-Empfehlung (kompakter, ohne Brücke) <span class="badge ok">~16,87 € · 79 mm</span></h4>
+            <table class="std">
+              <thead><tr><th>Artikel</th><th>Art.-Nr.</th><th>Maße (B×T×H)</th><th>Belegt / Frei</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1× PTFIX 12×2,5 Rot</strong></td><td><code>3273290</code></td><td>31,5 × 28,6 × 21,7 mm</td><td>7 / <strong>5 frei</strong></td></tr>
+                <tr><td><strong>1× PTFIX 12×2,5 Blau</strong></td><td><code>3273288</code></td><td>31,5 × 28,6 × 21,7 mm</td><td>7 / <strong>5 frei</strong></td></tr>
+                <tr><td><strong>1× PTFIX 6×2,5 Weiß</strong></td><td><code>3273276</code></td><td>16,0 × 28,6 × 21,7 mm</td><td>2 / <strong>4 frei</strong></td></tr>
+                <tr><td><strong>4× PTFIX-NS35 Adapter</strong></td><td><code>3274054</code></td><td>Hutschienen-Montage</td><td>Pflicht-Zubehör!</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h4>Alternative (falls 12×2,5 vergriffen) <span class="badge">~18,06 € · 80 mm</span></h4>
+            <table class="std">
+              <thead><tr><th>Artikel</th><th>Art.-Nr.</th><th>Maße (B×T×H)</th><th>Belegt / Frei</th></tr></thead>
+              <tbody>
+                <tr><td><strong>2× PTFIX 6×2,5 Rot</strong></td><td><code>3273268</code></td><td>je 16,0 × 28,6 × 21,7 mm</td><td>9 / <strong>3 frei</strong> (inkl. Brücke)</td></tr>
+                <tr><td><strong>2× PTFIX 6×2,5 Blau</strong></td><td><code>3273266</code></td><td>je 16,0 × 28,6 × 21,7 mm</td><td>9 / <strong>3 frei</strong> (inkl. Brücke)</td></tr>
+                <tr><td><strong>1× PTFIX 6×2,5 Weiß</strong></td><td><code>3273276</code></td><td>16,0 × 28,6 × 21,7 mm</td><td>2 / <strong>4 frei</strong></td></tr>
+                <tr><td><strong>5× PTFIX-NS35 Adapter</strong></td><td><code>3274054</code></td><td>Hutschienen-Montage</td><td>1 je Block</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
 
-        <div class="grid-3" style="margin-bottom:14px">
-          <div class="sub-card">
-            <h4>PTFIX Rot · +24 V DC <span class="shop-badge">9 / 12 belegt</span></h4>
-            <div style="font-size:0.74rem;color:var(--muted)">2× 3273268 (je 6×2,5 mm²) · 2× NS35-Adapter</div>
-            <div class="ptfix-row" id="ptRed"></div>
-            <div style="font-size:0.72rem;color:var(--muted)">1× Not-Aus rein · 2× Brücke (1,5 mm²) · 6× Abgänge (3× D1, 2× DM542T, 1× Waveshare)</div>
+        <div class="grid-3" id="ptSlotCards" style="margin-bottom:14px"></div>
+
+        <div class="card">
+          <h4>Sicherungs- &amp; Schutzkonzept (24-V-Kreis)</h4>
+          <table class="std">
+            <thead><tr><th>Sicherung</th><th>Schützt Zweig</th><th>Halter</th><th>Wert / Charakteristik</th></tr></thead>
+            <tbody>
+              <tr><td><strong>F0 (Haupt)</strong></td><td>Hauptleitung 1,5 mm² (vor Not-Aus)</td><td>KFZ-ATO (1,5–2,5 mm²)</td><td><strong>15 A KFZ</strong></td></tr>
+              <tr><td><strong>F1 / F2 / F3</strong></td><td>3× igus dryve D1 (X, Y, Z)</td><td>3× BUL FX0380 (5×20 mm)</td><td><strong>3× 4 A träge (T)</strong></td></tr>
+              <tr><td><strong>F4 / F5</strong></td><td>2× DM542T (#1 Spannbacken, #2 Hub)</td><td>2× BUL FX0380 (5×20 mm)</td><td><strong>2× 2,5 A träge (T)</strong></td></tr>
+              <tr><td><strong>F6</strong></td><td>Waveshare DC-DC Step-Down (24→5 V)</td><td>1× BUL FX0380 (5×20 mm)</td><td><strong>1× 2 A / 1,25 A träge (T)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: KOMPLETTE VERDRAHTUNGSLISTE -->
+      <div class="dt-pane" id="dt-liste">
+        <h3>Komplette Verdrahtungsliste (Single Source of Truth)</h3>
+        <div class="tbl-ctrl">
+          <input type="search" id="wSearch" placeholder="Suchen nach ID, Bauteil, Pin, Farbe, KD1–KD5..." />
+          <select id="wGrp"><option value="all">Alle Gruppen</option></select>
+          <select id="wDev"><option value="all">Alle Bauteile</option></select>
+          <span id="wCount" style="font-size:0.75rem;color:var(--muted)"></span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="std">
+            <thead><tr><th>ID</th><th>Gruppe</th><th>Von (Bauteil : Pin)</th><th>Nach (Bauteil : Pin)</th><th>Farbe</th><th>Querschnitt</th><th>Länge ca.</th><th>Sicherung / Hinweis</th></tr></thead>
+            <tbody id="wBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: LEISTUNG, DIP-SCHALTER & GLOSSAR -->
+      <div class="dt-pane" id="dt-leistung">
+        <h3>24-V-Leistungsbilanz · MW GST360A24-C6P (15 A / 360 W)</h3>
+        <div class="card" style="margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700">
+            <span>Konservative Gesamtlast: ~10,4 – 10,9 A (~248 – 262 W)</span>
+            <span style="color:var(--ok)">Reserve: ~4,1 – 4,6 A (~98 – 112 W)</span>
           </div>
-          <div class="sub-card">
-            <h4>PTFIX Blau · 0 V / GND <span class="shop-badge">9 / 12 belegt</span></h4>
-            <div style="font-size:0.74rem;color:var(--muted)">2× 3273266 (je 6×2,5 mm²) · 2× NS35-Adapter</div>
-            <div class="ptfix-row" id="ptBlue"></div>
-            <div style="font-size:0.72rem;color:var(--muted)">1× MW GST360 0 V rein · 2× Brücke (1,5 mm²) · 6× Abgänge (inkl. Arduino-GND)</div>
-          </div>
-          <div class="sub-card">
-            <h4>PTFIX Weiß · +5 V DC <span class="shop-badge">2 / 6 belegt</span></h4>
-            <div style="font-size:0.74rem;color:var(--muted)">1× 3273276 (6×2,5 mm²) · 1× NS35-Adapter</div>
-            <div class="ptfix-row" id="ptWhite"></div>
-            <div style="font-size:0.72rem;color:var(--muted)">1× Waveshare VOUT+ (+5 V) · 1× Servo DES 707 BB MG (+5 V) · 4× frei</div>
-          </div>
+          <div class="meter"><div style="width:72%">~72 % Auslastung (10,8 / 15,0 A)</div></div>
         </div>
 
         <div class="grid-2" style="margin-bottom:14px">
-          <div class="sub-card">
-            <h4>Aderfarben &amp; Querschnitte (Zentrallager-Mantelleitung)</h4>
-            <table>
-              <thead><tr><th>Aderfarbe</th><th>Verwendung</th><th>Querschnitt / Leitung</th></tr></thead>
+          <div class="card">
+            <h4>DM542T DIP-Schalter (beide Treiber #1 &amp; #2) <span class="badge">2,36 A RMS / 1600/U</span></h4>
+            <div style="margin:8px 0 10px" id="dipBox"></div>
+            <table class="std">
               <tbody>
-                <tr><td><strong>Braun</strong></td><td><strong>+24 V DC</strong> (bzw. +5 V nach Waveshare klar markieren)</td><td>1,5 mm² Haupt (H05VV-F) · 0,75 mm² Abzweige (H03VV-F)</td></tr>
-                <tr><td><strong>Blau</strong></td><td><strong>0 V / GND</strong> (gemeinsame Bezugsmasse)</td><td>1,5 mm² Haupt · 0,75 mm² Abzweige</td></tr>
-                <tr><td><strong>Grün-Gelb</strong></td><td><strong>Unbelegt lassen!</strong> NIE für +24 V oder 0 V nutzen</td><td>Nur für Schutzleiter (PE) reserviert – sauber abisolieren/kappen</td></tr>
+                <tr><td><strong>SW1–SW3</strong></td><td><code>OFF / ON / OFF</code></td><td>2,36 A RMS / 3,31 A Peak (optimal für Wantai 2,5 A)</td></tr>
+                <tr><td><strong>SW4</strong></td><td><code>OFF</code></td><td>Half-Current (halber Strom im Stillstand → kühler)</td></tr>
+                <tr><td><strong>SW5–SW8</strong></td><td><code>OFF / OFF / ON / ON</code></td><td><strong>1600 Impulse / Umdrehung</strong> (1/8 Microstepping)</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="sub-card">
-            <h4>Sicherungs-Übersicht (24-V-Kreis)</h4>
-            <table>
-              <thead><tr><th>Zweig</th><th>Halter</th><th>Sicherung</th><th>Leitung</th></tr></thead>
+          <div class="card">
+            <h4>Einsteiger-Glossar (kurz &amp; verständlich)</h4>
+            <table class="std">
               <tbody>
-                <tr><td><strong>Hauptleitung</strong></td><td>1× KFZ-ATO (1,5–2,5 mm²)</td><td><strong>15 A</strong> KFZ</td><td>1,5 mm² braun</td></tr>
-                <tr><td><strong>dryve D1 (X/Y/Z)</strong></td><td>3× 5×20 mm (BUL FX0380)</td><td><strong>3× 4 A träge (T)</strong></td><td>0,75 mm² braun</td></tr>
-                <tr><td><strong>DM542T (#1 &amp; #2)</strong></td><td>2× 5×20 mm (BUL FX0380)</td><td><strong>2× 2,5 A träge (T)</strong></td><td>0,75 mm² braun</td></tr>
-                <tr><td><strong>Waveshare Step-Down</strong></td><td>1× 5×20 mm (BUL FX0380)</td><td><strong>1× 1,25/2 A träge (T)</strong></td><td>0,75 mm² braun</td></tr>
+                <tr><td><strong>KD1–KD5</strong></td><td><strong>Kabeldurchführung:</strong> Bohrung Ø 25–30 mm mit Gummitülle durch die Tischplatte (Oberdeck ↔ Zwischenboden).</td></tr>
+                <tr><td><strong>Waveshare</strong></td><td>DC-DC-Abwärtswandler (WS-29036, 24 V → 5 V, 4 A). Versorgt den starken Greifer-Servo DES 707 BB MG.</td></tr>
+                <tr><td><strong>PTFIX 2,5 mm²</strong></td><td>Fertig intern gebrückte Push-in-Verteilerblöcke von Phoenix Contact für Hutschiene (mit NS35-Adapter).</td></tr>
+                <tr><td><strong>dryve D1</strong></td><td>Intelligente igus-Motorsteuerung für die Portalachsen X, Y, Z (mit Ethernet/Modbus TCP &amp; eigenem Endschalter).</td></tr>
+                <tr><td><strong>DM542T</strong></td><td>Digitaler Schrittmotortreiber (20–50 V) für die Wantai-Motoren (#1 Spannbacken, #2 Hub/Höhe).</td></tr>
+                <tr><td><strong>träge (T) vs. flink</strong></td><td><strong>Träge (T)</strong> verträgt kurze Einschaltspitzen von Kondensatoren/Servos; <em>flink (F)</em> brennt dabei sofort durch.</td></tr>
+                <tr><td><strong>INPUT_PULLUP</strong></td><td>Interner Widerstand im Arduino: Schalter schaltet einfach gegen <code>GND</code> – kein +5-V-Kabel am Endschalter nötig.</td></tr>
+                <tr><td><strong>Grün-Gelb</strong></td><td>Streng reserviert für den Schutzleiter (<strong>PE</strong>). Niemals für +24 V, 0 V/GND oder Signale verwenden!</td></tr>
               </tbody>
             </table>
           </div>
-        </div>
-
-        <div class="note-box">
-          <strong>Kurz erklärt: Was ist KD? Was ist Waveshare?</strong>
-          <strong>KD (KD1–KD5):</strong> Kabeldurchführung – eine Bohrung mit Gummitülle durch die 20-mm-Arbeitsplatte zwischen Oberdeck und Doppeltem Boden (kein DIN-Relais!).<br>
-          <strong>Waveshare:</strong> Markenname des DC-DC-Abwärtswandlers (BerryBase WS-29036, 33 × 16 × 5,7 mm). Wandelt 24 V DC fest auf 5 V DC (bis 4 A Dauerstrom, 90 % Wirkungsgrad) für den Greifer-Servo DES 707 BB MG herunter. Nackte Mini-Platine mit 4 Lötpads (VIN+, VIN-, VOUT+, GND-) – Kabel anlöten &amp; mit Schrumpfschlauch isolieren.
-        </div>
-      </div>
-
-      <!-- TAB 3: VERDRAHTUNGSLISTE -->
-      <div class="dt-pane" id="dt-liste">
-        <h3>Vollständige Verdrahtungsliste</h3>
-        <div class="tbl-ctrl">
-          <input type="search" id="fullQ" placeholder="Suchen nach Nr., Gerät, Klemme, KD1–KD5, Farbe..." />
-          <select id="fullGrp">
-            <option value="all">Alle Gruppen</option>
-            <option value="ac">230 V AC</option>
-            <option value="p24u">+24 V ungeschaltet</option>
-            <option value="p24">+24 V geschaltet</option>
-            <option value="gnd">0 V / GND 24 V</option>
-            <option value="v5">+5 V Servo / Logik</option>
-            <option value="mot">Motor / Enc / Bremse</option>
-            <option value="sig">Endschalter &amp; Signale</option>
-            <option value="lan">LAN / Ethernet</option>
-            <option value="usb">USB &amp; CSI-Kamera</option>
-          </select>
-          <span id="wCnt" style="font-size:0.75rem;color:var(--muted)"></span>
-        </div>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>Nr.</th><th>Gruppe</th><th>Von (Gerät / Klemme)</th><th>Nach (Gerät / Klemme)</th><th>Farbe</th><th>Querschnitt / Typ</th><th>Weg (inkl. KD)</th><th>Hinweis</th></tr></thead>
-            <tbody id="fullBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TAB 4: LEISTUNGSBILANZ -->
-      <div class="dt-pane" id="dt-bilanz">
-        <h3>Leistungsbilanz · 24-V-Seite (MW GST360A24-C6P)</h3>
-        <p class="sub">Konservativer Vollbetrieb im Vergleich zum geschlossenen 24 V / 15 A / 360 W Netzteil.</p>
-        <div class="sub-card" style="margin-bottom:12px">
-          <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700">
-            <span>24-V-Last: ~10,35 – 10,92 A (~248 – 262 W)</span>
-            <span style="color:var(--ude)">Reserve: ~4,1 A (~98 W)</span>
-          </div>
-          <div class="meter-wrap">
-            <div class="meter-fill" style="width:72%">~72 % Auslastung (10,8 / 15,0 A)</div>
-          </div>
-        </div>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>Verbraucher</th><th>Anz.</th><th>Versorgung</th><th>Strom an 24 V</th><th>Leistung</th><th>Hinweis</th></tr></thead>
-            <tbody>
-              <tr><td><strong>igus dryve D1 + NEMA 17</strong></td><td>3</td><td>24 V (PTFIX Rot/Blau)</td><td><strong>8,40 A</strong></td><td>201,6 W</td><td>3× 2,8 A ohne Boost-Strom</td></tr>
-              <tr><td><strong>Wantai 42BYGHW811 (DM542T)</strong></td><td>2</td><td>24 V (2× 2,5 A T)</td><td><strong>~1,29–1,61 A</strong></td><td>31,0–38,6 W</td><td>Klemmen (#1) &amp; Hub (#2 mittig)</td></tr>
-              <tr><td><strong>Servo DES 707 BB MG</strong></td><td>1</td><td>5 V (Waveshare / PTFIX Weiß)</td><td><strong>~0,41 A</strong></td><td>~9,8 W</td><td>1,67 A @ 5 V (η ≈ 90 %)</td></tr>
-              <tr><td><strong>igus AAAD Z-Bremse</strong></td><td>1</td><td>24 V (Z-D1 X5.6/X5.7)</td><td><strong>~0,25–0,50 A</strong></td><td>6,0–12,0 W</td><td>Haltebremse Z-Achse</td></tr>
-              <tr><td><strong>Raspberry Pi 5 / 4</strong></td><td>1</td><td>Eigenes 5-V-USB-C-NT</td><td><strong>0 A</strong></td><td>0 W an 24 V</td><td>Läuft bei Not-Aus weiter</td></tr>
-              <tr><td><strong>Switch 8-Port (40001103)</strong></td><td>1</td><td>Eigenes Steckernetzteil</td><td><strong>0 A</strong></td><td>0 W an 24 V</td><td>Direkt an 6-fach Leiste</td></tr>
-              <tr><td><strong>Arduino Uno R3</strong></td><td>1</td><td>USB-Kabel vom Pi</td><td><strong>0 A</strong></td><td>0 W an 24 V</td><td>GND verbunden mit PTFIX Blau</td></tr>
-            </tbody>
-          </table>
         </div>
       </div>
     </section>
@@ -553,158 +621,354 @@
 
   <script>
   (function () {
+    "use strict";
     const NS = "http://www.w3.org/2000/svg";
+
+    // Kabelgruppen
     const GRPS = {
-      ac:   { name: "230 V AC", color: "#475569", w: 2.6, dash: "6,4" },
-      p24u: { name: "+24 V ungeschaltet", color: "#991B1B", w: 2.6, dash: "5,3" },
-      p24:  { name: "+24 V geschaltet", color: "#DC2626", w: 2.4, dash: "" },
-      gnd:  { name: "0 V / GND 24 V", color: "#1D4ED8", w: 2.3, dash: "" },
-      v5:   { name: "+5 V Servo / Logik", color: "#EA580C", w: 2.4, dash: "" },
-      mot:  { name: "Motor / Enc / Bremse", color: "#1E293B", w: 2.5, dash: "" },
-      sig:  { name: "Endschalter & Signale", color: "#7C3AED", w: 2.1, dash: "4,3" },
-      lan:  { name: "LAN / Ethernet", color: "#0D9488", w: 2.2, dash: "" },
-      usb:  { name: "USB & CSI-Kamera", color: "#6B21A8", w: 2.2, dash: "" }
+      ac:   { name: "230 V AC", color: "#475569", dash: "6,4", w: 2.5 },
+      p24u: { name: "24 V ungesch.", color: "#991B1B", dash: "5,3", w: 2.5 },
+      p24:  { name: "24 V geschaltet", color: "#DC2626", dash: "", w: 2.3 },
+      gnd:  { name: "0 V / GND", color: "#1D4ED8", dash: "", w: 2.2 },
+      v5:   { name: "5 V Servo", color: "#EA580C", dash: "", w: 2.3 },
+      sig:  { name: "STEP/DIR/ENA/PWM", color: "#7C3AED", dash: "4,2", w: 2.0 },
+      es:   { name: "Endschalter", color: "#059669", dash: "5,3", w: 2.0 },
+      mot:  { name: "Motor/Bremse/Enc", color: "#1E293B", dash: "", w: 2.4 },
+      lan:  { name: "LAN/USB/CSI", color: "#0D9488", dash: "", w: 2.2 }
     };
 
-    const INFO = {
-      strip: { tag: "230 V AC", title: "6-fach Steckdosenleiste (40000803)", dim: "x=14, y=22 · 54 × 232 mm", pins: "1. MW GST360A24 (C13) · 2. Pi USB-C NT · 3. Switch NT · 4–6. frei", note: "Zuleitung über KD5 (vorne links)." },
-      nt24: { tag: "Geschlossenes 24-V-Netzteil", title: "MW GST360A24-C6P (24 V DC / 15 A / 360 W)", dim: "x=78, y=22 · 95 × 220 × 46 mm", pins: "IEC C14 (Schuko-auf-C13) · 6-Pin Molex C6P: Pins 1–3 = +24 V, Pins 4–6 = 0 V", note: "Fix gesetztes geschlossenes Tischnetzteil." },
-      pi_nt: { tag: "5 V Pi", title: "Raspberry Pi USB-C-Netzteil", dim: "x=14, y=282 · 74 × 82 mm", pins: "230 V → 5 V / 5 A (USB-C)", note: "Läuft bei Not-Aus bewusst weiter." },
-      sw_nt: { tag: "Switch NT", title: "Switch Steckernetzteil", dim: "x=96, y=282 · 74 × 82 mm", pins: "230 V → DC an 8-Port Switch (40001103)", note: "0 A Last am 24-V-Netzteil." },
-      ato: { tag: "Hauptsicherung", title: "15 A KFZ-ATO Hauptsicherung", dim: "x=14, y=386 · 62 × 46 mm", pins: "Halter 1,5–2,5 mm² · sitzt vor dem Not-Aus (KD4)", note: "Schützt die 1,5 mm² Hauptleitung." },
-      hub_zone: { tag: "Hubmechanik", title: "Projektion Spannbacken (370 × 200 mm)", dim: "x=185, y=45 (Doppelter Boden) · x=215, y=75 (Oberdeck)", pins: "4 Führungsstangen / T8-Spindeln mit GT2-Pulleys: (208,68), (532,68), (208,222), (532,222)", note: "Geschlossener GT2-Zahnriemen um alle 4 Eck-Spindeln + mittige Motor-Riemenscheibe." },
-      mot2: { tag: "Hubmotor", title: "Wantai 42BYGHW811 #2 (Spannbacken-Höhe)", dim: "x=349, y=124 · 42 × 42 mm (Zentrum 370, 145)", pins: "A+, A−, B+, B− → DM542T #2 (2,5 A T)", note: "SICHERHEIT: Motorkabel von DM542T #2 zum mittigen Hubmotor fest geklemmt UNTERHALB der Riemenebene verlegen!" },
-      mot1: { tag: "Klammmotor", title: "Wantai 42BYGHW811 #1 (Spannbacken-Klemmen)", dim: "Oberdeck x=145, y=150 · 42 × 42 mm", pins: "A+, A−, B+, B− → DM542T #1 (über KD2)", note: "Sitzt links neben der Spannbacken-Spindel." },
-      drv1: { tag: "Treiber #1", title: "DM542T #1 (Spannbacken Wantai #1)", dim: "x=586, y=26 · 126 × 76 mm", pins: "+V (PTFIX Rot, 2,5 A T) · GND (PTFIX Blau) · PUL+/DIR+ → Arduino D2/D3", note: "Motorkabel über KD2 nach oben." },
-      drv2: { tag: "Treiber #2", title: "DM542T #2 (Hub/Höhe Wantai #2)", dim: "x=586, y=114 · 126 × 76 mm", pins: "+V (PTFIX Rot, 2,5 A T) · GND (PTFIX Blau) · PUL+/DIR+ → Arduino D4/D5", note: "Motorkabel fest UNTERHALB des GT2-Zahnriemens zum mittigen Hubmotor führen!" },
-      ws: { tag: "DC-DC Abwärtswandler", title: "Waveshare DC-DC Step-Down (WS-29036)", dim: "x=586, y=204 · 70 × 38 mm (Platine 33 × 16 × 5,7 mm)", pins: "VIN+ (PTFIX Rot, 1,25/2 A T) · VIN− (PTFIX Blau) · VOUT+ (+5 V → PTFIX Weiß) · GND−", note: "Waveshare = Markenname des DC-DC-Abwärtswandlers (BerryBase WS-29036, 33 × 16 × 5,7 mm). Wandelt 24 V DC fest auf 5 V DC (bis 4 A Dauerstrom, 90 % Wirkungsgrad) für den Greifer-Servo DES 707 BB MG herunter. Nackte Mini-Platine mit 4 Lötpads (VIN+, VIN-, VOUT+, GND-), daher Kabel anlöten & mit Schrumpfschlauch isolieren." },
-      hut: { tag: "Hutschiene", title: "35-mm-Hutschiene NS 35/7,5 (400 mm)", dim: "x=188, y=280 · 404 × 142 mm", pins: "3× igus dryve D1 (X, Y, Z, je 31 mm) · 2× PTFIX Rot (3273268) · 2× Blau (3273266) · 1× Weiß (3273276) · 5× NS35 (3274054)", note: "Abgesägt aus Zentrallager 40000543 (2 m)." },
-      fuse: { tag: "Sicherungsblock", title: "6× 5×20 mm In-Line Sicherungshalter (BUL FX0380)", dim: "x=606, y=286 · 118 × 92 mm", pins: "3× 4 A träge T (dryve D1) · 2× 2,5 A träge T (DM542T #1/#2) · 1× 1,25/2 A träge T (Waveshare)", note: "Nur träge (T) Sicherungen 5×20 mm!" },
-      rpi: { tag: "Logik", title: "Raspberry Pi 5 / 4", dim: "x=188, y=446 · 108 × 74 mm", pins: "USB-C NT · LAN (Switch Port 4) · USB-A → Arduino · CSI → Kamera (KD3)", note: "Pi 4 = 15-Pin CSI · Pi 5 = 22→15-Pin Flexkabel." },
-      ard: { tag: "Logik", title: "Arduino Uno R3", dim: "x=316, y=448 · 90 × 70 mm", pins: "Strom über Pi-USB · D2/D3 DM542T #1 · D4/D5 DM542T #2 · D6/D7 ES · D9 Servo-PWM", note: "GND mit PTFIX Blau verbinden! DES 707 NICHT an Arduino 5V!" },
-      sw: { tag: "Netzwerk", title: "8-Port LAN-Switch (40001103)", dim: "x=426, y=446 · 140 × 72 mm", pins: "Ports 1–3 → D1 X/Y/Z (X8, 0,5 m) · Port 4 → Pi (1 m) · Port 5–8 frei (Laptop)", note: "Eigenes Steckernetzteil." },
-      KD1: { tag: "Kabeldurchführung", title: "KD1 · Hinten Links", dim: "Oberdeck (235, 52) ↔ Boden (205, 22)", pins: "igus Portal Motor / Encoder / Z-Bremse / Endschalter X, Y, Z", note: "KD = Kabeldurchführung (Bohrung mit Gummitülle durch die Arbeitsplatte zwischen Oberdeck und Doppeltem Boden)." },
-      KD2: { tag: "Kabeldurchführung", title: "KD2 · Hinten Rechts", dim: "Oberdeck (596, 52) ↔ Boden (566, 22)", pins: "Spannbacken-Motor Wantai #1, Spannbacken-Endschalter, Greifer-Servo DES 707 BB MG", note: "KD = Kabeldurchführung (Bohrung mit Gummitülle durch die Arbeitsplatte zwischen Oberdeck und Doppeltem Boden)." },
-      KD3: { tag: "Kabeldurchführung", title: "KD3 · Rechts Mitte", dim: "Oberdeck (648, 288) ↔ Boden (618, 258)", pins: "CSI-Kamerakabel 1,5 m (Pi ↔ Kamera)", note: "KD = Kabeldurchführung (Bohrung mit Gummitülle durch die Arbeitsplatte zwischen Oberdeck und Doppeltem Boden)." },
-      KD4: { tag: "Kabeldurchführung", title: "KD4 · Vorne Rechts", dim: "Oberdeck (748, 550) ↔ Boden (718, 520)", pins: "Not-Aus +24 V hin (ungeschaltet) / zurück (geschaltet zu PTFIX Rot)", note: "KD = Kabeldurchführung (Bohrung mit Gummitülle durch die Arbeitsplatte zwischen Oberdeck und Doppeltem Boden)." },
-      KD5: { tag: "Kabeldurchführung", title: "KD5 · Vorne Links", dim: "Oberdeck (134, 550) ↔ Boden (104, 520)", pins: "230-V-Netzkabel zur 6-fach Steckdosenleiste / Service", note: "KD = Kabeldurchführung (Bohrung mit Gummitülle durch die Arbeitsplatte zwischen Oberdeck und Doppeltem Boden)." },
-      estop: { tag: "Sicherheit", title: "Not-Aus-Pilztaster (IP65, NC)", dim: "Oberdeck x=708, y=516 · 60 × 60 mm", pins: "Öffner (NC) in der +24-V-Hauptleitung (1,5 mm²) nach der 15-A-KFZ-Sicherung", note: "Trennt sofort D1, DM542T & Servo. Pi läuft weiter!" },
-      servo: { tag: "Greifer-Aktor", title: "DES 707 BB MG Servo (5 V / 1,67 A)", dim: "Am Greifer der Z-Achse", pins: "+5 V → PTFIX Weiß · GND → PTFIX Blau · PWM → Arduino D9 (über KD2)", note: "Versorgung über Waveshare Step-Down (WS-29036)!" },
-      cam: { tag: "Vision", title: "Pi Camera Module 3 Wide", dim: "Mast ca. 60 cm über Platte (~85 cm ges.)", pins: "CSI-Flexkabel 1,5 m über KD3 → Raspberry Pi", note: "65 cm Reserve zum 150-cm-Limit." }
+    // Single Source of Truth: Bauteile
+    const DEVICES = {
+      strip:   { name: "6-fach Steckdosenleiste (40000803)", dim: "54 × 232 mm", loc: "Zwischenboden links", role: "230-V-Verteilung (MW GST360, Pi-NT, Switch-NT, 3× frei)" },
+      nt24:    { name: "MW GST360A24-C6P (24 V / 15 A / 360 W)", dim: "95 × 220 × 46 mm", loc: "Zwischenboden links", role: "Geschlossenes 24-V-Tischnetzteil (IEC C14, 6-Pin Molex)" },
+      pi_nt:   { name: "Raspberry Pi USB-C-Netzteil", dim: "74 × 82 mm", loc: "Zwischenboden vo. li.", role: "Eigenes 5-V-/5-A-Netzteil (läuft bei Not-Aus weiter)" },
+      sw_nt:   { name: "Switch-Steckernetzteil", dim: "74 × 82 mm", loc: "Zwischenboden vo. li.", role: "Eigenes Netzteil für den 8-Port LAN-Switch" },
+      ato:     { name: "KFZ-ATO 15 A Hauptsicherung (F0)", dim: "62 × 46 mm", loc: "Zwischenboden links", role: "Schützt 1,5 mm² Hauptleitung vor dem Not-Aus" },
+      estop:   { name: "Not-Aus-Pilztaster (IP65, NC)", dim: "60 × 60 mm", loc: "Oberdeck vo. re.", role: "Öffner in +24-V-Hauptleitung nach F0" },
+      pt_red:  { name: "PTFIX 12×2,5 Rot (3273290)", dim: "31,5 × 28,6 × 21,7 mm", loc: "Hutschiene NS35", role: "+24-V-Verteilerblock (7 belegt / 5 frei)" },
+      pt_blue: { name: "PTFIX 12×2,5 Blau (3273288)", dim: "31,5 × 28,6 × 21,7 mm", loc: "Hutschiene NS35", role: "0-V-/GND-Verteilerblock (7 belegt / 5 frei)" },
+      pt_white:{ name: "PTFIX 6×2,5 Weiß (3273276)", dim: "16,0 × 28,6 × 21,7 mm", loc: "Hutschiene NS35", role: "+5-V-Verteilerblock (2 belegt / 4 frei)" },
+      fuse_blk:{ name: "Sicherungsblock (6× 5×20 mm träge T)", dim: "118 × 92 mm", loc: "Zwischenboden re. Mitte", role: "F1–F3 (4 A D1), F4–F5 (2,5 A DM542T), F6 (2 A WS)" },
+      ws:      { name: "Waveshare Step-Down (WS-29036)", dim: "33 × 16 × 5,7 mm", loc: "Zwischenboden re. Mitte", role: "DC-DC 24 V → 5 V (4 A) für Servo DES 707 BB MG" },
+      rpi:     { name: "Raspberry Pi 5 / 4", dim: "85 × 56 mm", loc: "Zwischenboden vo. li.", role: "ROS 2, Kamera, LAN-Switch, USB zum Arduino" },
+      ard:     { name: "Arduino Uno R3", dim: "68 × 53 mm", loc: "Zwischenboden vorne", role: "DM542T #1/#2 (D5–7, D10–12), DES 707 (D9), ES (D2/D3)" },
+      dm1:     { name: "DM542T #1 (Spannbacken)", dim: "118 × 76 mm", loc: "Zwischenboden hi. re.", role: "Schrittmotortreiber für Wantai #1 (2,36 A RMS)" },
+      dm2:     { name: "DM542T #2 (Hub / Höhe)", dim: "118 × 76 mm", loc: "Zwischenboden hi. re.", role: "Schrittmotortreiber für Wantai #2 (mittig unter Backen)" },
+      mot1:    { name: "Wantai 42BYGHW811 #1 (Klemmen)", dim: "42 × 42 mm", loc: "Oberdeck links Backen", role: "Spannbacken öffnen/schließen (über KD2)" },
+      mot2:    { name: "Wantai 42BYGHW811 #2 (Hub mittig)", dim: "42 × 42 mm", loc: "Unter Spannbacken (Zahnriemen)", role: "Treibt 4 Führungsstangen/Spindeln über GT2-Riemen an" },
+      servo:   { name: "Servo DES 707 BB MG (5 V / 1,67 A)", dim: "Greifer Z-Achse", loc: "Oberdeck Portal Z", role: "Greifer-Servo (+5 V via Waveshare, PWM D9)" },
+      cam:     { name: "Pi Camera Module 3 Wide", dim: "Mast ~85 cm ges.", loc: "Oberdeck hi. re.", role: "Erkennung Steine/Farbe (CSI 1,5 m via KD3)" },
+      sw:      { name: "8-Port LAN-Switch (40001103)", dim: "140 × 72 mm", loc: "Zwischenboden vorne", role: "Verbindet Pi (Port 4) mit 3× dryve D1 (Ports 1–3)" },
+      d1x:     { name: "igus dryve D1 · Achse X", dim: "31 × 124 × 139 mm", loc: "Hutschiene NS35", role: "Closed-Loop Treiber X-Achse (F1 4 A T)" },
+      d1y:     { name: "igus dryve D1 · Achse Y", dim: "31 × 124 × 139 mm", loc: "Hutschiene NS35", role: "Closed-Loop Treiber Y-Achse (F2 4 A T)" },
+      d1z:     { name: "igus dryve D1 · Achse Z", dim: "31 × 124 × 139 mm", loc: "Hutschiene NS35", role: "Closed-Loop Treiber Z-Achse + Bremse (F3 4 A T)" },
+      es_s:    { name: "Endschalter Spannbacken (GOOBAY 10184)", dim: "Mikroschalter", loc: "Oberdeck Backen", role: "Homing Spannbacken (NO→D2, COM→GND)" },
+      es_t:    { name: "Endschalter Tischhöhe (GOOBAY 10184)", dim: "Mikroschalter", loc: "Oberdeck Hub", role: "Homing Tischhöhe (NO→D3, COM→GND)" },
+      es_x:    { name: "Endschalter Portal X (GOOBAY 10184)", dim: "Mikroschalter", loc: "Portal X", role: "Homing X (NO→D1-X X2.9)" },
+      es_y:    { name: "Endschalter Portal Y (GOOBAY 10184)", dim: "Mikroschalter", loc: "Portal Y", role: "Homing Y (NO→D1-Y X2.9)" },
+      es_z:    { name: "Endschalter Portal Z (GOOBAY 10184)", dim: "Mikroschalter", loc: "Portal Z", role: "Homing Z (NO→D1-Z X2.9)" },
+      KD1:     { name: "KD1 · Kabeldurchführung hinten links", dim: "Ø 25–30 mm", loc: "Außen (235,52) / Innen (205,22)", role: "igus-Portal X/Y/Z Motor, Encoder, Z-Bremse & ES" },
+      KD2:     { name: "KD2 · Kabeldurchführung hinten rechts", dim: "Ø 25–30 mm", loc: "Außen (596,52) / Innen (566,22)", role: "Wantai #1, Spannbacken-ES & Servo DES 707" },
+      KD3:     { name: "KD3 · Kabeldurchführung rechts Mitte", dim: "Ø 25–30 mm", loc: "Außen (648,288) / Innen (618,258)", role: "CSI-Kamerakabel 1,5 m (Mast ↔ Pi)" },
+      KD4:     { name: "KD4 · Kabeldurchführung vorne rechts", dim: "Ø 25–30 mm", loc: "Außen (748,550) / Innen (718,520)", role: "Not-Aus-Pilztaster (+24 V hin / zurück)" },
+      KD5:     { name: "KD5 · Kabeldurchführung vorne links", dim: "Ø 25–30 mm", loc: "Außen (134,550) / Innen (104,520)", role: "230-V-Netzkabel zur 6-fach-Leiste / Service" }
     };
+
+    // Single Source of Truth: Leitungen (inkl. exakter mm-Strecke für automatischen Rechner)
+    const WIRES = [
+      // AC
+      { id: "AC01", g: "ac", from: "KD5", fp: "Schuko", to: "strip", tp: "IN", col: "Schwarz", hex: "#334155", sec: "prefab", spec: "Schuko 3×1,0 mm²", note: "Zuleitung außen", mm: 1200, z: 0, bpts: [[104,520],[40,520],[40,254]] },
+      { id: "AC02", g: "ac", from: "strip", fp: "Dose 1", to: "nt24", tp: "C14", col: "Schwarz", hex: "#334155", sec: "prefab", spec: "Schuko-auf-C13", note: "Fertigkabel", mm: 400, z: 0, bpts: [[68,120],[78,120]] },
+      { id: "AC03", g: "ac", from: "strip", fp: "Dose 2", to: "pi_nt", tp: "230V", col: "Schwarz", hex: "#334155", sec: "prefab", spec: "Steckernetzteil", note: "Läuft bei Not-Aus weiter", mm: 300, z: 0, bpts: [[40,254],[40,282]] },
+      { id: "AC04", g: "ac", from: "strip", fp: "Dose 3", to: "sw_nt", tp: "230V", col: "Schwarz", hex: "#334155", sec: "prefab", spec: "Steckernetzteil", note: "0 A an 24 V", mm: 300, z: 0, bpts: [[58,254],[132,254],[132,282]] },
+
+      // 24V ungeschaltet (1,5 mm²)
+      { id: "W01", g: "p24u", from: "nt24", fp: "+24V (P1–3)", to: "ato", tp: "IN", col: "Rot", hex: "#991B1B", sec: "1.5", spec: "1,5 mm² Litze", note: "Vor F0", mm: 320, z: 0, bpts: [[110,242],[110,264],[45,264],[45,386]] },
+      { id: "W02", g: "p24u", from: "ato", fp: "OUT (15 A)", to: "estop", tp: "NC 1", col: "Rot", hex: "#991B1B", sec: "1.5", spec: "1,5 mm² Litze", note: "via KD4", mm: 850, z: 220, bpts: [[76,409],[180,409],[180,432],[718,432],[718,520]] },
+
+      // 24V geschaltet (1,5 mm² Haupt + 0,75 mm² Abzweige)
+      { id: "W03", g: "p24", from: "estop", fp: "NC 2", to: "pt_red", tp: "Slot 1", col: "Rot", hex: "#DC2626", sec: "1.5", spec: "1,5 mm² Litze", note: "via KD4 zurück", mm: 650, z: 220, bpts: [[718,520],[718,426],[450,426],[450,360]] },
+      { id: "W04", g: "p24", from: "pt_red", fp: "Slot 2", to: "d1x", tp: "X1.1/X1.3", col: "Rot", hex: "#DC2626", sec: "0.75", spec: "0,75 mm² Litze", note: "über F1 (4 A T)", mm: 420, z: 0, bpts: [[445,340],[620,340],[620,316],[250,316]] },
+      { id: "W05", g: "p24", from: "pt_red", fp: "Slot 3", to: "d1y", tp: "X1.1/X1.3", col: "Rot", hex: "#DC2626", sec: "0.75", spec: "0,75 mm² Litze", note: "über F2 (4 A T)", mm: 400, z: 0, bpts: [[448,340],[628,340],[628,324],[288,324]] },
+      { id: "W06", g: "p24", from: "pt_red", fp: "Slot 4", to: "d1z", tp: "X1.1/X1.3", col: "Rot", hex: "#DC2626", sec: "0.75", spec: "0,75 mm² Litze", note: "über F3 (4 A T)", mm: 380, z: 0, bpts: [[452,340],[636,340],[636,332],[326,332]] },
+      { id: "W07", g: "p24", from: "pt_red", fp: "Slot 5", to: "dm1", tp: "+V", col: "Rot", hex: "#DC2626", sec: "0.75", spec: "0,75 mm² Litze", note: "über F4 (2,5 A T)", mm: 560, z: 0, bpts: [[456,340],[644,340],[644,262],[644,102]] },
+      { id: "W08", g: "p24", from: "pt_red", fp: "Slot 6", to: "dm2", tp: "+V", col: "Rot", hex: "#DC2626", sec: "0.75", spec: "0,75 mm² Litze", note: "über F5 (2,5 A T)", mm: 480, z: 0, bpts: [[460,340],[652,340],[652,262],[652,190]] },
+      { id: "W09", g: "p24", from: "pt_red", fp: "Slot 7", to: "ws", tp: "VIN+", col: "Rot", hex: "#DC2626", sec: "0.75", spec: "0,75 mm² Litze", note: "über F6 (2 A T)", mm: 360, z: 0, bpts: [[464,340],[615,340],[615,242]] },
+
+      // 0V / GND (1,5 mm² Haupt + 0,75 mm² Abzweige)
+      { id: "W10", g: "gnd", from: "nt24", fp: "0V (P4–6)", to: "pt_blue", tp: "Slot 1", col: "Blau", hex: "#1D4ED8", sec: "1.5", spec: "1,5 mm² Litze", note: "Bezugsmasse", mm: 520, z: 0, bpts: [[168,242],[168,262],[510,262],[510,330]] },
+      { id: "W11", g: "gnd", from: "pt_blue", fp: "Slot 2", to: "d1x", tp: "X1.2/X2.12", col: "Blau", hex: "#1D4ED8", sec: "0.75", spec: "0,75 mm² Litze", note: "Hutschiene", mm: 280, z: 0, bpts: [[505,330],[250,330]] },
+      { id: "W12", g: "gnd", from: "pt_blue", fp: "Slot 3", to: "d1y", tp: "X1.2/X2.12", col: "Blau", hex: "#1D4ED8", sec: "0.75", spec: "0,75 mm² Litze", note: "Hutschiene", mm: 250, z: 0, bpts: [[505,338],[288,338]] },
+      { id: "W13", g: "gnd", from: "pt_blue", fp: "Slot 4", to: "d1z", tp: "X1.2/X2.12", col: "Blau", hex: "#1D4ED8", sec: "0.75", spec: "0,75 mm² Litze", note: "Hutschiene", mm: 220, z: 0, bpts: [[505,346],[326,346]] },
+      { id: "W14", g: "gnd", from: "pt_blue", fp: "Slot 5", to: "dm1", tp: "GND", col: "Blau", hex: "#1D4ED8", sec: "0.75", spec: "0,75 mm² Litze", note: "über Kanal H1", mm: 450, z: 0, bpts: [[514,330],[668,330],[668,262],[668,102]] },
+      { id: "W15", g: "gnd", from: "pt_blue", fp: "Slot 6", to: "dm2", tp: "GND", col: "Blau", hex: "#1D4ED8", sec: "0.75", spec: "0,75 mm² Litze", note: "über Kanal H1", mm: 380, z: 0, bpts: [[518,330],[676,330],[676,262],[676,190]] },
+      { id: "W16", g: "gnd", from: "pt_blue", fp: "Slot 7", to: "ws", tp: "VIN-/GND-", col: "Blau", hex: "#1D4ED8", sec: "0.75", spec: "0,75 mm² Litze", note: "mit Arduino-GND koppeln", mm: 310, z: 0, bpts: [[522,330],[624,330],[624,242]] },
+      { id: "W17", g: "gnd", from: "pt_blue", fp: "Reserve/Brücke", to: "ard", tp: "GND", col: "Blau", hex: "#1D4ED8", sec: "0.75", spec: "0,75 mm² Litze", note: "Gemeinsame Masse!", mm: 340, z: 0, bpts: [[505,372],[505,432],[360,432],[360,448]] },
+
+      // 5V Servo
+      { id: "W18", g: "v5", from: "ws", fp: "VOUT+ (+5V)", to: "pt_white", tp: "Slot 1", col: "Orange", hex: "#EA580C", sec: "0.75", spec: "0,75 mm² Litze", note: "Feste 5 V / 4 A", mm: 260, z: 0, bpts: [[600,242],[600,268],[558,268],[558,330]] },
+      { id: "W19", g: "v5", from: "pt_white", fp: "Slot 2", to: "servo", tp: "+5V (Rot)", col: "Orange", hex: "#EA580C", sec: "0.75", spec: "0,75 mm² Litze", note: "via KD2 (NICHT Arduino 5V!)", mm: 850, z: 420, bpts: [[562,330],[562,22]] },
+
+      // Signale STEP/DIR/ENA/PWM
+      { id: "W20", g: "sig", from: "ard", fp: "D5", to: "dm1", tp: "PUL+(+5V)", col: "Violett", hex: "#7C3AED", sec: "0.75", spec: "0,75 mm² / Dupont", note: "Spannbacken STEP", mm: 680, z: 0, bpts: [[340,448],[340,434],[698,434],[698,102]] },
+      { id: "W21", g: "sig", from: "ard", fp: "D6", to: "dm1", tp: "DIR+(+5V)", col: "Violett", hex: "#7C3AED", sec: "0.75", spec: "0,75 mm² / Dupont", note: "Spannbacken DIR", mm: 680, z: 0, bpts: [[346,448],[346,434],[703,434],[703,102]] },
+      { id: "W22", g: "sig", from: "ard", fp: "D7", to: "dm1", tp: "ENA+(+5V)", col: "Violett", hex: "#7C3AED", sec: "0.75", spec: "0,75 mm² / Dupont", note: "optional Enable", mm: 680, z: 0, bpts: [[352,448],[352,434],[708,434],[708,102]] },
+      { id: "W23", g: "sig", from: "ard", fp: "D10", to: "dm2", tp: "PUL+(+5V)", col: "Gelb/Vio.", hex: "#7C3AED", sec: "0.75", spec: "0,75 mm² / Dupont", note: "Hub STEP", mm: 620, z: 0, bpts: [[364,448],[364,434],[713,434],[713,190]] },
+      { id: "W24", g: "sig", from: "ard", fp: "D11", to: "dm2", tp: "DIR+(+5V)", col: "Gelb/Vio.", hex: "#7C3AED", sec: "0.75", spec: "0,75 mm² / Dupont", note: "Hub DIR", mm: 620, z: 0, bpts: [[370,448],[370,434],[718,434],[718,190]] },
+      { id: "W25", g: "sig", from: "ard", fp: "D12", to: "dm2", tp: "ENA+(+5V)", col: "Gelb/Vio.", hex: "#7C3AED", sec: "0.75", spec: "0,75 mm² / Dupont", note: "optional Enable", mm: 620, z: 0, bpts: [[376,448],[376,434],[723,434],[723,190]] },
+      { id: "W26", g: "sig", from: "ard", fp: "D9 (PWM)", to: "servo", tp: "PWM (Signal)", col: "Gelb", hex: "#CA8A04", sec: "0.75", spec: "0,75 mm² Litze", note: "via KD2 an DES 707", mm: 880, z: 420, bpts: [[382,448],[382,434],[574,434],[574,22]] },
+      { id: "W27", g: "gnd", from: "ard", fp: "GND", to: "dm1", tp: "PUL-/DIR-/ENA-", col: "Blau", hex: "#1D4ED8", sec: "0.75", spec: "0,75 mm² Litze", note: "Gemeinsame Rückleitung", mm: 690, z: 0, bpts: [[358,448],[358,430],[692,430],[692,102]] },
+      { id: "W28", g: "gnd", from: "ard", fp: "GND", to: "dm2", tp: "PUL-/DIR-/ENA-", col: "Blau", hex: "#1D4ED8", sec: "0.75", spec: "0,75 mm² Litze", note: "Gemeinsame Rückleitung", mm: 620, z: 0, bpts: [[358,448],[358,430],[686,430],[686,190]] },
+
+      // Endschalter
+      { id: "W29", g: "es", from: "es_s", fp: "NO / COM", to: "ard", tp: "D2 / GND", col: "Grün", hex: "#059669", sec: "0.75", spec: "2× 0,75 mm² Litze", note: "INPUT_PULLUP · via KD2", mm: 720, z: 220, bpts: [[558,22],[558,428],[332,428],[332,448]] },
+      { id: "W30", g: "es", from: "es_t", fp: "NO / COM", to: "ard", tp: "D3 / GND", col: "Grün", hex: "#059669", sec: "0.75", spec: "2× 0,75 mm² Litze", note: "INPUT_PULLUP · via KD2", mm: 650, z: 180, bpts: [[552,22],[552,426],[326,426],[326,448]] },
+      { id: "W31", g: "es", from: "es_x", fp: "NO / +24 / 0", to: "d1x", tp: "X2.9", col: "Grün", hex: "#059669", sec: "0.75", spec: "0,75 / 0,5 mm²*", note: "via KD1 (X2 max 0,5 mm²)", mm: 750, z: 300, bpts: [[198,22],[198,284],[248,284]] },
+      { id: "W32", g: "es", from: "es_y", fp: "NO / +24 / 0", to: "d1y", tp: "X2.9", col: "Grün", hex: "#059669", sec: "0.75", spec: "0,75 / 0,5 mm²*", note: "via KD1 (X2 max 0,5 mm²)", mm: 750, z: 300, bpts: [[204,22],[204,284],[288,284]] },
+      { id: "W33", g: "es", from: "es_z", fp: "NO / +24 / 0", to: "d1z", tp: "X2.9", col: "Grün", hex: "#059669", sec: "0.75", spec: "0,75 / 0,5 mm²*", note: "via KD1 (X2 max 0,5 mm²)", mm: 750, z: 300, bpts: [[210,22],[210,284],[328,284]] },
+
+      // Motoren / Encoder / Bremse
+      { id: "M01", g: "mot", from: "dm1", fp: "A±/B±", to: "mot1", tp: "4-adrig", col: "Schwarz", hex: "#1E293B", sec: "prefab", spec: "4× 0,5 mm² Motor", note: "via KD2 nach oben", mm: 800, z: 220, bpts: [[586,64],[566,64],[566,22]] },
+      { id: "M02", g: "mot", from: "dm2", fp: "A±/B±", to: "mot2", tp: "4-adrig", col: "Schwarz", hex: "#1E293B", sec: "prefab", spec: "4× 0,5 mm² Motor", note: "Fest geklemmt UNTER Riemen!", mm: 650, z: 0, bpts: [[586,152],[556,152],[556,232],[370,232],[370,166]] },
+      { id: "M03", g: "mot", from: "d1x", fp: "X5.1–X5.4", to: "KD1", tp: "Motor X", col: "Schwarz", hex: "#1E293B", sec: "prefab", spec: "igus M12 5-pol.", note: "DLE904121451-3", mm: 3000, z: 0, bpts: [[245,280],[205,280],[205,22]] },
+      { id: "M04", g: "mot", from: "d1y", fp: "X5.1–X5.4", to: "KD1", tp: "Motor Y", col: "Schwarz", hex: "#1E293B", sec: "prefab", spec: "igus M12 5-pol.", note: "DLE904121451-3", mm: 3000, z: 0, bpts: [[285,280],[205,280],[205,22]] },
+      { id: "M05", g: "mot", from: "d1z", fp: "X5.1–X5.4", to: "KD1", tp: "Motor Z", col: "Schwarz", hex: "#1E293B", sec: "prefab", spec: "igus M12 5-pol.", note: "DLE904121451-3", mm: 3000, z: 0, bpts: [[325,280],[205,280],[205,22]] },
+      { id: "M06", g: "mot", from: "d1z", fp: "X5.6/X5.7", to: "KD1", tp: "Z-Bremse", col: "Schwarz", hex: "#1E293B", sec: "prefab", spec: "igus M8 3-pol.", note: "DLE904121453-3 (24 V)", mm: 3000, z: 0, bpts: [[335,280],[212,280],[212,22]] },
+      { id: "M07", g: "mot", from: "d1x", fp: "X6.1–X6.8", to: "KD1", tp: "Enc. X/Y/Z", col: "Grau", hex: "#475569", sec: "prefab", spec: "3× igus M12 8-pol.", note: "DLE904121455-3", mm: 3000, z: 0, bpts: [[235,280],[198,280],[198,22]] },
+
+      // LAN / USB / CSI
+      { id: "L01", g: "lan", from: "sw", fp: "Port 1", to: "d1x", tp: "X8 RJ45", col: "Türkis", hex: "#0D9488", sec: "prefab", spec: "Cat 6 0,5 m (40001075)", note: "Geschirmt S/FTP", mm: 500, z: 0, bpts: [[465,446],[465,422],[250,422],[250,400]] },
+      { id: "L02", g: "lan", from: "sw", fp: "Port 2", to: "d1y", tp: "X8 RJ45", col: "Türkis", hex: "#0D9488", sec: "prefab", spec: "Cat 6 0,5 m (40001075)", note: "Geschirmt S/FTP", mm: 500, z: 0, bpts: [[485,446],[485,422],[290,422],[290,400]] },
+      { id: "L03", g: "lan", from: "sw", fp: "Port 3", to: "d1z", tp: "X8 RJ45", col: "Türkis", hex: "#0D9488", sec: "prefab", spec: "Cat 6 0,5 m (40001075)", note: "Geschirmt S/FTP", mm: 500, z: 0, bpts: [[505,446],[505,422],[330,422],[330,400]] },
+      { id: "L04", g: "lan", from: "sw", fp: "Port 4", to: "rpi", tp: "LAN RJ45", col: "Türkis", hex: "#0D9488", sec: "prefab", spec: "Cat 6 1,0 m (40001076)", note: "Ports 5–8 frei (Laptop)", mm: 1000, z: 0, bpts: [[426,486],[296,486]] },
+      { id: "U01", g: "lan", from: "rpi", fp: "USB-A", to: "ard", tp: "USB-B", col: "Violett", hex: "#6B21A8", sec: "prefab", spec: "USB-A→USB-B", note: "Strom + Serial", mm: 500, z: 0, bpts: [[296,468],[316,468]] },
+      { id: "C01", g: "lan", from: "rpi", fp: "CSI", to: "cam", tp: "CSI", col: "Türkis", hex: "#0D9488", sec: "prefab", spec: "CSI Flex 1,5 m", note: "via KD3 (Pi4 15 / Pi5 22-Pin)", mm: 1500, z: 0, bpts: [[260,446],[260,434],[618,434],[618,258]] }
+    ];
 
     const SHOPS = [
-      { key: "reichelt", title: "Reichelt elektronik", badge: "Final korrigiert", items: [
+      { key: "reichelt", title: "Reichelt elektronik", badge: "Final", items: [
         { id: "r1", t: "1× MW GST360A24-C6P (24 V / 15 A / 360 W)" },
         { id: "r2", t: "1× Schuko-auf-C13-Netzkabel (IEC)" },
-        { id: "r3", t: "2× PTFIX 6×2,5 Rot (3273268)" },
-        { id: "r4", t: "2× PTFIX 6×2,5 Blau (3273266)" },
-        { id: "r5", t: "1× PTFIX 6×2,5 Weiß (3273276)" },
-        { id: "r6", t: "5× PTFIX NS35 Adapter (3274054)", w: "Pflicht!" },
-        { id: "r7", t: "5×20 mm träge T: 10× 2,5 A, 10× 4 A, 10× 1,25/2 A" },
-        { id: "r8", t: "6–8× BUL FX0380 Sicherungshalter (5×20 mm, 10 A)" },
-        { id: "r9", t: "1× KFZ-ATO Halter (1,5–2,5 mm²) + 15 A Sicherung" },
-        { id: "r10", t: "2× QUAD 2010C389 Aderendhülsen-Set" },
-        { id: "r11", t: "8× GOOBAY 10184 Mikroschalter" },
-        { id: "r12", t: "1× SanDisk 64 GB microSD (A1)" }
+        { id: "r3", t: "1× PTFIX 12×2,5 Rot (3273290) + 1× Blau (3273288) + 1× 6×2,5 Weiß (3273276) + 4× NS35 (3274054)" },
+        { id: "r4", t: "5×20 mm träge (T): 10× 4 A, 10× 2,5 A, 10× 2 A / 1,25 A" },
+        { id: "r5", t: "6–8× BUL FX0380 Sicherungshalter (5×20 mm, 10 A)" },
+        { id: "r6", t: "1× KFZ-ATO Halter (1,5–2,5 mm²) + 15 A Sicherung" },
+        { id: "r7", t: "2× QUAD 2010C389 Aderendhülsen-Set (0,75–2,5 mm²)" },
+        { id: "r8", t: "8× GOOBAY 10184 Mikroschalter" },
+        { id: "r9", t: "1× SanDisk Ultra 64 GB microSD (A1)" }
       ]},
       { key: "zl", title: "Zentrallager (Essen / Duisburg)", badge: "Lager", items: [
         { id: "z1", t: "3× 40001075 Patchkabel Cat 6 0,5 m (Duisburg)" },
         { id: "z2", t: "1× 40001076 Patchkabel Cat 6 1 m (Duisburg)" },
         { id: "z3", t: "1× 40001103 Switch 8-Port (Essen/Duisburg)" },
         { id: "z4", t: "1× 40000803 6-fach Steckdosenleiste" },
-        { id: "z5", t: "Schrauben M5×30/40 & M3×20/30/40" },
-        { id: "z6", t: "10 m 40003860 H03VV-F 3×0,75", w: "Grün-Gelb frei!" },
-        { id: "z7", t: "10 m 40003864 H05VV-F 3×1,5", w: "Grün-Gelb frei!" },
-        { id: "z8", t: "1× 40000543 Hutschiene 35 mm, 2 m" },
-        { id: "z9", t: "16–20× 40003978 Flachsteckhülse 6,3 mm", w: "von 8 auf 16–20 erhöhen!" }
+        { id: "z5", t: "1× 40000543 Hutschiene 35 mm, 2 m" },
+        { id: "z6", t: "16–20× 40003978 Flachsteckhülse 6,3 mm (statt 8×!)" },
+        { id: "z7", t: "Schrauben-Set (M5×30/40 Senkkopf, M3×20/30/40)" },
+        { id: "z8", t: "Hinweis: statt Mantelleitung 40003860/40003864 besser reine Schaltlitze 0,75 & 1,5 mm²!" }
       ]},
-      { key: "bb", title: "BerryBase", badge: "Warenkorb", items: [
-        { id: "b1", t: "3× Waveshare WS-29036 (DC-DC 24→5 V, 4 A)" },
-        { id: "b2", t: "1× RPI-CAM3-W (Pi Camera Module 3 Wide)" },
-        { id: "b3", t: "1× CSI-Flexkabel 1,5 m", w: "Pi 4: 15-Pin · Pi 5: 22→15-Pin!" }
+      { key: "bb", title: "BerryBase", badge: "Kamera & 5 V", items: [
+        { id: "b1", t: "1× RPI-CAM3-W (Pi Camera Module 3 Wide)" },
+        { id: "b2", t: "1× CSI-Flexkabel 1,5 m (Pi 4 = 15-Pin · Pi 5 = 22→15-Pin!)" },
+        { id: "b3", t: "3× Waveshare WS-29036 (DC-DC 5–36 V → 5 V, 4 A)" }
       ]},
-      { key: "igus", title: "igus (Sponsoring)", badge: "Portal", items: [
+      { key: "igus", title: "igus (Sponsoring prüfen)", badge: "Portal", items: [
         { id: "i1", t: "3× dryve D1 Schrittmotortreiber (X, Y, Z)" },
-        { id: "i2", t: "3× Motorkabel M12 (DLE904121451-3)" },
-        { id: "i3", t: "3× Encoderkabel M12 (DLE904121455-3)" },
-        { id: "i4", t: "1× Bremskabel Z M8 (DLE904121453-3)" }
+        { id: "i2", t: "3× Motor M12 DLE904121451-3" },
+        { id: "i3", t: "3× Encoder M12 DLE904121455-3" },
+        { id: "i4", t: "1× Z-Bremse M8 DLE904121453-3" }
       ]}
     ];
 
-    const WIRES = [
-      { id: "AC-1", g: "ac", lbl: "230V", from: "KD5 (Schuko)", to: "6-fach Leiste (40000803)", col: "Schwarz", spec: "Schuko 3×1,0 mm²", via: "KD5", note: "Zuleitung außen", pts: [[104,520],[40,520],[40,254]] },
-      { id: "AC-2", g: "ac", lbl: "C13", from: "6-fach Leiste", to: "MW GST360A24 (IEC C14)", col: "Schwarz", spec: "Schuko-auf-C13", via: "direkt", note: "Fertig konfektioniert", pts: [[68,120],[78,120]] },
-      { id: "AC-3", g: "ac", lbl: "Pi-NT", from: "6-fach Leiste", to: "Pi USB-C Netzteil", col: "Schwarz", spec: "Steckernetzteil", via: "direkt", note: "Läuft bei Not-Aus weiter", pts: [[40,254],[40,282]] },
-      { id: "AC-4", g: "ac", lbl: "SW-NT", from: "6-fach Leiste", to: "Switch Netzteil", col: "Schwarz", spec: "Steckernetzteil", via: "direkt", note: "0 A an 24 V", pts: [[62,254],[132,254],[132,282]] },
+    // State
+    let mode = "parallel", spacing = 3.0, showLbl = true, showGrid = true;
+    let ptVariant = "12", litzeMode = "7";
+    let activeGrps = new Set(Object.keys(GRPS));
+    let sel = null; // { type: 'dev'|'pin'|'wire', id, pin }
 
-      { id: "P24U-1", g: "p24u", lbl: "+24V ung.", from: "MW GST360 (Pins 1–3)", to: "15 A KFZ-ATO → KD4 Not-Aus", col: "Dunkelrot", spec: "H05VV-F 1,5 mm²", via: "KD4", note: "Vor dem Not-Aus", pts: [[125,242],[125,410],[76,410],[76,430],[718,430],[718,520]] },
-
-      { id: "P24-1", g: "p24", lbl: "+24V ges.", from: "KD4 Not-Aus (NC)", to: "PTFIX Rot (3273268)", col: "Rot/Braun", spec: "H05VV-F 1,5 mm²", via: "KD4 → H2", note: "Geschaltete Hauptleitung", pts: [[718,520],[718,426],[450,426],[450,400]] },
-      { id: "P24-D1", g: "p24", lbl: "+24V D1", from: "PTFIX Rot", to: "3× dryve D1 (X1.1/X1.3/X2.11)", col: "Rot/Braun", spec: "H03VV-F 0,75 mm²", via: "3× 4 A T (FX0380)", note: "Brücke X2.11→X2.7 Enable", pts: [[445,350],[625,350],[625,320],[320,320]] },
-      { id: "P24-M1", g: "p24", lbl: "+24V #1", from: "PTFIX Rot", to: "DM542T #1 (+V)", col: "Rot/Braun", spec: "H03VV-F 0,75 mm²", via: "2,5 A T (FX0380)", note: "Spannbacken-Treiber", pts: [[450,350],[640,350],[640,262],[640,102]] },
-      { id: "P24-M2", g: "p24", lbl: "+24V #2", from: "PTFIX Rot", to: "DM542T #2 (+V)", col: "Rot/Braun", spec: "H03VV-F 0,75 mm²", via: "2,5 A T (FX0380)", note: "Hub-Treiber", pts: [[455,350],[650,350],[650,262],[650,190]] },
-      { id: "P24-WS", g: "p24", lbl: "+24V WS", from: "PTFIX Rot", to: "Waveshare VIN+", col: "Rot/Braun", spec: "H03VV-F 0,75 mm²", via: "1,25/2 A T (FX0380)", note: "24→5 V Abwärtswandler", pts: [[460,350],[615,350],[615,242]] },
-
-      { id: "G-H", g: "gnd", lbl: "0V NT", from: "MW GST360 (Pins 4–6)", to: "PTFIX Blau (3273266)", col: "Dunkelblau", spec: "H05VV-F 1,5 mm²", via: "H1", note: "Bezugsmasse", pts: [[168,242],[168,262],[510,262],[510,330]] },
-      { id: "G-D1", g: "gnd", lbl: "0V D1", from: "PTFIX Blau", to: "3× dryve D1 (X1.2/X2.12)", col: "Dunkelblau", spec: "H03VV-F 0,75 mm²", via: "Hutschiene", note: "Direkt", pts: [[505,330],[320,330]] },
-      { id: "G-M", g: "gnd", lbl: "0V DM", from: "PTFIX Blau", to: "DM542T #1/#2 (GND) & WS VIN−", col: "Dunkelblau", spec: "H03VV-F 0,75 mm²", via: "H1", note: "Gemeinsame Masse", pts: [[515,330],[670,330],[670,262],[670,102]] },
-      { id: "G-ARD", g: "gnd", lbl: "0V Ard", from: "PTFIX Blau", to: "Arduino Uno GND", col: "Dunkelblau", spec: "H03VV-F 0,75 mm²", via: "H2", note: "Bezug für PWM & STEP/DIR", pts: [[505,380],[505,430],[360,430],[360,448]] },
-
-      { id: "V5-WS", g: "v5", lbl: "5V→PTFIX", from: "Waveshare VOUT+", to: "PTFIX Weiß (3273276)", col: "Orange", spec: "0,75 mm²", via: "H1", note: "Feste 5 V / 4 A", pts: [[600,242],[600,266],[558,266],[558,330]] },
-      { id: "V5-SRV", g: "v5", lbl: "5V DES707", from: "PTFIX Weiß", to: "Servo DES 707 BB MG (+5 V)", col: "Orange", spec: "0,75 mm²", via: "KD2", note: "NICHT an Arduino 5V!", pts: [[562,330],[562,22]] },
-
-      { id: "MOT-P", g: "mot", lbl: "M12/M8 X,Y,Z", from: "3× dryve D1 (X5/X6)", to: "Portal-Motoren, Encoder & Z-Bremse", col: "Schwarz (X/Y/Z)", spec: "igus M12/M8", via: "KD1", note: "3× Motor, 3× Enc, 1× Bremse", pts: [[250,280],[205,280],[205,22]] },
-      { id: "MOT-1", g: "mot", lbl: "Wantai #1", from: "DM542T #1 (A±/B±)", to: "Wantai #1 Spannbacken", col: "Schwarz", spec: "4-adrig 0,5 mm²", via: "KD2", note: "Klemmen-Motor", pts: [[586,64],[566,64],[566,22]] },
-      { id: "MOT-2", g: "mot", lbl: "Wantai #2", from: "DM542T #2 (A±/B±)", to: "Wantai #2 Hub (mittig)", col: "Schwarz", spec: "4-adrig 0,5 mm²", via: "UNTER Riemen!", note: "Fest geklemmt UNTER der Riemenebene!", pts: [[586,152],[556,152],[556,232],[370,232],[370,166]] },
-
-      { id: "SIG-D1", g: "sig", lbl: "ES X/Y/Z", from: "3× Endschalter Portal", to: "3× dryve D1 (X2.9)", col: "Violett", spec: "3× 2-adrig 0,75 mm²", via: "KD1", note: "GOOBAY 10184", pts: [[212,22],[212,284],[290,284]] },
-      { id: "SIG-SD1", g: "sig", lbl: "D2/D3 #1", from: "Arduino D2/D3", to: "DM542T #1 PUL+/DIR+", col: "Violett", spec: "Dupont 20 cm", via: "H2 → rechts", note: "Spannbacken", pts: [[345,448],[345,432],[702,432],[702,102]] },
-      { id: "SIG-SD2", g: "sig", lbl: "D4/D5 #2", from: "Arduino D4/D5", to: "DM542T #2 PUL+/DIR+", col: "Violett", spec: "Dupont 20 cm", via: "H2 → rechts", note: "Hub / Höhe", pts: [[356,448],[356,432],[710,432],[710,190]] },
-      { id: "SIG-PWM", g: "sig", lbl: "PWM D9", from: "Arduino D9", to: "Servo DES 707 BB MG", col: "Violett/Gelb", spec: "Litze / Dupont", via: "KD2", note: "Steuersignal", pts: [[375,448],[375,432],[574,432],[574,22]] },
-
-      { id: "LAN-D", g: "lan", lbl: "LAN 1–3", from: "Switch Ports 1–3", to: "3× dryve D1 (X8)", col: "Türkis", spec: "3× Cat 6 (0,5 m)", via: "H2", note: "40001075", pts: [[485,446],[485,422],[300,422],[300,400]] },
-      { id: "LAN-P", g: "lan", lbl: "LAN Pi", from: "Switch Port 4", to: "Raspberry Pi LAN", col: "Türkis", spec: "Cat 6 (1,0 m)", via: "direkt", note: "40001076 · Ports 5–8 frei", pts: [[426,482],[296,482]] },
-
-      { id: "USB-1", g: "usb", lbl: "USB A/B", from: "Raspberry Pi USB-A", to: "Arduino Uno USB-B", col: "Grau-Violett", spec: "USB-A → USB-B", via: "direkt", note: "Strom & Serial", pts: [[296,468],[316,468]] },
-      { id: "CSI-1", g: "usb", lbl: "CSI Cam", from: "Raspberry Pi CSI", to: "Pi Camera 3 Wide", col: "Grau-Violett", spec: "CSI Flex 1,5 m", via: "KD3", note: "Pi4 15 / Pi5 22→15-Pin", pts: [[260,446],[260,434],[618,434],[618,258]] }
-    ];
-
-    let mode = "parallel", spacing = 3.2, showLbl = true, active = new Set(Object.keys(GRPS)), selWire = null;
     const mk = (t, a, p) => { const n = document.createElementNS(NS, t); if (a) for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); if (p) p.appendChild(n); return n; };
     const tx = (p, x, y, s, a) => { const t = mk("text", Object.assign({ x, y, "font-family": "Arial,sans-serif", "font-size": 9, fill: "#0F172A" }, a), p); t.textContent = s; return t; };
-    const dim = (p, x1, y1, x2, y2, s, o = -6) => {
-      const g = mk("g", { class: "l-grid" }, p);
-      mk("line", { x1, y1, x2, y2, stroke: "#64748B", "stroke-width": 1.1 }, g);
-      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-      if (Math.abs(x2 - x1) >= Math.abs(y2 - y1)) tx(g, mx, my + o, s, { "text-anchor": "middle", "font-size": 9.2, "font-weight": "bold", fill: "#334155" });
-      else tx(g, mx + o, my, s, { "text-anchor": "middle", "font-size": 9.2, "font-weight": "bold", fill: "#334155", transform: `rotate(-90 ${mx + o} ${my})` });
-    };
+    const estLenM = w => ((w.mm + w.z) * 1.25 + 150) / 1000;
 
+    // --- FILTER CHIPS ---
+    const chipBar = document.getElementById("chipBar");
+    function renderChips() {
+      chipBar.innerHTML = `<span class="tb-lbl" style="margin-right:3px">Gruppen</span>`;
+      Object.entries(GRPS).forEach(([k, g]) => {
+        const cnt = WIRES.filter(w => w.g === k).length;
+        const b = document.createElement("button");
+        b.className = "chip" + (activeGrps.has(k) ? " active" : "");
+        b.style.color = g.color; b.dataset.g = k;
+        b.innerHTML = `<span class="sw ${g.dash ? "dash" : ""}"></span>${g.name}<span class="cnt">${cnt}</span>`;
+        chipBar.appendChild(b);
+      });
+    }
+    renderChips();
+
+    // --- HILFSFUNKTION FÜR PIN-BASIERTE SCHALTPLÄNE (A, B, C) ---
+    function drawPinBox(svg, id, x, y, w, h, title, sub, fill, stroke, tc, leftPins, rightPins) {
+      const g = mk("g", { class: "dev-hit", "data-dev": id }, svg);
+      mk("rect", { x, y, width: w, height: h, rx: 7, fill, stroke, "stroke-width": 1.8 }, g);
+      tx(g, x + w / 2, y + 18, title, { "text-anchor": "middle", "font-size": 10.5, "font-weight": "bold", fill: tc });
+      if (sub) tx(g, x + w / 2, y + 31, sub, { "text-anchor": "middle", "font-size": 7.6, fill: tc, opacity: "0.85" });
+      const coords = {};
+      leftPins.forEach((p, i) => {
+        const py = y + 48 + i * ((h - 62) / Math.max(1, leftPins.length - 1 || 1));
+        const cy = leftPins.length === 1 ? y + h / 2 + 8 : py;
+        const pg = mk("g", { class: "pin-hit", "data-dev": id, "data-pin": p }, svg);
+        mk("circle", { cx: x, cy, r: 4.5, fill: "#FFF", stroke, "stroke-width": 1.6 }, pg);
+        tx(pg, x + 9, cy + 3, p, { "font-size": 7.8, "font-weight": "bold", fill: tc });
+        coords["L:" + p] = [x, cy]; coords[p] = [x, cy];
+      });
+      rightPins.forEach((p, i) => {
+        const py = y + 48 + i * ((h - 62) / Math.max(1, rightPins.length - 1 || 1));
+        const cy = rightPins.length === 1 ? y + h / 2 + 8 : py;
+        const pg = mk("g", { class: "pin-hit", "data-dev": id, "data-pin": p }, svg);
+        mk("circle", { cx: x + w, cy, r: 4.5, fill: "#FFF", stroke, "stroke-width": 1.6 }, pg);
+        tx(pg, x + w - 9, cy + 3, p, { "text-anchor": "end", "font-size": 7.8, "font-weight": "bold", fill: tc });
+        coords["R:" + p] = [x + w, cy]; coords[p] = [x + w, cy];
+      });
+      return coords;
+    }
+
+    function drawOrthoWire(svg, wObj, p1, p2, midX) {
+      const g = GRPS[wObj.g];
+      const wg = mk("g", { class: "wire-g", "data-w": wObj.id, "data-g": wObj.g, "data-from": wObj.from, "data-fp": wObj.fp, "data-to": wObj.to, "data-tp": wObj.tp }, svg);
+      const mx = midX !== undefined ? midX : (p1[0] + p2[0]) / 2;
+      const d = `M${p1[0]},${p1[1]} L${mx},${p1[1]} L${mx},${p2[1]} L${p2[0]},${p2[1]}`;
+      mk("path", { d, class: "w-halo", "stroke-width": g.w + 4.5 }, wg);
+      const attrs = { d, class: "w-line", stroke: g.color, "stroke-width": g.w, "data-w": wObj.id };
+      if (g.dash) attrs["stroke-dasharray"] = g.dash;
+      mk("path", attrs, wg);
+      if (showLbl) {
+        tx(wg, mx, (p1[1] + p2[1]) / 2 - 2, wObj.id, { "text-anchor": "middle", "font-size": 6.6, "font-weight": "bold", fill: g.color, stroke: "#FFF", "stroke-width": 2.4, "paint-order": "stroke" });
+      }
+    }
+
+    const wById = id => WIRES.find(w => w.id === id);
+
+    // PLAN A: Strom & PTFIX
+    function buildPlanA() {
+      const s = document.getElementById("svg-planA"); s.innerHTML = "";
+      const c = {};
+      c.strip = drawPinBox(s, "strip", 28, 36, 150, 175, "6-fach Leiste", "40000803 · 230 V", "#E2E8F0", "#334155", "#0F172A", ["Schuko"], ["Dose 1", "Dose 2", "Dose 3"]);
+      c.nt24  = drawPinBox(s, "nt24", 240, 36, 185, 145, "MW GST360A24", "24 V / 15 A / 360 W", "#FFF7ED", "#EA580C", "#9A3412", ["C14"], ["+24V (P1–3)", "0V (P4–6)"]);
+      c.pi_nt = drawPinBox(s, "pi_nt", 240, 210, 185, 86, "Pi USB-C NT", "5 V / 5 A", "#FEF3C7", "#D97706", "#92400E", ["230V"], ["USB-C"]);
+      c.sw_nt = drawPinBox(s, "sw_nt", 240, 322, 185, 86, "Switch NT", "eigenes NT", "#DCFCE7", "#16A34A", "#166534", ["230V"], ["DC"]);
+
+      c.ato   = drawPinBox(s, "ato", 495, 36, 140, 82, "F0: 15 A ATO", "KFZ Haupt 1,5 mm²", "#FEE2E2", "#991B1B", "#7F1D1D", ["IN"], ["OUT (15 A)"]);
+      c.estop = drawPinBox(s, "estop", 685, 36, 140, 82, "Not-Aus (NC)", "KD4 · IP65", "#FDE047", "#CA8A04", "#713F12", ["NC 1"], ["NC 2"]);
+
+      c.ptr = drawPinBox(s, "pt_red", 880, 24, 210, 165, "PTFIX 12×2,5 Rot", "+24 V DC · 7/12 belegt", "#DC2626", "#7F1D1D", "#FFF", ["Slot 1"], ["Slot 2", "Slot 3", "Slot 4", "Slot 5", "Slot 6", "Slot 7"]);
+      c.ptb = drawPinBox(s, "pt_blue", 880, 210, 210, 130, "PTFIX 12×2,5 Blau", "0 V / GND · 7/12 belegt", "#1D4ED8", "#1E3A8A", "#FFF", ["Slot 1"], ["Slot 2", "Slot 5", "Slot 7"]);
+      c.ws  = drawPinBox(s, "ws", 515, 290, 160, 110, "Waveshare", "WS-29036 · 24→5 V", "#EA580C", "#9A3412", "#FFF", ["VIN+", "VIN-/GND-"], ["VOUT+ (+5V)"]);
+      c.ptw = drawPinBox(s, "pt_white", 740, 355, 195, 76, "PTFIX 6×2,5 Weiß", "+5 V · 2/6 belegt", "#F8FAFC", "#475569", "#0F172A", ["Slot 1"], ["Slot 2"]);
+
+      drawOrthoWire(s, wById("AC02"), c.strip["Dose 1"], c.nt24["C14"], 210);
+      drawOrthoWire(s, wById("AC03"), c.strip["Dose 2"], c.pi_nt["230V"], 204);
+      drawOrthoWire(s, wById("AC04"), c.strip["Dose 3"], c.sw_nt["230V"], 198);
+      drawOrthoWire(s, wById("W01"), c.nt24["+24V (P1–3)"], c.ato["IN"], 460);
+      drawOrthoWire(s, wById("W02"), c.ato["OUT (15 A)"], c.estop["NC 1"], 660);
+      drawOrthoWire(s, wById("W03"), c.estop["NC 2"], c.ptr["Slot 1"], 852);
+      drawOrthoWire(s, wById("W10"), c.nt24["0V (P4–6)"], c.ptb["Slot 1"], 470);
+      drawOrthoWire(s, wById("W09"), c.ptr["Slot 7"], c.ws["VIN+"], 490);
+      drawOrthoWire(s, wById("W16"), c.ptb["Slot 7"], c.ws["VIN-/GND-"], 498);
+      drawOrthoWire(s, wById("W18"), c.ws["VOUT+ (+5V)"], c.ptw["Slot 1"], 708);
+    }
+
+    // PLAN B: Pi, Arduino, DM542T, Wantai & Servo
+    function buildPlanB() {
+      const s = document.getElementById("svg-planB"); s.innerHTML = "";
+      const c = {};
+      c.rpi = drawPinBox(s, "rpi", 24, 145, 165, 130, "Raspberry Pi", "5 / 4 · eigenes NT", "#15803D", "#14532D", "#FFF", ["LAN RJ45"], ["USB-A", "CSI"]);
+      c.cam = drawPinBox(s, "cam", 24, 330, 165, 76, "Pi Camera 3", "CSI 1,5 m (KD3)", "#CCFBF1", "#0D9488", "#115E59", [], ["CSI"]);
+      c.ard = drawPinBox(s, "ard", 250, 50, 180, 325, "Arduino Uno R3", "Strom via Pi-USB", "#0E7490", "#155E75", "#FFF",
+        ["USB-B", "D2", "D3", "GND"],
+        ["D5", "D6", "D7", "D9 (PWM)", "D10", "D11", "D12"]);
+
+      c.es_s = drawPinBox(s, "es_s", 24, 42, 165, 68, "ES Spannbacken", "GOOBAY · INPUT_PULLUP", "#DCFCE7", "#059669", "#065F46", [], ["NO / COM"]);
+      c.es_t = drawPinBox(s, "es_t", 24, 420, 165, 68, "ES Tischhöhe", "GOOBAY · INPUT_PULLUP", "#DCFCE7", "#059669", "#065F46", [], ["NO / COM"]);
+
+      c.dm1 = drawPinBox(s, "dm1", 560, 28, 225, 160, "DM542T #1", "Spannbacken · F4 (2,5 A T)", "#334155", "#0F172A", "#FFF",
+        ["PUL+(+5V)", "DIR+(+5V)", "ENA+(+5V)", "PUL-/DIR-/ENA-"],
+        ["+V", "GND", "A±/B±"]);
+      c.dm2 = drawPinBox(s, "dm2", 560, 210, 225, 160, "DM542T #2", "Hub mittig · F5 (2,5 A T)", "#334155", "#0F172A", "#FFF",
+        ["PUL+(+5V)", "DIR+(+5V)", "ENA+(+5V)", "PUL-/DIR-/ENA-"],
+        ["+V", "GND", "A±/B±"]);
+      c.srv = drawPinBox(s, "servo", 560, 398, 225, 86, "Servo DES 707", "5 V / 1,67 A (KD2)", "#EA580C", "#9A3412", "#FFF", ["PWM (Signal)", "+5V (Rot)"], []);
+
+      c.m1  = drawPinBox(s, "mot1", 895, 58, 195, 96, "Wantai #1", "42BYGHW811 · Klemmen", "#1E293B", "#0F172A", "#FFF", ["4-adrig"], []);
+      c.m2  = drawPinBox(s, "mot2", 895, 240, 195, 96, "Wantai #2", "Mittig UNTER Backen!", "#1E293B", "#EA580C", "#FFF", ["4-adrig"], []);
+
+      drawOrthoWire(s, wById("U01"), c.rpi["USB-A"], c.ard["USB-B"], 218);
+      drawOrthoWire(s, wById("C01"), c.rpi["CSI"], c.cam["CSI"], 206);
+      drawOrthoWire(s, wById("W29"), c.es_s["NO / COM"], c.ard["D2"], 226);
+      drawOrthoWire(s, wById("W30"), c.es_t["NO / COM"], c.ard["D3"], 234);
+
+      drawOrthoWire(s, wById("W20"), c.ard["D5"], c.dm1["PUL+(+5V)"], 470);
+      drawOrthoWire(s, wById("W21"), c.ard["D6"], c.dm1["DIR+(+5V)"], 480);
+      drawOrthoWire(s, wById("W22"), c.ard["D7"], c.dm1["ENA+(+5V)"], 490);
+      drawOrthoWire(s, wById("W26"), c.ard["D9 (PWM)"], c.srv["PWM (Signal)"], 500);
+      drawOrthoWire(s, wById("W23"), c.ard["D10"], c.dm2["PUL+(+5V)"], 510);
+      drawOrthoWire(s, wById("W24"), c.ard["D11"], c.dm2["DIR+(+5V)"], 520);
+      drawOrthoWire(s, wById("W25"), c.ard["D12"], c.dm2["ENA+(+5V)"], 530);
+
+      drawOrthoWire(s, wById("M01"), c.dm1["A±/B±"], c.m1["4-adrig"], 840);
+      drawOrthoWire(s, wById("M02"), c.dm2["A±/B±"], c.m2["4-adrig"], 840);
+    }
+
+    // PLAN C: Switch & 3× dryve D1
+    function buildPlanC() {
+      const s = document.getElementById("svg-planC"); s.innerHTML = "";
+      const c = {};
+      c.sw  = drawPinBox(s, "sw", 30, 120, 185, 195, "8-Port Switch", "40001103 · eigenes NT", "#0F766E", "#115E59", "#FFF", ["Port 4"], ["Port 1", "Port 2", "Port 3"]);
+      c.d1x = drawPinBox(s, "d1x", 360, 22, 270, 130, "dryve D1 · Achse X", "F1 (4 A T) · Brücke X2.11→X2.7", "#1E293B", "#0F172A", "#FFF",
+        ["X8 RJ45", "X1.1/X1.3", "X1.2/X2.12", "X2.9"],
+        ["X5.1–X5.4", "X6.1–X6.8"]);
+      c.d1y = drawPinBox(s, "d1y", 360, 168, 270, 130, "dryve D1 · Achse Y", "F2 (4 A T) · Brücke X2.11→X2.7", "#1E293B", "#0F172A", "#FFF",
+        ["X8 RJ45", "X1.1/X1.3", "X1.2/X2.12", "X2.9"],
+        ["X5.1–X5.4"]);
+      c.d1z = drawPinBox(s, "d1z", 360, 314, 270, 130, "dryve D1 · Achse Z", "F3 (4 A T) · + 24 V Bremse", "#1E293B", "#0F172A", "#FFF",
+        ["X8 RJ45", "X1.1/X1.3", "X1.2/X2.12", "X2.9"],
+        ["X5.1–X5.4", "X5.6/X5.7"]);
+
+      c.kd1 = drawPinBox(s, "KD1", 815, 70, 260, 320, "KD1 (Bohrung hi. li.)", "igus-Portal X, Y, Z (M12 / M8)", "#0F172A", "#F59E0B", "#FEF3C7",
+        ["Motor X", "Enc. X/Y/Z", "Motor Y", "Motor Z", "Z-Bremse"], []);
+
+      drawOrthoWire(s, wById("L01"), c.sw["Port 1"], c.d1x["X8 RJ45"], 270);
+      drawOrthoWire(s, wById("L02"), c.sw["Port 2"], c.d1y["X8 RJ45"], 285);
+      drawOrthoWire(s, wById("L03"), c.sw["Port 3"], c.d1z["X8 RJ45"], 300);
+
+      drawOrthoWire(s, wById("M03"), c.d1x["X5.1–X5.4"], c.kd1["Motor X"], 710);
+      drawOrthoWire(s, wById("M07"), c.d1x["X6.1–X6.8"], c.kd1["Enc. X/Y/Z"], 730);
+      drawOrthoWire(s, wById("M04"), c.d1y["X5.1–X5.4"], c.kd1["Motor Y"], 720);
+      drawOrthoWire(s, wById("M05"), c.d1z["X5.1–X5.4"], c.kd1["Motor Z"], 700);
+      drawOrthoWire(s, wById("M06"), c.d1z["X5.6/X5.7"], c.kd1["Z-Bremse"], 745);
+    }
+
+    // --- ZWISCHENBODEN & OBERDECK ---
     function shiftPaths(list) {
       const out = new Map(), bk = {};
       if (mode === "parallel") {
         list.forEach(w => {
-          for (let i = 0; i < w.pts.length - 1; i++) {
-            const a = w.pts[i], b = w.pts[i + 1];
-            const h = Math.abs(a[1] - b[1]) < 0.6, v = Math.abs(a[0] - b[0]) < 0.6;
-            if (h) (bk["H" + Math.round(a[1] / 12)] = bk["H" + Math.round(a[1] / 12)] || []).push(w.id);
-            else if (v) (bk["V" + Math.round(a[0] / 12)] = bk["V" + Math.round(a[0] / 12)] || []).push(w.id);
+          for (let i = 0; i < w.bpts.length - 1; i++) {
+            const a = w.bpts[i], b = w.bpts[i + 1];
+            if (Math.abs(a[1] - b[1]) < 0.8) (bk["H" + Math.round(a[1] / 12)] = bk["H" + Math.round(a[1] / 12)] || []).push(w.id);
+            else if (Math.abs(a[0] - b[0]) < 0.8) (bk["V" + Math.round(a[0] / 12)] = bk["V" + Math.round(a[0] / 12)] || []).push(w.id);
           }
         });
         for (const k in bk) bk[k] = [...new Set(bk[k])].sort();
       }
       list.forEach(w => {
-        const pts = w.pts.map(p => [p[0], p[1]]);
+        const pts = w.bpts.map(p => [p[0], p[1]]);
         if (mode === "parallel") {
           for (let i = 0; i < pts.length - 1; i++) {
             const a = pts[i], b = pts[i + 1];
-            const h = Math.abs(a[1] - b[1]) < 0.6, v = Math.abs(a[0] - b[0]) < 0.6;
-            if (h) {
+            if (Math.abs(a[1] - b[1]) < 0.8) {
               const arr = bk["H" + Math.round(a[1] / 12)] || [w.id];
               const off = (arr.indexOf(w.id) - (arr.length - 1) / 2) * spacing;
               a[1] += off; b[1] = a[1];
-            } else if (v) {
+            } else if (Math.abs(a[0] - b[0]) < 0.8) {
               const arr = bk["V" + Math.round(a[0] / 12)] || [w.id];
               const off = (arr.indexOf(w.id) - (arr.length - 1) / 2) * spacing;
               a[0] += off; b[0] = a[0];
@@ -716,181 +980,151 @@
       return out;
     }
 
-    function drawWires(layer) {
+    function drawBodenWires(layer) {
       layer.innerHTML = "";
-      const vis = WIRES.filter(w => active.has(w.g)), m = shiftPaths(vis);
-      const lg = mk("g", { class: "wire-lbl" }, layer);
+      const vis = WIRES.filter(w => activeGrps.has(w.g) && w.bpts);
+      const mp = shiftPaths(vis);
       vis.forEach(w => {
-        const g = GRPS[w.g], pts = m.get(w.id);
+        const g = GRPS[w.g], pts = mp.get(w.id);
         const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
-        const wg = mk("g", { class: "wire-wrap" + (selWire ? (selWire === w.id ? " hi" : " dim") : "") }, layer);
-        mk("path", { d, class: "wire-halo", "stroke-width": g.w + 4.5 }, wg);
-        const pa = { d, class: "wire-line", stroke: g.color, "stroke-width": g.w, "data-w": w.id };
+        const wg = mk("g", { class: "wire-g", "data-w": w.id, "data-g": w.g, "data-from": w.from, "data-fp": w.fp, "data-to": w.to, "data-tp": w.tp }, layer);
+        mk("path", { d, class: "w-halo", "stroke-width": g.w + 4.2 }, wg);
+        const pa = { d, class: "w-line", stroke: g.color, "stroke-width": g.w, "data-w": w.id };
         if (g.dash) pa["stroke-dasharray"] = g.dash;
-        const p = mk("path", pa, wg);
-        const ti = mk("title", {}, p); ti.textContent = `${w.id}: ${w.from} → ${w.to}`;
-        if (showLbl) {
-          let best = null, bl = 0;
-          for (let i = 0; i < pts.length - 1; i++) {
-            const dx = Math.abs(pts[i + 1][0] - pts[i][0]), dy = Math.abs(pts[i + 1][1] - pts[i][1]);
-            if (dx >= dy && dx > bl) { bl = dx; best = [(pts[i][0] + pts[i + 1][0]) / 2, pts[i][1]]; }
-          }
-          if (best && bl > 44) tx(lg, best[0], best[1] - 2.3, w.lbl, { "text-anchor": "middle", "font-size": 6.8, "font-weight": "bold", fill: g.color, stroke: "#FFF", "stroke-width": 2.3, "paint-order": "stroke" });
-        }
+        mk("path", pa, wg);
       });
     }
 
-    function drawBelt(root, isGhost = false) {
-      const g = mk("g", { class: isGhost ? "" : "hit", "data-id": isGhost ? "" : "hub_zone" }, root);
-      const st = isGhost ? "#64748B" : "#1E293B";
-      const op = isGhost ? "0.45" : "1";
-      // Geschlossener GT2-Zahnriemen um 4 Eck-Pulleys + mittige Motor-Riemenscheibe
-      const beltD = "M208,68 L532,68 L532,222 L208,222 Z";
-      mk("path", { d: beltD, fill: "none", stroke: st, "stroke-width": isGhost ? 2 : 5, opacity: op }, g);
-      if (!isGhost) mk("path", { d: beltD, fill: "none", stroke: "#EA580C", "stroke-width": 2, "stroke-dasharray": "4,5" }, g);
-      // Verbindungslinien zum mittigen Motor (Riemen-Führung)
-      const innerD = "M208,68 L352,145 L208,222 M532,68 L388,145 L532,222";
-      mk("path", { d: innerD, fill: "none", stroke: st, "stroke-width": isGhost ? 1.2 : 3.2, "stroke-dasharray": isGhost ? "3,3" : "5,4", opacity: op }, g);
-      // 4 Eck-Pulleys
-      [[208,68],[532,68],[208,222],[532,222]].forEach(c => {
-        mk("circle", { cx: c[0], cy: c[1], r: 10, fill: "#CBD5E1", stroke: st, "stroke-width": 1.6, opacity: op }, g);
-        mk("circle", { cx: c[0], cy: c[1], r: 3.5, fill: st, opacity: op }, g);
+    function drawBelt(root, ghost = false) {
+      const g = mk("g", { class: ghost ? "" : "dev-hit", "data-dev": ghost ? "" : "mot2" }, root);
+      const st = ghost ? "#64748B" : "#1E293B", op = ghost ? "0.45" : "1";
+      const d = "M210,70 L530,70 L530,220 L210,220 Z";
+      mk("path", { d, fill: "none", stroke: st, "stroke-width": ghost ? 2 : 5, opacity: op }, g);
+      if (!ghost) mk("path", { d, fill: "none", stroke: "#EA580C", "stroke-width": 2, "stroke-dasharray": "4,5" }, g);
+      mk("path", { d: "M210,70 L352,145 L210,220 M530,70 L388,145 L530,220", fill: "none", stroke: st, "stroke-width": ghost ? 1.2 : 2.8, "stroke-dasharray": "5,4", opacity: op }, g);
+      [[210,70],[530,70],[210,220],[530,220]].forEach(p => {
+        mk("circle", { cx: p[0], cy: p[1], r: 10, fill: "#CBD5E1", stroke: st, "stroke-width": 1.6, opacity: op }, g);
+        mk("circle", { cx: p[0], cy: p[1], r: 3.5, fill: st, opacity: op }, g);
       });
     }
 
-    function buildBoden(root, dims = true) {
+    function buildBoden(root) {
       mk("rect", { x: 0, y: 0, width: 740, height: 540, fill: "#FFF", stroke: "#004C93", "stroke-width": 2 }, root);
       const gr = mk("g", { class: "l-grid", opacity: "0.42" }, root);
       for (let x = 50; x < 740; x += 50) mk("line", { x1: x, y1: 0, x2: x, y2: 540, stroke: "#CBD5E1", "stroke-width": 0.7 }, gr);
       for (let y = 50; y < 540; y += 50) mk("line", { x1: 0, y1: y, x2: 740, y2: y, stroke: "#CBD5E1", "stroke-width": 0.7 }, gr);
 
-      // Zonen-Füllung
-      const zf = mk("g", { class: "l-zone" }, root);
-      mk("rect", { x: 185, y: 45, width: 370, height: 200, rx: 4, fill: "#F1F5F9", stroke: "#004C93", "stroke-width": 1.5, "stroke-dasharray": "6,4" }, zf);
-      tx(zf, 370, 58, "Projektion Spannbacken (370 × 200 mm) · 4-Spindel-GT2-Hub", { "text-anchor": "middle", "font-size": 7.8, "font-weight": "bold", fill: "#004C93" });
+      // Kanäle
+      mk("rect", { x: 178, y: 252, width: 546, height: 22, fill: "#E2E8F0", stroke: "#94A3B8", "stroke-dasharray": "4,3", opacity: "0.7" }, root);
+      mk("rect", { x: 178, y: 424, width: 546, height: 18, fill: "#E2E8F0", stroke: "#94A3B8", "stroke-dasharray": "4,3", opacity: "0.7" }, root);
 
-      // Verdrahtungskanäle
-      const dc = mk("g", { class: "l-duct" }, root);
-      [[178,250,546,24,"Kanal H1 (quer, nicht unter Zahnriemen!)"],[178,424,546,18,"Kanal H2 (vorne, quer)"]].forEach(d => {
-        mk("rect", { x: d[0], y: d[1], width: d[2], height: d[3], fill: "#E2E8F0", stroke: "#94A3B8", "stroke-dasharray": "4,3", opacity: "0.7" }, dc);
-        tx(dc, d[0] + d[2] / 2, d[1] + 12, d[4], { "text-anchor": "middle", "font-size": 6.9, "font-weight": "bold", fill: "#475569" });
-      });
+      // Hubmechanik
+      mk("rect", { x: 185, y: 45, width: 370, height: 200, rx: 4, fill: "#F1F5F9", stroke: "#004C93", "stroke-width": 1.4, "stroke-dasharray": "6,4" }, root);
+      tx(root, 370, 58, "Spannbacken-Hubmechanik (370 × 200 mm) · 4 Eckspindeln + Zahnriemen", { "text-anchor": "middle", "font-size": 7.6, "font-weight": "bold", fill: "#004C93" });
+      drawBelt(root, false);
 
-      const bx = (id, x, y, w, h, f, st, l1, l2, tc = "#FFF", dash = "") => {
-        const g = mk("g", { class: "hit", "data-id": id }, root);
-        const a = { x, y, width: w, height: h, rx: 4, fill: f, stroke: st, "stroke-width": 1.5 };
-        if (dash) a["stroke-dasharray"] = dash;
-        mk("rect", a, g);
-        tx(g, x + w / 2, y + h / 2 + (l2 ? -2 : 3), l1, { "text-anchor": "middle", "font-size": w < 80 ? 7.4 : 8.4, "font-weight": "bold", fill: tc });
-        if (l2) tx(g, x + w / 2, y + h / 2 + 10, l2, { "text-anchor": "middle", "font-size": 6.7, fill: tc });
+      const bx = (id, x, y, w, h, f, st, l1, l2, tc = "#FFF") => {
+        const g = mk("g", { class: "dev-hit", "data-dev": id }, root);
+        mk("rect", { x, y, width: w, height: h, rx: 4, fill: f, stroke: st, "stroke-width": 1.5 }, g);
+        tx(g, x + w / 2, y + h / 2 + (l2 ? -2 : 3), l1, { "text-anchor": "middle", "font-size": w < 75 ? 7.2 : 8.2, "font-weight": "bold", fill: tc });
+        if (l2) tx(g, x + w / 2, y + h / 2 + 10, l2, { "text-anchor": "middle", "font-size": 6.5, fill: tc });
       };
 
-      // Zone A Links
       bx("strip", 14, 22, 54, 232, "#E2E8F0", "#334155", "6-fach", "40000803", "#0F172A");
-      bx("nt24", 78, 22, 95, 220, "#FFF7ED", "#EA580C", "MW GST360A24", "24 V / 15 A / 360 W", "#9A3412");
-      bx("pi_nt", 14, 282, 74, 82, "#FEF3C7", "#D97706", "Pi USB-C", "5 V / 5 A", "#92400E");
-      bx("sw_nt", 96, 282, 74, 82, "#DCFCE7", "#16A34A", "Switch-NT", "eigenes NT", "#166534");
-      bx("ato", 14, 386, 62, 46, "#FEE2E2", "#991B1B", "15 A ATO", "KFZ Haupt", "#7F1D1D");
-
-      // Zone B Mitte-Hinten: GT2 Zahnriemen + mittiger Hubmotor
-      drawBelt(root, false);
+      bx("nt24", 78, 22, 95, 220, "#FFF7ED", "#EA580C", "MW GST360", "24V/15A/360W", "#9A3412");
+      bx("pi_nt", 14, 282, 74, 82, "#FEF3C7", "#D97706", "Pi USB-C", "5V/5A", "#92400E");
+      bx("sw_nt", 96, 282, 74, 82, "#DCFCE7", "#16A34A", "Switch NT", "eigenes NT", "#166534");
+      bx("ato", 14, 386, 62, 46, "#FEE2E2", "#991B1B", "15 A ATO", "F0 Haupt", "#7F1D1D");
       bx("mot2", 349, 124, 42, 42, "#1E293B", "#EA580C", "Hub", "#2");
-      tx(root, 370, 180, "Wantai #2 (42×42)", { "text-anchor": "middle", "font-size": 6.8, "font-weight": "bold", fill: "#1E293B" });
+      bx("dm1", 586, 26, 126, 76, "#334155", "#0F172A", "DM542T #1", "Spannbacken");
+      bx("dm2", 586, 114, 126, 76, "#334155", "#0F172A", "DM542T #2", "Hub / Höhe");
+      bx("ws", 586, 204, 70, 38, "#EA580C", "#9A3412", "Waveshare", "24→5 V");
+      bx("d1x", 188, 280, 404, 142, "#F1F5F9", "#004C93", "35-mm-Hutschiene (400 mm)", "3× dryve D1 + PTFIX 12×2,5 Rot/Blau + 6×2,5 Weiß", "#004C93");
+      bx("fuse_blk", 606, 286, 118, 92, "#FEF2F2", "#DC2626", "Sicherungen", "6× 5×20 T", "#991B1B");
+      bx("rpi", 188, 446, 108, 74, "#15803D", "#14532D", "Raspberry Pi", "5 / 4");
+      bx("ard", 316, 448, 90, 70, "#0E7490", "#155E75", "Arduino Uno", "R3");
+      bx("sw", 426, 446, 140, 72, "#0F766E", "#115E59", "8-Port Switch", "40001103");
+      mk("rect", { x: 590, y: 446, width: 108, height: 72, rx: 4, fill: "#F8FAFC", stroke: "#94A3B8", "stroke-dasharray": "5,4" }, root);
+      tx(root, 644, 485, "Reserve / Service", { "text-anchor": "middle", "font-size": 7.6, fill: "#64748B" });
 
-      // Zone C Rechts-Hinten
-      bx("drv1", 586, 26, 126, 76, "#334155", "#0F172A", "DM542T #1", "Spannbacken #1");
-      bx("drv2", 586, 114, 126, 76, "#334155", "#0F172A", "DM542T #2", "Hub / Höhe #2");
-      bx("ws", 586, 204, 70, 38, "#EA580C", "#9A3412", "Waveshare", "WS-29036");
-
-      // Zone D Hutschiene & Sicherungen
-      bx("hut", 188, 280, 404, 142, "#F1F5F9", "#004C93", "35-mm-Hutschiene (400 mm)", "3× dryve D1 + PTFIX Rot (2×) / Blau (2×) / Weiß (1×)", "#004C93");
-      bx("fuse", 606, 286, 118, 92, "#FEF2F2", "#DC2626", "Sicherungsblock", "6× 5×20 mm träge T", "#991B1B");
-
-      // Zone E Vorne
-      bx("rpi", 188, 446, 108, 74, "#15803D", "#14532D", "Raspberry Pi", "5 / 4 · LAN · CSI");
-      bx("ard", 316, 448, 90, 70, "#0E7490", "#155E75", "Arduino Uno", "Pi-USB · D9 PWM");
-      bx("sw", 426, 446, 140, 72, "#0F766E", "#115E59", "8-Port LAN-Switch", "40001103 · Cat 6");
-      bx("res", 590, 446, 108, 72, "#F8FAFC", "#94A3B8", "Service / Reserve", "frei", "#64748B", "5,4");
-
-      // KD1–KD5 im Doppelten Boden
       [["KD1",205,22],["KD2",566,22],["KD3",618,258],["KD4",718,520],["KD5",104,520]].forEach(k => {
-        const g = mk("g", { class: "hit", "data-id": k[0] }, root);
+        const g = mk("g", { class: "dev-hit", "data-dev": k[0] }, root);
         mk("circle", { cx: k[1], cy: k[2], r: 13, fill: "#0F172A", stroke: "#F59E0B", "stroke-width": 1.8 }, g);
-        tx(g, k[1], k[2] + 3, k[0], { "text-anchor": "middle", "font-size": 7.4, "font-weight": "bold", fill: "#FEF3C7" });
-        const ti = mk("title", {}, g); ti.textContent = `${k[0]} = Kabeldurchführung (Bohrung mit Gummitülle durch die Arbeitsplatte)`;
+        tx(g, k[1], k[2] + 3, k[0], { "text-anchor": "middle", "font-size": 7.2, "font-weight": "bold", fill: "#FEF3C7" });
       });
-
-      const wl = mk("g", {}, root);
-      if (dims) { dim(root, 0, -16, 740, -16, "740 mm (lichte Innenbreite)", -6); dim(root, -18, 0, -18, 540, "540 mm (lichte Innentiefe)", -8); }
-      return wl;
+      return mk("g", {}, root);
     }
 
-    function buildOberdeck(root, dims = true) {
+    function buildOberdeck(root) {
       mk("rect", { x: 0, y: 0, width: 800, height: 600, fill: "#FFF", stroke: "#004C93", "stroke-width": 2.2 }, root);
       const gr = mk("g", { class: "l-grid", opacity: "0.38" }, root);
       for (let x = 50; x < 800; x += 50) mk("line", { x1: x, y1: 0, x2: x, y2: 600, stroke: "#CBD5E1", "stroke-width": 0.7 }, gr);
       for (let y = 50; y < 600; y += 50) mk("line", { x1: 0, y1: y, x2: 800, y2: y, stroke: "#CBD5E1", "stroke-width": 0.7 }, gr);
-
-      // 3030 Alu-Rahmen (30 mm rundum)
       [[0,0,800,30],[0,570,800,30],[0,30,30,540],[770,30,30,540]].forEach(r => mk("rect", { x: r[0], y: r[1], width: r[2], height: r[3], fill: "#E2E8F0", stroke: "#94A3B8" }, root));
-
-      // 450x450 Arbeitsraum
-      mk("rect", { x: 175, y: 75, width: 450, height: 450, fill: "#F8FAFC", stroke: "#004C93", "stroke-width": 1.6, "stroke-dasharray": "6,4" }, root);
-
-      // Hinten: Baubereich & Spannbacken (370 x 200)
+      mk("rect", { x: 175, y: 75, width: 450, height: 450, fill: "#F8FAFC", stroke: "#004C93", "stroke-width": 1.5, "stroke-dasharray": "6,4" }, root);
       mk("rect", { x: 215, y: 75, width: 370, height: 200, fill: "#EBF3FA", stroke: "#0066C2", "stroke-width": 1.5 }, root);
       tx(root, 400, 96, "Baubereich & Spannbacken (370 × 200 mm)", { "text-anchor": "middle", "font-weight": "bold", fill: "#004C93" });
-
-      // Ghost der 4 Führungsstangen + mittiger Hubmotor (+30 mm Offset!)
-      const gh = mk("g", { transform: "translate(30,30)" }, root);
-      drawBelt(gh, true);
-      mk("rect", { x: 349, y: 124, width: 42, height: 42, fill: "none", stroke: "#475569", "stroke-dasharray": "3,3" }, gh);
-      tx(gh, 370, 148, "Hub #2", { "text-anchor": "middle", "font-size": 7, fill: "#475569" });
-
-      // Wantai #1 Spannbacken-Klammmotor links
-      const m1 = mk("g", { class: "hit", "data-id": "mot1" }, root);
-      mk("rect", { x: 145, y: 150, width: 42, height: 42, rx: 3, fill: "#1E293B", stroke: "#0F172A", "stroke-width": 1.4 }, m1);
-      tx(m1, 166, 174, "W #1", { "text-anchor": "middle", "font-size": 7.5, "font-weight": "bold", fill: "#FFF" });
-      tx(root, 166, 203, "Klammmotor", { "text-anchor": "middle", "font-size": 6.8, fill: "#334155" });
-
-      // Vorne: 3-Spalten-Layout (Variante 3)
-      const cols = [
-        [250, 285, 90, 230, "#DCFCE7", "#16A34A", "R1–R4", "Abbau (grün)", "3×4×2 · 1×2×2"],
-        [355, 285, 90, 230, "#DBEAFE", "#2563EB", "B1–B7", "Puffer (blau)", "4×2×2 · 3×4×2"],
-        [460, 285, 90, 230, "#FFEDD5", "#EA580C", "OB1–OB4", "Endprod. (orange)", "3×4×2 · 1×2×2"]
-      ];
-      cols.forEach(c => {
-        mk("rect", { x: c[0], y: c[1], width: c[2], height: c[3], rx: 4, fill: c[4], stroke: c[5], "stroke-width": 1.5 }, root);
-        tx(root, c[0] + 45, c[1] + 95, c[6], { "text-anchor": "middle", "font-size": 10, "font-weight": "bold", fill: c[5] });
-        tx(root, c[0] + 45, c[1] + 112, c[7], { "text-anchor": "middle", "font-size": 7.5, fill: "#334155" });
-        tx(root, c[0] + 45, c[1] + 126, c[8], { "text-anchor": "middle", "font-size": 6.8, fill: "#64748B" });
+      const gh = mk("g", { transform: "translate(30,30)" }, root); drawBelt(gh, true);
+      [[175,275,145,250,"#DCFCE7","#16A34A","R1–R4","Abbau"],[320,275,160,250,"#DBEAFE","#2563EB","B1–B7","Puffer"],[480,275,145,250,"#FFEDD5","#EA580C","OB1–OB4","Endprod."]].forEach(c => {
+        mk("rect", { x: c[0], y: c[1], width: c[2], height: c[3], fill: c[4], stroke: c[5], "stroke-width": 1.4 }, root);
+        tx(root, c[0] + c[2] / 2, c[1] + 120, c[6], { "text-anchor": "middle", "font-size": 10.5, "font-weight": "bold", fill: c[5] });
+        tx(root, c[0] + c[2] / 2, c[1] + 136, c[7], { "text-anchor": "middle", "font-size": 8, fill: "#334155" });
       });
-
-      // Servo DES 707
-      const sv = mk("g", { class: "hit", "data-id": "servo" }, root);
-      mk("rect", { x: 356, y: 122, width: 88, height: 30, rx: 4, fill: "#EA580C", stroke: "#9A3412", "stroke-width": 1.5 }, sv);
-      tx(sv, 400, 140, "DES 707 BB MG", { "text-anchor": "middle", "font-size": 7.8, "font-weight": "bold", fill: "#FFF" });
-
-      // Kamera
-      const cm = mk("g", { class: "hit", "data-id": "cam" }, root);
-      mk("line", { x1: 720, y1: 68, x2: 525, y2: 185, stroke: "#0D9488", "stroke-width": 2.2, "stroke-dasharray": "5,4" }, cm);
-      mk("rect", { x: 697, y: 48, width: 46, height: 36, rx: 4, fill: "#CCFBF1", stroke: "#0D9488", "stroke-width": 1.5 }, cm);
-      tx(cm, 720, 69, "Kamera", { "text-anchor": "middle", "font-size": 7.8, "font-weight": "bold", fill: "#115E59" });
-
-      // Not-Aus
-      const es = mk("g", { class: "hit", "data-id": "estop" }, root);
+      const es = mk("g", { class: "dev-hit", "data-dev": "estop" }, root);
       mk("rect", { x: 708, y: 516, width: 60, height: 60, rx: 7, fill: "#FDE047", stroke: "#CA8A04", "stroke-width": 2 }, es);
-      mk("circle", { cx: 738, cy: 546, r: 18, fill: "#DC2626", stroke: "#7F1D1D", "stroke-width": 2 }, es);
-      tx(es, 738, 549, "NOT-AUS", { "text-anchor": "middle", "font-size": 7, "font-weight": "bold", fill: "#FFF" });
-
-      // KD1–KD5 Oberdeck (+30 Offset exakt!)
+      mk("circle", { cx: 738, cy: 546, r: 17, fill: "#DC2626", stroke: "#7F1D1D", "stroke-width": 2 }, es);
+      tx(es, 738, 549, "NOT-AUS", { "text-anchor": "middle", "font-size": 6.8, "font-weight": "bold", fill: "#FFF" });
+      const cm = mk("g", { class: "dev-hit", "data-dev": "cam" }, root);
+      mk("rect", { x: 697, y: 48, width: 46, height: 36, rx: 4, fill: "#CCFBF1", stroke: "#0D9488", "stroke-width": 1.5 }, cm);
+      tx(cm, 720, 69, "Kamera", { "text-anchor": "middle", "font-size": 7.6, "font-weight": "bold", fill: "#115E59" });
       [["KD1",235,52],["KD2",596,52],["KD3",648,288],["KD4",748,550],["KD5",134,550]].forEach(k => {
-        const g = mk("g", { class: "hit", "data-id": k[0] }, root);
+        const g = mk("g", { class: "dev-hit", "data-dev": k[0] }, root);
         mk("circle", { cx: k[1], cy: k[2], r: 13, fill: "#0F172A", stroke: "#F59E0B", "stroke-width": 1.8 }, g);
-        tx(g, k[1], k[2] + 3, k[0], { "text-anchor": "middle", "font-size": 7.4, "font-weight": "bold", fill: "#FEF3C7" });
-        const ti = mk("title", {}, g); ti.textContent = `${k[0]} = Kabeldurchführung (Bohrung mit Gummitülle durch die Arbeitsplatte)`;
+        tx(g, k[1], k[2] + 3, k[0], { "text-anchor": "middle", "font-size": 7.2, "font-weight": "bold", fill: "#FEF3C7" });
       });
-      if (dims) { dim(root, 0, -18, 800, -18, "800 mm (80 cm Gesamtbreite)", -6); dim(root, -20, 0, -20, 600, "600 mm (60 cm Gesamttiefe)", -9); }
+    }
+
+    function buildHut() {
+      const s = document.getElementById("svg-hutschiene"); s.innerHTML = "";
+      const sc = 2.0, ox = 16, oy = 100;
+      mk("rect", { x: ox, y: oy, width: 400 * sc, height: 54, fill: "#CBD5E1", stroke: "#475569", "stroke-width": 1.3 }, s);
+      let c = 0;
+      const mod = (id, w, h, f, st, l1, l2, tc = "#FFF") => {
+        const x = ox + c * sc, ww = w * sc, y = oy + 27 - h / 2;
+        const g = mk("g", { class: "dev-hit", "data-dev": id }, s);
+        mk("rect", { x, y, width: ww, height: h, rx: 3, fill: f, stroke: st, "stroke-width": 1.3 }, g);
+        tx(g, x + ww / 2, y + h / 2 + (l2 ? -3 : 3), l1, { "text-anchor": "middle", "font-size": w < 15 ? 6.4 : 8, "font-weight": "bold", fill: tc });
+        if (l2) tx(g, x + ww / 2, y + h / 2 + 8, l2, { "text-anchor": "middle", "font-size": 6.5, fill: tc });
+        c += w;
+      };
+      mod("d1x", 10, 96, "#64748B", "#334155", "E/UK", ""); c += 8;
+      mod("d1x", 31, 148, "#1E293B", "#0F172A", "D1 X", "31 mm"); c += 8;
+      mod("d1y", 31, 148, "#1E293B", "#0F172A", "D1 Y", "31 mm"); c += 8;
+      mod("d1z", 31, 148, "#1E293B", "#0F172A", "D1 Z", "31 mm"); c += 12;
+      if (ptVariant === "12") {
+        mod("pt_red", 31.5, 102, "#DC2626", "#7F1D1D", "PTFIX Rot", "12×2,5"); c += 5;
+        mod("pt_blue", 31.5, 102, "#1D4ED8", "#1E3A8A", "PTFIX Blau", "12×2,5"); c += 5;
+        mod("pt_white", 16.0, 102, "#F8FAFC", "#475569", "Weiß", "6×", "#0F172A"); c += 12;
+        tx(s, ox + 400, oy - 14, "Standard: 12×2,5 Rot + 12×2,5 Blau + 6×2,5 Weiß (255 mm belegt · 145 mm frei)", { "text-anchor": "middle", "font-size": 9.4, "font-weight": "bold", fill: "#004C93" });
+      } else {
+        mod("pt_red", 16, 102, "#DC2626", "#7F1D1D", "Rot 1", "6×"); c += 2;
+        mod("pt_red", 16, 102, "#DC2626", "#7F1D1D", "Rot 2", "6×"); c += 4;
+        mod("pt_blue", 16, 102, "#1D4ED8", "#1E3A8A", "Blau 1", "6×"); c += 2;
+        mod("pt_blue", 16, 102, "#1D4ED8", "#1E3A8A", "Blau 2", "6×"); c += 4;
+        mod("pt_white", 16, 102, "#F8FAFC", "#475569", "Weiß", "6×", "#0F172A"); c += 12;
+        tx(s, ox + 400, oy - 14, "Alternative: 5× PTFIX 6×2,5 auf 5× NS35 (259 mm belegt · 141 mm frei)", { "text-anchor": "middle", "font-size": 9.4, "font-weight": "bold", fill: "#004C93" });
+      }
+      mod("d1z", 10, 96, "#64748B", "#334155", "E/UK", "");
+      // Sicherungsbank
+      const fy = 235;
+      mk("rect", { x: ox, y: fy, width: 800, height: 86, rx: 6, fill: "#FEF2F2", stroke: "#DC2626", "stroke-width": 1.3 }, s);
+      tx(s, ox + 14, fy + 18, "Sicherungsbank (F0 15 A KFZ-ATO + F1–F6 5×20 mm träge T, Halter BUL FX0380)", { "font-size": 9, "font-weight": "bold", fill: "#991B1B" });
+      [["F0: 15 A","Haupt 1,5 mm²","#991B1B"],["F1: 4 A T","dryve D1 X","#DC2626"],["F2: 4 A T","dryve D1 Y","#DC2626"],["F3: 4 A T","dryve D1 Z","#DC2626"],["F4: 2,5 A T","DM542T #1","#9A3412"],["F5: 2,5 A T","DM542T #2","#9A3412"],["F6: 2 A T","Waveshare","#EA580C"]].forEach((f, i) => {
+        const x = ox + 14 + i * 110;
+        mk("rect", { x, y: fy + 28, width: 100, height: 44, rx: 4, fill: "#FFF", stroke: f[2], "stroke-width": 1.5 }, s);
+        tx(s, x + 50, fy + 48, f[0], { "text-anchor": "middle", "font-size": 8, "font-weight": "bold", fill: f[2] });
+        tx(s, x + 50, fy + 62, f[1], { "text-anchor": "middle", "font-size": 7, fill: "#475569" });
+      });
     }
 
     function buildSchnitt() {
@@ -898,245 +1132,250 @@
       mk("line", { x1: 20, y1: y0, x2: 890, y2: y0, stroke: "#334155", "stroke-width": 2.4 }, s);
       mk("line", { x1: 20, y1: Y(1500), x2: 890, y2: Y(1500), stroke: "#DC2626", "stroke-width": 2, "stroke-dasharray": "8,5" }, s);
       tx(s, 450, Y(1500) - 8, "Max. Bauhöhe: 1500 mm (150 cm Limit)", { "text-anchor": "middle", "font-size": 11, "font-weight": "bold", fill: "#DC2626" });
-
-      // Füße 30 mm
       [[100,60],[680,60]].forEach(f => mk("rect", { x: f[0], y: Y(30), width: f[1], height: 30 * sc, fill: "#475569" }, s));
-      // Doppelter Boden 200 mm
       mk("rect", { x: 80, y: Y(230), width: 690, height: 200 * sc, fill: "#EBF3FA", stroke: "#004C93", "stroke-width": 1.6 }, s);
-      mk("rect", { x: 110, y: Y(110), width: 110, height: 50, rx: 3, fill: "#FFF7ED", stroke: "#EA580C" }, s);
-      tx(s, 165, Y(65), "MW GST360", { "text-anchor": "middle", "font-size": 7.5, "font-weight": "bold", fill: "#9A3412" });
       mk("rect", { x: 330, y: Y(180), width: 120, height: 124 * sc, rx: 3, fill: "#1E293B" }, s);
       tx(s, 390, Y(118), "dryve D1 (124 mm)", { "text-anchor": "middle", "font-size": 8, "font-weight": "bold", fill: "#FFF" });
-      // Arbeitsplatte 20 mm
       mk("rect", { x: 80, y: Y(250), width: 690, height: 20 * sc, fill: "#CBD5E1", stroke: "#334155" }, s);
-
-      // Führungsstangen + Spannbacken-Platte + Hubmotor + GT2-Zahnriemen
-      [[270],[510]].forEach(r => mk("rect", { x: r[0], y: Y(360), width: 8, height: 110 * sc, fill: "#64748B" }, s));
       mk("rect", { x: 255, y: Y(370), width: 278, height: 12, rx: 2, fill: "#DBEAFE", stroke: "#004C93", "stroke-width": 1.5 }, s);
-      tx(s, 394, Y(354), "Spannbacken-Platte (auf T8-Spindeln)", { "text-anchor": "middle", "font-size": 7.5, "font-weight": "bold", fill: "#004C93" });
-      // Mittiger Hubmotor direkt unter der Spannbacken-Platte
-      mk("rect", { x: 373, y: Y(340), width: 42, height: 42 * sc + 8, rx: 3, fill: "#1E293B", stroke: "#EA580C", "stroke-width": 1.5 }, s);
+      mk("rect", { x: 373, y: Y(340), width: 42, height: 24, rx: 3, fill: "#1E293B", stroke: "#EA580C", "stroke-width": 1.5 }, s);
       tx(s, 394, Y(308), "Hub #2", { "text-anchor": "middle", "font-size": 6.8, "font-weight": "bold", fill: "#FFF" });
-      // Horizontaler GT2-Riemen
       mk("line", { x1: 274, y1: Y(285), x2: 514, y2: Y(285), stroke: "#EA580C", "stroke-width": 3, "stroke-dasharray": "5,3" }, s);
-      tx(s, 535, Y(282), "GT2-Zahnriemen", { "font-size": 7.5, "font-weight": "bold", fill: "#EA580C" });
-
-      // Portal + Kamera-Mast
       mk("rect", { x: 110, y: Y(620), width: 570, height: 370 * sc, fill: "none", stroke: "#475569", "stroke-width": 2.2, "stroke-dasharray": "8,4" }, s);
-      tx(s, 395, Y(582), "igus Portal (~370 mm) · Greifer DES 707", { "text-anchor": "middle", "font-size": 9, "font-weight": "bold", fill: "#334155" });
       mk("line", { x1: 120, y1: Y(250), x2: 120, y2: Y(850), stroke: "#0D9488", "stroke-width": 3 }, s);
       mk("line", { x1: 120, y1: Y(850), x2: 410, y2: Y(850), stroke: "#0D9488", "stroke-width": 3 }, s);
-      tx(s, 425, Y(850) + 4, "Kamera (~850 mm ges. · 650 mm Reserve zum Limit!)", { "font-size": 9.2, "font-weight": "bold", fill: "#115E59" });
-      dim(s, 800, Y(30), 800, Y(230), "200 mm licht", 12);
-      dim(s, 860, Y(0), 860, Y(850), "ca. 850 mm", 12);
+      tx(s, 425, Y(850) + 4, "Kamera (~85 cm ges. · 65 cm Reserve)", { "font-size": 9.2, "font-weight": "bold", fill: "#115E59" });
     }
 
-    function buildHut() {
-      const s = document.getElementById("svg-hutschiene"), sc = 2.0, ox = 16, oy = 96;
-      mk("rect", { x: ox, y: oy, width: 400 * sc, height: 54, fill: "#CBD5E1", stroke: "#475569", "stroke-width": 1.3 }, s);
-      let c = 0;
-      const mod = (w, h, fill, st, l1, l2, tc = "#FFF", id = "hut") => {
-        const x = ox + c * sc, ww = w * sc, y = oy + 27 - h / 2;
-        const g = mk("g", { class: "hit", "data-id": id }, s);
-        mk("rect", { x, y, width: ww, height: h, rx: 3, fill, stroke: st, "stroke-width": 1.3 }, g);
-        tx(g, x + ww / 2, y + h / 2 + (l2 ? -3 : 3), l1, { "text-anchor": "middle", "font-size": w < 15 ? 6.5 : 8.2, "font-weight": "bold", fill: tc });
-        if (l2) tx(g, x + ww / 2, y + h / 2 + 8, l2, { "text-anchor": "middle", "font-size": 6.6, fill: tc });
-        c += w;
-      };
-      mod(10, 96, "#64748B", "#334155", "E/UK", ""); c += 8;
-      mod(31, 148, "#1E293B", "#0F172A", "D1 X", "31mm"); c += 8;
-      mod(31, 148, "#1E293B", "#0F172A", "D1 Y", "31mm"); c += 8;
-      mod(31, 148, "#1E293B", "#0F172A", "D1 Z", "31mm"); c += 14;
-      mod(28.6, 102, "#DC2626", "#7F1D1D", "PTFIX Rot", "6×2,5 #1"); c += 2;
-      mod(28.6, 102, "#DC2626", "#7F1D1D", "PTFIX Rot", "6×2,5 #2"); c += 6;
-      mod(28.6, 102, "#1D4ED8", "#1E3A8A", "PTFIX Blau", "6×2,5 #1"); c += 2;
-      mod(28.6, 102, "#1D4ED8", "#1E3A8A", "PTFIX Blau", "6×2,5 #2"); c += 6;
-      mod(28.6, 102, "#F8FAFC", "#475569", "PTFIX Weiß", "+5 V", "#0F172A"); c += 14;
-      mod(10, 96, "#64748B", "#334155", "E/UK", "");
-      tx(s, ox + 200 * sc, oy - 14, "35-mm-Hutschiene (400 mm) · 3× dryve D1 + 5× PTFIX auf NS35-Adaptern (3274054) · Rot 9/12, Blau 9/12, Weiß 2/6 belegt", { "text-anchor": "middle", "font-size": 9.2, "font-weight": "bold", fill: "#004C93" });
+    buildPlanA(); buildPlanB(); buildPlanC();
+    const bLayer = buildBoden(document.getElementById("svg-boden"));
+    buildOberdeck(document.getElementById("svg-oberdeck"));
+    const ds = document.getElementById("svg-durchsicht");
+    const dsLayer = buildBoden(mk("g", { transform: "translate(30,30)" }, ds));
+    const dsTop = mk("g", { id: "dsTop", opacity: "0.45" }, ds);
+    buildOberdeck(dsTop);
+    buildHut(); buildSchnitt();
 
-      const fy = 228;
-      mk("rect", { x: ox, y: fy, width: 400 * sc, height: 88, rx: 6, fill: "#FEF2F2", stroke: "#DC2626", "stroke-width": 1.3 }, s);
-      tx(s, ox + 14, fy + 18, "Sicherungsbank (1× 15 A KFZ-ATO Haupt + 6× 5×20 mm träge T, Halter BUL FX0380)", { "font-size": 9, "font-weight": "bold", fill: "#991B1B" });
-      [["15 A ATO","Haupt 1,5 mm²","#991B1B"],["4 A T","dryve D1 X","#DC2626"],["4 A T","dryve D1 Y","#DC2626"],["4 A T","dryve D1 Z","#DC2626"],["2,5 A T","DM542T #1","#9A3412"],["2,5 A T","DM542T #2","#9A3412"],["1,25/2 A T","Waveshare","#EA580C"]].forEach((f, i) => {
-        const x = ox + 14 + i * 110;
-        mk("rect", { x, y: fy + 28, width: 100, height: 46, rx: 4, fill: "#FFF", stroke: f[2], "stroke-width": 1.5 }, s);
-        tx(s, x + 50, fy + 48, f[0], { "text-anchor": "middle", "font-size": 8, "font-weight": "bold", fill: f[2] });
-        tx(s, x + 50, fy + 62, f[1], { "text-anchor": "middle", "font-size": 7.1, fill: "#475569" });
+    const redrawAll = () => {
+      buildPlanA(); buildPlanB(); buildPlanC();
+      drawBodenWires(bLayer); drawBodenWires(dsLayer);
+      applySelection();
+    };
+    redrawAll();
+
+    // --- SELECTION & HIGHLIGHT ---
+    function applySelection() {
+      document.querySelectorAll(".wire-g").forEach(wg => {
+        const gOk = activeGrps.has(wg.dataset.g);
+        if (!gOk) { wg.style.display = "none"; return; }
+        wg.style.display = "";
+        wg.classList.remove("dim", "hi");
+        if (!sel) return;
+        let match = false;
+        if (sel.type === "wire") match = wg.dataset.w === sel.id;
+        else if (sel.type === "dev") match = wg.dataset.from === sel.id || wg.dataset.to === sel.id;
+        else if (sel.type === "pin") match = (wg.dataset.from === sel.id && wg.dataset.fp === sel.pin) || (wg.dataset.to === sel.id && wg.dataset.tp === sel.pin);
+        wg.classList.add(match ? "hi" : "dim");
+      });
+      renderInspector();
+    }
+
+    function renderInspector() {
+      const box = document.getElementById("inspector");
+      if (!sel) {
+        box.innerHTML = `
+          <div class="ins-head"><h3>Inspektor</h3><span class="badge">${WIRES.length} Leitungen</span></div>
+          <div class="ins-note"><strong>Bedienung</strong>Klicke im Plan auf ein <strong>Bauteil</strong>, einen <strong>einzelnen Pin-Kreis</strong>, ein <strong>Kabel</strong> oder eine <strong>Bohrung (KD1–KD5)</strong>, um alle dort angeschlossenen Leitungen zu isolieren.</div>
+          <div class="ins-note amber"><strong>Aderfarben</strong>Rot = +24 V · Blau = 0 V / GND · Orange = +5 V<br><strong>Grün-Gelb = nur Schutzleiter (PE)!</strong></div>
+          <div class="ins-box"><span class="ins-k">Aktive Gruppen</span>${activeGrps.size} von ${Object.keys(GRPS).length} sichtbar</div>`;
+        return;
+      }
+      if (sel.type === "wire") {
+        const w = wById(sel.id); if (!w) return;
+        box.innerHTML = `
+          <div class="ins-head"><h3>Kabel-Detail</h3><button class="btn sm" id="insClear">Aufheben</button></div>
+          <span class="ins-tag">${GRPS[w.g].name}</span>
+          <h4 class="ins-title">${w.id}</h4>
+          <div class="ins-box"><span class="ins-k">Start → Ziel</span>
+            <button class="btn sm" data-jump="${w.from}">${w.from} : ${w.fp}</button> →
+            <button class="btn sm" data-jump="${w.to}">${w.to} : ${w.tp}</button>
+          </div>
+          <div class="ins-box"><span class="ins-k">Farbe / Querschnitt / Länge</span>
+            <span class="dot" style="background:${w.hex}"></span><strong>${w.col}</strong> · ${w.spec} · <strong>ca. ${estLenM(w).toFixed(2)} m</strong>
+          </div>
+          <div class="ins-box"><span class="ins-k">Sicherung / Hinweis</span>${w.note}</div>`;
+      } else {
+        const d = DEVICES[sel.id] || { name: sel.id, dim: "–", loc: "–", role: "" };
+        const rel = WIRES.filter(w => sel.type === "pin"
+          ? (w.from === sel.id && w.fp === sel.pin) || (w.to === sel.id && w.tp === sel.pin)
+          : w.from === sel.id || w.to === sel.id);
+        box.innerHTML = `
+          <div class="ins-head"><h3>${sel.type === "pin" ? "Pin-Detail" : "Bauteil-Detail"}</h3><button class="btn sm" id="insClear">Aufheben</button></div>
+          <span class="ins-tag">${sel.type === "pin" ? sel.id + " : " + sel.pin : sel.id}</span>
+          <h4 class="ins-title">${d.name}</h4>
+          <div class="ins-box"><span class="ins-k">Maße / Einbauort</span>${d.dim} · ${d.loc}<br>${d.role}</div>
+          <div class="ins-k" style="margin:6px 0 3px">Angeschlossene Leitungen (${rel.length})</div>
+          <table class="ins-tbl"><thead><tr><th>Pin</th><th>ID</th><th>Farbe / mm²</th><th>Ziel</th><th>m</th></tr></thead><tbody>
+          ${rel.map(w => {
+            const isF = w.from === sel.id;
+            return `<tr class="wrow" data-w="${w.id}"><td>${isF ? w.fp : w.tp}</td><td><strong>${w.id}</strong></td><td><span class="dot" style="background:${w.hex}"></span>${w.sec === "prefab" ? "fertig" : w.sec}</td><td>${isF ? w.to + ":" + w.tp : w.from + ":" + w.fp}</td><td>${estLenM(w).toFixed(2)}</td></tr>`;
+          }).join("")}
+          </tbody></table>`;
+      }
+      const clr = document.getElementById("insClear"); if (clr) clr.onclick = () => { sel = null; applySelection(); };
+    }
+
+    // --- DETAIL-TABS RENDERN ---
+    function renderLitze() {
+      let s15 = 0, s075 = 0;
+      const byCol = {};
+      WIRES.forEach(w => {
+        const m = estLenM(w);
+        if (w.sec === "1.5") s15 += m;
+        else if (w.sec === "0.75") {
+          s075 += m;
+          const k = litzeMode === "4"
+            ? (w.g === "p24" || w.g === "p24u" ? "Rot (+24 V)" : w.g === "gnd" ? "Blau (0 V)" : w.g === "mot" ? "Schwarz" : "Signal/Grün")
+            : `${w.col} (0,75 mm²)`;
+          byCol[k] = (byCol[k] || 0) + m;
+        }
+      });
+      document.getElementById("litzeKpis").innerHTML = `
+        <div class="kpi"><div class="k-lbl">Schaltlitze 1,5 mm²</div><div class="k-val">${s15.toFixed(1)} m</div><div class="k-sub">Empf. Kauf-/Labormenge: <strong>~${Math.ceil(s15 + 1.5)} m</strong></div></div>
+        <div class="kpi"><div class="k-lbl">Schaltlitze 0,75 mm²</div><div class="k-val">${s075.toFixed(1)} m</div><div class="k-sub">Empf. Kauf-/Labormenge: <strong>~${Math.ceil(s075 + 4)} m</strong></div></div>`;
+      const tb = document.getElementById("litzeBody"); tb.innerHTML = "";
+      const r15 = document.createElement("tr");
+      r15.innerHTML = `<td><span class="dot" style="background:#DC2626"></span>Rot / Blau</td><td><strong>1,5 mm²</strong></td><td>Hauptstrang GST360 → F0 → Not-Aus → PTFIX</td><td>${s15.toFixed(2)} m</td><td><strong>${Math.ceil(s15 + 1.5)} m</strong></td>`;
+      tb.appendChild(r15);
+      Object.entries(byCol).forEach(([k, v]) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><strong>${k}</strong></td><td>0,75 mm²</td><td>Abzweige / Signale / Endschalter</td><td>${v.toFixed(2)} m</td><td><strong>${Math.ceil(v + 1)} m</strong></td>`;
+        tb.appendChild(tr);
       });
     }
+    renderLitze();
 
-    const zbLayer = buildBoden(document.getElementById("svg-boden"), true);
-    buildOberdeck(document.getElementById("svg-oberdeck"), true);
-    const ds = document.getElementById("svg-durchsicht");
-    const dsBot = mk("g", { transform: "translate(30,30)" }, ds);
-    const dsLayer = buildBoden(dsBot, false);
-    const dsTop = mk("g", { id: "dsTop", opacity: "0.45" }, ds);
-    buildOberdeck(dsTop, true);
-    buildSchnitt();
-    buildHut();
+    function renderPtSlots() {
+      const box = document.getElementById("ptSlotCards"); box.innerHTML = "";
+      const specs = [
+        ["PTFIX 12×2,5 Rot (+24 V)", "3273290 · 7/12 belegt", 12, 7, "red"],
+        ["PTFIX 12×2,5 Blau (0 V)", "3273288 · 7/12 belegt", 12, 7, "blue"],
+        ["PTFIX 6×2,5 Weiß (+5 V)", "3273276 · 2/6 belegt", 6, 2, "white"]
+      ];
+      specs.forEach(sp => {
+        const card = document.createElement("div"); card.className = "card";
+        card.innerHTML = `<h4>${sp[0]}<span class="badge">${sp[1]}</span></h4><div class="pt-slots">${Array.from({ length: sp[2] }, (_, i) => `<span class="pt-slot ${i < sp[3] ? sp[4] : ""}">${i + 1}</span>`).join("")}</div>`;
+        box.appendChild(card);
+      });
+    }
+    renderPtSlots();
 
-    const redraw = () => { drawWires(zbLayer); drawWires(dsLayer); };
-    redraw();
-
-    // PTFIX Belegungskreise
-    const fillDots = (elId, total, used, cls) => {
-      const el = document.getElementById(elId);
-      for (let i = 1; i <= total; i++) {
-        const d = document.createElement("span");
-        d.className = "pt-dot" + (i <= used ? " " + cls : "");
-        d.textContent = i;
-        el.appendChild(d);
-      }
-    };
-    fillDots("ptRed", 12, 9, "used-red");
-    fillDots("ptBlue", 12, 9, "used-blue");
-    fillDots("ptWhite", 6, 2, "used-white");
-
-    // Einkaufsliste mit localStorage + Fortschrittsbalken
-    const LS_KEY = "wb_shop_v2";
-    let saved = {};
-    try { saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (_) {}
+    // Einkaufsliste (localStorage)
+    const LS = "wb_shop_v3";
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (_) {}
     function renderShops() {
-      const sg = document.getElementById("shopGrid");
-      sg.innerHTML = "";
+      const sg = document.getElementById("shopGrid"); sg.innerHTML = "";
       SHOPS.forEach(sh => {
-        const done = sh.items.filter(it => saved[it.id]).length;
-        const pct = Math.round((done / sh.items.length) * 100);
-        const card = document.createElement("div"); card.className = "sub-card";
-        card.innerHTML = `<h4>${sh.title}<span class="shop-badge">${done}/${sh.items.length} · ${sh.badge}</span></h4>
-          <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>`;
-        const ul = document.createElement("ul"); ul.className = "chk-list";
+        const done = sh.items.filter(i => saved[i.id]).length;
+        const card = document.createElement("div"); card.className = "card";
+        card.innerHTML = `<h4>${sh.title}<span class="badge">${done}/${sh.items.length}</span></h4><div class="prog"><div style="width:${Math.round(done / sh.items.length * 100)}%"></div></div>`;
+        const ul = document.createElement("ul"); ul.className = "chk-ul";
         sh.items.forEach(it => {
           const li = document.createElement("li"); if (saved[it.id]) li.className = "done";
-          li.innerHTML = `<input type="checkbox" ${saved[it.id] ? "checked" : ""} data-k="${it.id}" /><span class="txt">${it.t}${it.w ? `<span class="warn-tag">${it.w}</span>` : ""}</span>`;
+          li.innerHTML = `<input type="checkbox" ${saved[it.id] ? "checked" : ""} data-k="${it.id}" /><span class="txt">${it.t}</span>`;
           ul.appendChild(li);
         });
         card.appendChild(ul); sg.appendChild(card);
       });
     }
     renderShops();
-    document.getElementById("shopGrid").addEventListener("change", e => {
-      if (e.target.dataset.k) {
-        saved[e.target.dataset.k] = e.target.checked;
-        try { localStorage.setItem(LS_KEY, JSON.stringify(saved)); } catch (_) {}
-        renderShops();
-      }
-    });
-    document.getElementById("btnResetChecks").addEventListener("click", () => {
-      saved = {};
-      try { localStorage.removeItem(LS_KEY); } catch (_) {}
-      renderShops();
-    });
 
-    // Verdrahtungsliste
-    function renderTables() {
-      const q1 = (document.getElementById("fullQ").value || "").toLowerCase();
-      const gf = document.getElementById("fullGrp").value;
-      const q2 = (document.getElementById("splitQ").value || "").toLowerCase();
-      const b1 = document.getElementById("fullBody"), b2 = document.getElementById("splitBody");
-      b1.innerHTML = ""; b2.innerHTML = ""; let n = 0;
+    // Komplette Verdrahtungsliste
+    const wGrp = document.getElementById("wGrp"), wDev = document.getElementById("wDev");
+    Object.entries(GRPS).forEach(([k, g]) => { const o = document.createElement("option"); o.value = k; o.textContent = g.name; wGrp.appendChild(o); });
+    Object.entries(DEVICES).forEach(([k, d]) => { const o = document.createElement("option"); o.value = k; o.textContent = `${k} – ${d.name}`; wDev.appendChild(o); });
+    function renderTable() {
+      const q = (document.getElementById("wSearch").value || "").toLowerCase(), gf = wGrp.value, df = wDev.value;
+      const tb = document.getElementById("wBody"); tb.innerHTML = ""; let n = 0;
       WIRES.forEach(w => {
-        const g = GRPS[w.g], hay = `${w.id} ${g.name} ${w.from} ${w.to} ${w.col} ${w.spec} ${w.via} ${w.note}`.toLowerCase();
-        if ((gf === "all" || w.g === gf) && (!q1 || hay.includes(q1))) {
+        const hay = `${w.id} ${GRPS[w.g].name} ${w.from} ${w.fp} ${w.to} ${w.tp} ${w.col} ${w.spec} ${w.note}`.toLowerCase();
+        if ((gf === "all" || w.g === gf) && (df === "all" || w.from === df || w.to === df) && (!q || hay.includes(q))) {
           n++;
-          const tr = document.createElement("tr"); tr.className = "w-row" + (selWire === w.id ? " sel" : ""); tr.dataset.w = w.id;
-          tr.innerHTML = `<td><strong>${w.id}</strong></td><td><span class="dot" style="background:${g.color}"></span>${g.name}</td><td>${w.from}</td><td>${w.to}</td><td>${w.col}</td><td>${w.spec}</td><td>${w.via}</td><td>${w.note}</td>`;
-          b1.appendChild(tr);
-        }
-        if (!q2 || hay.includes(q2)) {
-          const tr2 = document.createElement("tr"); tr2.className = "w-row" + (selWire === w.id ? " sel" : ""); tr2.dataset.w = w.id;
-          tr2.innerHTML = `<td style="white-space:nowrap"><span class="dot" style="background:${g.color}"></span><strong>${w.id}</strong></td><td>${w.from} → ${w.to}</td>`;
-          b2.appendChild(tr2);
+          const tr = document.createElement("tr"); tr.className = "wrow"; tr.dataset.w = w.id;
+          tr.innerHTML = `<td><strong>${w.id}</strong></td><td><span class="dot" style="background:${GRPS[w.g].color}"></span>${GRPS[w.g].name}</td><td>${w.from} : <code>${w.fp}</code></td><td>${w.to} : <code>${w.tp}</code></td><td><span class="dot" style="background:${w.hex}"></span>${w.col}</td><td>${w.spec}</td><td>${estLenM(w).toFixed(2)} m</td><td>${w.note}</td>`;
+          tb.appendChild(tr);
         }
       });
-      document.getElementById("wCnt").textContent = `${n} Leitungen`;
+      document.getElementById("wCount").textContent = `${n} Leitungen`;
     }
-    renderTables();
-    document.getElementById("fullQ").addEventListener("input", renderTables);
-    document.getElementById("fullGrp").addEventListener("change", renderTables);
-    document.getElementById("splitQ").addEventListener("input", renderTables);
+    renderTable();
 
-    function defIns() {
-      document.getElementById("insBox").innerHTML = `
-        <div class="note-box"><strong>Klick-Inspektor</strong>Klicke im Plan auf ein Bauteil, eine Sicherung, die Hubmechanik, eine Kabeldurchführung (KD1–KD5) oder ein Kabel.</div>
-        <div class="note-box amber"><strong>Aderfarben (Mantelleitung)</strong>Braun = +24 V · Blau = 0 V / GND<br><strong>Grün-Gelb NICHT nutzen!</strong></div>
-      `;
-    }
-    defIns();
+    // DIP-Schalter Matrix (DM542T)
+    const dipSt = [["SW1",0],["SW2",1],["SW3",0],["SW4",0],["SW5",0],["SW6",0],["SW7",1],["SW8",1]];
+    document.getElementById("dipBox").innerHTML = `<div class="dip-bank">${dipSt.map(d => `<div class="dip-sw"><span>${d[1] ? "ON" : ""}</span><div class="dip-track"><div class="dip-knob ${d[1] ? "on" : "off"}"></div></div><span>${d[0]}</span></div>`).join("")}</div>`;
 
-    function pickWire(id) {
-      selWire = id; redraw(); renderTables();
-      const w = WIRES.find(x => x.id === id); if (!w) return;
-      document.getElementById("insBox").innerHTML = `
-        <span class="ins-tag">${GRPS[w.g].name}</span>
-        <h4 class="ins-title">${w.id} · ${w.lbl}</h4>
-        <div class="ins-block"><span class="ins-k">Von → Nach</span><div class="ins-v">${w.from} → ${w.to}</div></div>
-        <div class="ins-block"><span class="ins-k">Farbe / Typ / Weg</span><div class="ins-v">${w.col} · ${w.spec} · Weg: ${w.via}</div></div>
-        <div class="ins-block"><span class="ins-k">Hinweis</span><div class="ins-v">${w.note}</div></div>
-      `;
-    }
-
+    // --- EVENTS ---
     document.addEventListener("click", e => {
-      const r = e.target.closest(".w-row"); if (r) return pickWire(r.dataset.w);
-      const p = e.target.closest(".wire-line"); if (p) return pickWire(p.dataset.w);
-      const h = e.target.closest(".hit");
-      if (h && INFO[h.dataset.id]) {
-        const d = INFO[h.dataset.id]; selWire = null; redraw(); renderTables();
-        document.getElementById("insBox").innerHTML = `
-          <span class="ins-tag">${d.tag}</span>
-          <h4 class="ins-title">${d.title}</h4>
-          <div class="ins-block"><span class="ins-k">Maße / Ort</span><div class="ins-v">${d.dim}</div></div>
-          <div class="ins-block"><span class="ins-k">Klemmen / Anschlüsse</span><div class="ins-v">${d.pins}</div></div>
-          <div class="ins-block"><span class="ins-k">Hinweis</span><div class="ins-v">${d.note}</div></div>
-        `;
+      const jump = e.target.closest("[data-jump]"); if (jump) { sel = { type: "dev", id: jump.dataset.jump }; return applySelection(); }
+      const wr = e.target.closest("tr.wrow"); if (wr) { sel = { type: "wire", id: wr.dataset.w }; applySelection(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      const wl = e.target.closest(".w-line"); if (wl) { sel = { type: "wire", id: wl.dataset.w }; return applySelection(); }
+      const ph = e.target.closest(".pin-hit"); if (ph) { sel = { type: "pin", id: ph.dataset.dev, pin: ph.dataset.pin }; return applySelection(); }
+      const dh = e.target.closest(".dev-hit, .kd-item"); if (dh && dh.dataset.dev) { sel = { type: "dev", id: dh.dataset.dev }; return applySelection(); }
+      const ch = e.target.closest(".chip"); if (ch) {
+        const g = ch.dataset.g; activeGrps.has(g) ? activeGrps.delete(g) : activeGrps.add(g);
+        renderChips(); redrawAll();
       }
     });
 
-    document.getElementById("btnReset").addEventListener("click", () => { selWire = null; redraw(); renderTables(); defIns(); });
-    document.querySelectorAll("#segMode button").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll("#segMode button").forEach(x => x.classList.remove("active"));
-      b.classList.add("active"); mode = b.dataset.mode;
-      document.getElementById("spWrap").style.opacity = mode === "parallel" ? "1" : "0.4"; redraw();
-    }));
-    document.getElementById("spSlider").addEventListener("input", e => { spacing = parseFloat(e.target.value); document.getElementById("spVal").textContent = spacing.toFixed(1); redraw(); });
-    document.getElementById("opSlider").addEventListener("input", e => { document.getElementById("opVal").textContent = e.target.value; document.getElementById("dsTop").setAttribute("opacity", (e.target.value / 100).toFixed(2)); });
-    document.getElementById("chkLabels").addEventListener("change", e => { showLbl = e.target.checked; redraw(); });
-    document.getElementById("chkGrid").addEventListener("change", e => document.querySelectorAll(".l-grid").forEach(n => n.style.display = e.target.checked ? "" : "none"));
-    document.getElementById("chkDucts").addEventListener("change", e => document.querySelectorAll(".l-duct").forEach(n => n.style.display = e.target.checked ? "" : "none"));
-    document.getElementById("chkZones").addEventListener("change", e => document.querySelectorAll(".l-zone").forEach(n => n.style.display = e.target.checked ? "" : "none"));
+    document.getElementById("btnShowAll").onclick = () => { sel = null; activeGrps = new Set(Object.keys(GRPS)); renderChips(); redrawAll(); };
+    document.getElementById("wSearch").oninput = renderTable;
+    wGrp.onchange = renderTable; wDev.onchange = renderTable;
 
-    document.querySelectorAll("#chipBar .chip").forEach(c => c.addEventListener("click", () => {
-      const g = c.dataset.g; active.has(g) ? (active.delete(g), c.classList.remove("active")) : (active.add(g), c.classList.add("active")); redraw();
-    }));
-    document.getElementById("btnAll").addEventListener("click", () => { Object.keys(GRPS).forEach(k => active.add(k)); document.querySelectorAll("#chipBar .chip").forEach(c => c.classList.add("active")); redraw(); });
-    document.getElementById("btnNone").addEventListener("click", () => { active.clear(); document.querySelectorAll("#chipBar .chip").forEach(c => c.classList.remove("active")); redraw(); });
-
-    const setSide = w => {
-      document.querySelectorAll(".side-tab").forEach(t => t.classList.toggle("active", t.dataset.side === w));
-      document.getElementById("insBox").style.display = w === "ins" ? "block" : "none";
-      document.getElementById("lstBox").style.display = w === "lst" ? "block" : "none";
+    document.getElementById("shopGrid").onchange = e => {
+      if (e.target.dataset.k) { saved[e.target.dataset.k] = e.target.checked; try { localStorage.setItem(LS, JSON.stringify(saved)); } catch (_) {} renderShops(); }
     };
-    document.querySelectorAll(".side-tab").forEach(t => t.addEventListener("click", () => setSide(t.dataset.side)));
-    document.getElementById("btnSplit").addEventListener("click", function () {
-      const on = document.getElementById("wsGrid").classList.toggle("split");
-      this.classList.toggle("active", on); setSide(on ? "lst" : "ins");
+    document.getElementById("btnResetChecks").onclick = () => { saved = {}; try { localStorage.removeItem(LS); } catch (_) {} renderShops(); };
+
+    document.querySelectorAll("#segMode button").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#segMode button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); mode = b.dataset.mode; redrawAll();
+    });
+    document.getElementById("spSlider").oninput = e => { spacing = parseFloat(e.target.value); document.getElementById("spVal").textContent = spacing.toFixed(1); redrawAll(); };
+    document.getElementById("opSlider").oninput = e => { document.getElementById("opVal").textContent = e.target.value; document.getElementById("dsTop").setAttribute("opacity", (e.target.value / 100).toFixed(2)); };
+    document.getElementById("chkLabels").onchange = e => { showLbl = e.target.checked; redrawAll(); };
+    document.getElementById("chkGrid").onchange = e => { showGrid = e.target.checked; document.querySelectorAll(".l-grid").forEach(n => n.style.display = showGrid ? "" : "none"); };
+
+    document.querySelectorAll("#subPills .pill").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#subPills .pill").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      const v = b.dataset.sub;
+      document.querySelectorAll("[data-plan]").forEach(p => p.style.display = (v === "all" || p.dataset.plan === v) ? "block" : "none");
     });
 
-    document.querySelectorAll(".view-tab").forEach(t => t.addEventListener("click", () => {
-      document.querySelectorAll(".view-tab").forEach(x => x.classList.remove("active")); t.classList.add("active");
-      const v = t.dataset.view;
+    document.querySelectorAll("#segPtfix button").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#segPtfix button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); ptVariant = b.dataset.pt; buildHut(); applySelection();
+    });
+
+    document.querySelectorAll("#segColors button").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#segColors button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); litzeMode = b.dataset.col; renderLitze();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => {
+      document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active")); b.classList.add("active");
+      const v = b.dataset.view;
       document.querySelectorAll(".view-pane").forEach(p => p.classList.remove("active"));
       document.getElementById("pane-" + v).classList.add("active");
       document.getElementById("opWrap").style.display = v === "durchsicht" ? "inline-flex" : "none";
-      document.getElementById("toolbar").style.display = v === "hutschiene" ? "none" : "flex";
-    }));
+      document.getElementById("toolbar").style.display = (v === "hutschiene" || v === "schnitt") ? "none" : "flex";
+    });
 
-    document.querySelectorAll(".dt-btn").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".dt-btn").forEach(b => b.onclick = () => {
       document.querySelectorAll(".dt-btn").forEach(x => x.classList.remove("active")); b.classList.add("active");
       document.querySelectorAll(".dt-pane").forEach(p => p.classList.remove("active"));
       document.getElementById("dt-" + b.dataset.dt).classList.add("active");
-    }));
+    });
   })();
   </script>
 </body>
